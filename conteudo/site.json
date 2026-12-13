@@ -1,0 +1,632 @@
+{
+ "slug": "gecko-test",
+ "nome": "Gecko.test",
+ "base": "Gecko",
+ "sufixo": ".test",
+ "slogan": "Find it. Fix it. Prove it.",
+ "num": 9,
+ "linha": "Core Learning Games",
+ "versao_css": 1,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f2ead8"
+ },
+ "fontes": {
+  "google": "family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=Courier+Prime:wght@400;700"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de testes de software grátis, do zero · Gecko.test",
+   "en": "Free software testing course, from scratch · Gecko.test"
+  },
+  "desc": {
+   "pt": "Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em breve, em português e inglês.",
+   "en": "Free software testing and quality course, played as a game: 12 worlds of test cases, boundary values, unit tests, mocks, integration, end-to-end, TDD, regression, load and flaky tests. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "testes de software",
+   "QA",
+   "testes unitários",
+   "valores-limite",
+   "mocks e stubs",
+   "testes end-to-end",
+   "TDD e BDD",
+   "testes de regressão"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Qualidade e testes de software",
+   "en": "Software quality and testing"
+  },
+  "lead": {
+   "pt": "Produtos chegam ao Instituto Prisma com sintomas vagos: “às vezes o desconto some”. Com a lagartixa Gecko, você reproduz a falha, encontra a causa, escreve o teste que a pega e prova que a correção resolve.",
+   "en": "Products reach the Prisma Institute with vague symptoms: “sometimes the discount disappears”. With Gecko the lizard, you reproduce the failure, find the cause, write the test that catches it and prove the fix works."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Ficha de evidências · simulada",
+   "en": "Evidence log · simulated"
+  },
+  "linhas": [
+   {
+    "t": "#01",
+    "rotulo": "CASO",
+    "nivel": "info",
+    "pt": "R$ 99,99 → sem desconto",
+    "en": "R$ 99.99 → no discount"
+   },
+   {
+    "t": "#02",
+    "rotulo": "PASSOU",
+    "nivel": "ok",
+    "pt": "R$ 100,01 → 10% aplicado",
+    "en": "R$ 100.01 → 10% applied"
+   },
+   {
+    "t": "#03",
+    "rotulo": "FALHOU",
+    "nivel": "alerta",
+    "pt": "R$ 100,00 → esperado 10%, veio 0%",
+    "en": "R$ 100.00 → expected 10%, got 0%"
+   },
+   {
+    "t": "#03",
+    "rotulo": "CAUSA",
+    "nivel": "info",
+    "pt": "regra usa > 100 em vez de ≥ 100",
+    "en": "rule uses > 100 instead of ≥ 100"
+   },
+   {
+    "t": "#03",
+    "rotulo": "PASSOU",
+    "nivel": "ok",
+    "pt": "corrigido · fronteira coberta",
+    "en": "fixed · boundary covered"
+   },
+   {
+    "t": "#04",
+    "rotulo": "FLAKY",
+    "nivel": "alerta",
+    "pt": "falha 1 em 20 · depende do relógio",
+    "en": "fails 1 in 20 · depends on the clock"
+   },
+   {
+    "t": "#05",
+    "rotulo": "MUTANTE",
+    "nivel": "ok",
+    "pt": "troca de ≥ por > foi detectada",
+    "en": "swapping ≥ for > was caught"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Hermit.rs ensina a confiabilidade que a linguagem dá; Gecko.test ensina a que você precisa provar: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.",
+   "en": "Hermit.rs teaches the reliability a language gives you; Gecko.test teaches the kind you have to prove: design good cases, isolate what matters and leave evidence that a bug will not come back."
+  },
+  "publico": {
+   "pt": "Quem já entende funções e regras de negócio simples. Os casos começam visuais, antes de qualquer automação.",
+   "en": "People who already understand functions and simple business rules. Cases start visual, before any automation."
+  },
+  "lugar": {
+   "pt": "Trilha de Engenharia de Software, depois do Ant.api e antes do Heron.arch.",
+   "en": "Software Engineering track, after Ant.api and before Heron.arch."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do primeiro sintoma à decisão de lançar",
+   "en": "Four acts, from the first symptom to the release decision"
+  },
+  "texto": {
+   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um caso em que você defende as suas evidências.",
+   "en": "Difficulty grows with the complexity of the problem, never with speed. Each act ends with a case where you defend your evidence."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "desc": {
+    "pt": "Separar erro, defeito e falha, transformar requisitos em critérios e escolher as entradas que contam.",
+    "en": "Tell error, defect and failure apart, turn requirements into criteria and choose the inputs that matter."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Escrever testes unitários, simular dependências e validar a fronteira entre componentes.",
+    "en": "Write unit tests, simulate dependencies and validate the boundary between components."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Diagnosticar",
+    "en": "Diagnose"
+   },
+   "desc": {
+    "pt": "Testar jornadas inteiras, deixar o teste guiar o código e pegar mudanças silenciosas.",
+    "en": "Test whole journeys, let the test drive the code and catch silent changes."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Defender",
+    "en": "Defend"
+   },
+   "desc": {
+    "pt": "Medir sob carga, domar testes instáveis e decidir, com evidências, se dá para lançar.",
+    "en": "Measure under load, tame flaky tests and decide, with evidence, whether it can ship."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Observe",
+   "ato": 1,
+   "icone": "lupa",
+   "comp": {
+    "pt": "Qualidade, defeito, erro e falha",
+    "en": "Quality, defect, error and failure"
+   },
+   "missao": {
+    "pt": "Reproduzir um incidente.",
+    "en": "Reproduce an incident."
+   },
+   "sabe": {
+    "pt": "Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.",
+    "en": "Reproduce a reported failure and say what is error, defect and symptom."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Specification",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Critérios de aceitação e oráculos",
+    "en": "Acceptance criteria and oracles"
+   },
+   "missao": {
+    "pt": "Transformar requisitos em casos de teste.",
+    "en": "Turn requirements into test cases."
+   },
+   "sabe": {
+    "pt": "Escrever critérios de aceitação que deixam claro quando algo está certo.",
+    "en": "Write acceptance criteria that make it clear when something is right."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Boundaries",
+   "ato": 1,
+   "icone": "regua",
+   "comp": {
+    "pt": "Classes de equivalência e valores-limite",
+    "en": "Equivalence classes and boundary values"
+   },
+   "missao": {
+    "pt": "Escolher entradas representativas.",
+    "en": "Choose representative inputs."
+   },
+   "sabe": {
+    "pt": "Achar as fronteiras de uma regra e testar exatamente nelas.",
+    "en": "Find a rule's boundaries and test right on them."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Unit",
+   "ato": 2,
+   "icone": "alvo",
+   "comp": {
+    "pt": "Testes unitários e isolamento",
+    "en": "Unit tests and isolation"
+   },
+   "missao": {
+    "pt": "Validar uma função com casos contrastantes.",
+    "en": "Validate a function with contrasting cases."
+   },
+   "sabe": {
+    "pt": "Escrever testes unitários pequenos, legíveis e independentes.",
+    "en": "Write small, readable, independent unit tests."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Doubles",
+   "ato": 2,
+   "icone": "mascara",
+   "comp": {
+    "pt": "Mocks, stubs e fakes",
+    "en": "Mocks, stubs and fakes"
+   },
+   "missao": {
+    "pt": "Simular dependências sabendo os limites.",
+    "en": "Simulate dependencies knowing their limits."
+   },
+   "sabe": {
+    "pt": "Escolher entre mock, stub e fake e saber o que cada um esconde.",
+    "en": "Choose between mock, stub and fake and know what each one hides."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Integration",
+   "ato": 2,
+   "icone": "camadas",
+   "comp": {
+    "pt": "Contratos, integração e dados de teste",
+    "en": "Contracts, integration and test data"
+   },
+   "missao": {
+    "pt": "Validar as fronteiras entre componentes.",
+    "en": "Validate the boundaries between components."
+   },
+   "sabe": {
+    "pt": "Testar onde duas partes se encontram, com dados de teste controlados.",
+    "en": "Test where two parts meet, with controlled test data."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Journey",
+   "ato": 3,
+   "icone": "ida-volta",
+   "comp": {
+    "pt": "Testes end-to-end e acessibilidade",
+    "en": "End-to-end and accessibility testing"
+   },
+   "missao": {
+    "pt": "Testar uma jornada completa.",
+    "en": "Test a complete journey."
+   },
+   "sabe": {
+    "pt": "Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela.",
+    "en": "Cover a journey end to end, including keyboard and screen reader users."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Design",
+   "ato": 3,
+   "icone": "lampada",
+   "comp": {
+    "pt": "TDD, BDD e refatoração",
+    "en": "TDD, BDD and refactoring"
+   },
+   "missao": {
+    "pt": "Evoluir uma regra a partir do teste.",
+    "en": "Evolve a rule starting from the test."
+   },
+   "sabe": {
+    "pt": "Deixar o teste guiar o código e refatorar sem medo de quebrar.",
+    "en": "Let the test drive the code and refactor without fear of breaking it."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Regression",
+   "ato": 3,
+   "icone": "tendencia",
+   "comp": {
+    "pt": "Cobertura, mutação e regressão",
+    "en": "Coverage, mutation and regression"
+   },
+   "missao": {
+    "pt": "Detectar uma alteração silenciosa.",
+    "en": "Catch a silent change."
+   },
+   "sabe": {
+    "pt": "Saber por que cobertura alta não basta e usar mutação para medir os testes.",
+    "en": "Know why high coverage is not enough and use mutation to measure your tests."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Performance",
+   "ato": 4,
+   "icone": "raio",
+   "comp": {
+    "pt": "Carga, latência e critérios de serviço",
+    "en": "Load, latency and service criteria"
+   },
+   "missao": {
+    "pt": "Comparar resultados sob carga.",
+    "en": "Compare results under load."
+   },
+   "sabe": {
+    "pt": "Medir latência sob carga e comparar com um critério de serviço combinado.",
+    "en": "Measure latency under load and compare it with an agreed service criterion."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Reliability",
+   "ato": 4,
+   "icone": "pulso",
+   "comp": {
+    "pt": "Testes instáveis, falhas intermitentes e triagem",
+    "en": "Flaky tests, intermittent failures and triage"
+   },
+   "missao": {
+    "pt": "Isolar as condições de execução.",
+    "en": "Isolate the execution conditions."
+   },
+   "sabe": {
+    "pt": "Encontrar o que torna um teste instável e corrigir a causa, não o sintoma.",
+    "en": "Find what makes a test flaky and fix the cause, not the symptom."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Release",
+   "ato": 4,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "Estratégia de qualidade e risco",
+    "en": "Quality strategy and risk"
+   },
+   "missao": {
+    "pt": "Decidir a prontidão com evidências.",
+    "en": "Decide readiness with evidence."
+   },
+   "sabe": {
+    "pt": "Montar uma estratégia de testes por risco e defender se o produto está pronto.",
+    "en": "Build a risk-based test strategy and defend whether the product is ready."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Receber o relato e achar o problema.",
+    "en": "Get the report and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Registrar o resultado esperado.",
+    "en": "Write down the expected result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Escolher entradas e montar os casos.",
+    "en": "Choose inputs and build the cases."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Testar",
+    "en": "Test"
+   },
+   "desc": {
+    "pt": "Comparar esperado e observado.",
+    "en": "Compare expected and observed."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Refletir",
+    "en": "Reflect"
+   },
+   "desc": {
+    "pt": "Explicar o erro, a alternativa e o limite.",
+    "en": "Explain the mistake, the alternative and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O desconto que escapou",
+   "en": "The discount that slipped away"
+  },
+  "cena": {
+   "pt": "Uma loja dá 10% de desconto em compras a partir de R$ 100,00. A implementação, porém, usa “valor maior que 100”.",
+   "en": "A shop gives 10% off purchases from R$ 100.00. The code, however, uses “amount greater than 100”."
+  },
+  "acao": {
+   "pt": "Você escolhe as entradas, registra o esperado e o observado e demonstra a falha antes de mexer na regra.",
+   "en": "You choose the inputs, record expected and observed results and demonstrate the failure before touching the rule."
+  },
+  "criterio": {
+   "pt": "R$ 99,99 não recebe desconto; R$ 100,00 e R$ 100,01 recebem. É o caso exato da fronteira que revela o erro.",
+   "en": "R$ 99.99 gets no discount; R$ 100.00 and R$ 100.01 do. The exact boundary case is the one that reveals the bug."
+  },
+  "transferencia": {
+   "pt": "Agora entram valores inválidos e uma regra de arredondamento explícita. Quais casos você acrescenta?",
+   "en": "Now invalid amounts and an explicit rounding rule come in. Which cases do you add?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você no Instituto",
+  "en": "Who is with you at the Institute"
+ },
+ "personagens": [
+  {
+   "nome": "Gecko",
+   "arte": "p-gecko",
+   "cor": "#3f8f5a",
+   "papel": {
+    "pt": "Guia · inspetora de qualidade",
+    "en": "Guide · quality inspector"
+   },
+   "desc": {
+    "pt": "Gruda em qualquer detalhe e não larga até reproduzir a falha. Faz a pergunta certa, mas deixa a investigação com você.",
+    "en": "Sticks to every detail and won't let go until the failure is reproduced. She asks the right question, but leaves the investigation to you."
+   }
+  },
+  {
+   "nome": "Juno",
+   "arte": "p-aprendiz",
+   "cor": "#c46a3a",
+   "papel": {
+    "pt": "Aprendiz · testador novo",
+    "en": "Apprentice · new tester"
+   },
+   "desc": {
+    "pt": "Escreve vinte casos parecidos e acha que está tudo coberto. As hipóteses incompletas dele são o ponto de partida dos casos.",
+    "en": "Writes twenty similar cases and thinks everything is covered. His incomplete hypotheses are where each case starts."
+   }
+  },
+  {
+   "nome": "Dra. Iris",
+   "arte": "p-mentora",
+   "cor": "#2f5d8a",
+   "papel": {
+    "pt": "Mentora de campo · líder de qualidade",
+    "en": "Field mentor · quality lead"
+   },
+   "desc": {
+    "pt": "Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?",
+    "en": "Has heard plenty of “works on my machine”. She questions every result: how do you know this test would fail if the code were wrong?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Um plano de testes que se defende sozinho",
+   "en": "A test plan that defends itself"
+  },
+  "texto": {
+   "pt": "Entregar o plano de testes de um serviço fictício, com reproduções, evidências de correção e os riscos que ainda ficam.",
+   "en": "Deliver the test plan for a fictional service, with reproductions, evidence of fixes and the risks that remain."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Compreensão",
+    "en": "Understanding"
+   },
+   "peso": 20,
+   "ev": {
+    "pt": "Explica conceitos e pré-condições.",
+    "en": "Explains concepts and preconditions."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicação",
+    "en": "Application"
+   },
+   "peso": 30,
+   "ev": {
+    "pt": "Resolve a tarefa e valida o resultado.",
+    "en": "Solves the task and validates the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferência",
+    "en": "Transfer"
+   },
+   "peso": 30,
+   "ev": {
+    "pt": "Adapta o método a um problema que não viu.",
+    "en": "Adapts the method to a problem it has not seen."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Justificativa",
+    "en": "Justification"
+   },
+   "peso": 20,
+   "ev": {
+    "pt": "Comunica limites, escolhas e riscos.",
+    "en": "Communicates limits, choices and risks."
+   }
+  }
+ ],
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Observe",
+   "Specification",
+   "Boundaries",
+   "Unit"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Evidência, não volume",
+  "en": "Evidence, not volume"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Cobertura não é qualidade",
+    "en": "Coverage is not quality"
+   },
+   "d": {
+    "pt": "O jogo não premia quantidade de casos repetidos. Vale o teste que pegaria o erro.",
+    "en": "The game doesn't reward piles of repeated cases. What counts is the test that would catch the bug."
+   }
+  },
+  {
+   "t": {
+    "pt": "Tudo simulado",
+    "en": "Everything simulated"
+   },
+   "d": {
+    "pt": "Serviços, lojas e incidentes de mentira, feitos para quebrar sem medo.",
+    "en": "Pretend services, shops and incidents, built to break without fear."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora.",
+    "en": "No timer, no mandatory ranking, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, texto ampliável, alternativa em texto para gráficos e feedback que não depende só de cor ou som.",
+    "en": "Keyboard and visible focus, scalable text, text alternatives for charts and feedback that never relies on colour or sound alone."
+   }
+  }
+ ]
+}

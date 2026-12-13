@@ -1,0 +1,35 @@
+# Confere se o index.html está em dia com conteudo/ e roda a auditoria de acessibilidade (axe-core,
+# WCAG 2.2 AA) no computador, no celular e em 320 px. Detalhes em ACESSIBILIDADE.md.
+name: Verificar site
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/gerar.py --conferir
+  acessibilidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Playwright e axe-core
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Servir o site
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
+      - name: Acessibilidade
+        run: node testes/acessibilidade.mjs http://localhost:8000/

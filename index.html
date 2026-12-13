@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
+<title>Curso de testes de software grátis, do zero · Gecko.test</title>
+<meta name="description" content="Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em breve, em português e inglês.">
+<meta name="theme-color" content="#f2ead8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/gecko-test/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/gecko-test/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Curso de testes de software grátis, do zero · Gecko.test">
+<meta property="og:description" content="Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em breve, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/tema.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de testes de software grátis, do zero · Gecko.test",
+ "description": "Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em breve, em português e inglês.",
+ "url": "https://yucavalcante.com/gecko-test/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "testes de software",
+  "QA",
+  "testes unitários",
+  "valores-limite",
+  "mocks e stubs",
+  "testes end-to-end",
+  "TDD e BDD",
+  "testes de regressão"
+ ],
+ "image": "https://yucavalcante.com/gecko-test/img/capa.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 1: Observe",
+   "description": "Qualidade, defeito, erro e falha"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 2: Specification",
+   "description": "Critérios de aceitação e oráculos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 3: Boundaries",
+   "description": "Classes de equivalência e valores-limite"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 4: Unit",
+   "description": "Testes unitários e isolamento"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 5: Doubles",
+   "description": "Mocks, stubs e fakes"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 6: Integration",
+   "description": "Contratos, integração e dados de teste"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 7: Journey",
+   "description": "Testes end-to-end e acessibilidade"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 8: Design",
+   "description": "TDD, BDD e refatoração"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 9: Regression",
+   "description": "Cobertura, mutação e regressão"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Performance",
+   "description": "Carga, latência e critérios de serviço"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Reliability",
+   "description": "Testes instáveis, falhas intermitentes e triagem"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Release",
+   "description": "Estratégia de qualidade e risco"
+  }
+ ]
+}
+</script>
+</head>
+<body data-titulo-pt="Curso de testes de software grátis, do zero · Gecko.test" data-titulo-en="Free software testing course, from scratch · Gecko.test">
+<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
+<div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="900" fill="#f2ead8"/>
+<g stroke="#1d2a22" stroke-opacity=".05"><path d="M0 120H1440M0 240H1440M0 360H1440M0 480H1440M0 600H1440M0 720H1440M0 840H1440"/><path d="M160 0V900" stroke="#b8432f" stroke-opacity=".12"/></g>
+<g fill="none" stroke="#1d2a22" stroke-opacity=".07" stroke-width="2"><rect x="1060" y="90" width="220" height="150" rx="4" transform="rotate(6 1170 165)"/><rect x="80" y="640" width="200" height="140" rx="4" transform="rotate(-5 180 710)"/></g>
+<g fill="#3f8f5a" fill-opacity=".10"><circle cx="1210" cy="620" r="70"/><circle cx="380" cy="160" r="40"/></g>
+<g fill="none" stroke="#b8432f" stroke-opacity=".14" stroke-width="4"><rect x="1150" y="560" width="150" height="56" rx="6" transform="rotate(-12 1225 588)"/></g>
+</svg></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Gecko<b>.test</b></span></a>
+    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#ementa"><span data-pt="Ementa" data-en="Syllabus">Ementa</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
+    <div class="ajustes">
+      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="hero" id="inicio" aria-labelledby="titulo">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Qualidade e testes de software" data-en="Software quality and testing">Qualidade e testes de software</span></p>
+        <h1 id="titulo">Gecko<span>.test</span></h1>
+        <p class="slogan" lang="en">Find it. Fix it. Prove it.</p>
+        <p class="lead" data-pt="Produtos chegam ao Instituto Prisma com sintomas vagos: “às vezes o desconto some”. Com a lagartixa Gecko, você reproduz a falha, encontra a causa, escreve o teste que a pega e prova que a correção resolve." data-en="Products reach the Prisma Institute with vague symptoms: “sometimes the discount disappears”. With Gecko the lizard, you reproduce the failure, find the cause, write the test that catches it and prove the fix works.">Produtos chegam ao Instituto Prisma com sintomas vagos: “às vezes o desconto some”. Com a lagartixa Gecko, você reproduz a falha, encontra a causa, escreve o teste que a pega e prova que a correção resolve.</p>
+        <div class="hero-acoes">
+          <a class="btn primario" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
+          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
+        </div>
+        <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
+      </div>
+      <div class="hero-arte">
+        <div class="mascote"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gk-t"><title id="gk-t">Gecko, a lagartixa inspetora, examina um caso de teste com a lupa num quadro de evidências</title>
+<defs><clipPath id="qc"><circle cx="220" cy="214" r="176"/></clipPath></defs>
+<circle cx="220" cy="214" r="190" fill="none" stroke="#3f8f5a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10" class="orbita"/>
+<circle cx="220" cy="214" r="176" fill="#e4d6b6" stroke="#1d2a22" stroke-width="3"/>
+<g clip-path="url(#qc)">
+ <g stroke="#1d2a22" stroke-opacity=".07"><path d="M40 80H400M40 120H400M40 160H400M40 200H400M40 240H400M40 280H400M40 320H400M40 360H400"/></g>
+ <g class="ficha f1" transform="translate(70 92) rotate(-6)"><rect width="120" height="86" rx="4" fill="#fffaf0" stroke="#1d2a22" stroke-width="3"/><path d="M12 22h70M12 40h90M12 58h56" stroke="#1d2a22" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="-2" r="7" fill="#b8432f" stroke="#1d2a22" stroke-width="2.5"/></g>
+ <g class="ficha f2" transform="translate(268 300) rotate(5)"><rect width="128" height="90" rx="4" fill="#fffaf0" stroke="#1d2a22" stroke-width="3"/><text x="14" y="30" font-family="Courier Prime, monospace" font-size="15" font-weight="700" fill="#1d2a22">≥ 100</text><path d="M14 48h96M14 66h70" stroke="#1d2a22" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="-2" r="7" fill="#3f8f5a" stroke="#1d2a22" stroke-width="2.5"/></g>
+ <path d="M130 135 C190 170 230 200 314 252" fill="none" stroke="#b8432f" stroke-width="2.5" stroke-dasharray="5 6" class="trilha"/>
+</g>
+<g class="gecko" transform="translate(206 214) scale(1.12)">
+ <path class="cauda" d="M-30 40 C-70 70 -80 120 -40 140 C-10 154 10 130 -6 116" fill="none" stroke="#1d2a22" stroke-width="22" stroke-linecap="round"/>
+ <path class="cauda" d="M-30 40 C-70 70 -80 120 -40 140 C-10 154 10 130 -6 116" fill="none" stroke="#5fb07a" stroke-width="14" stroke-linecap="round"/>
+ <g class="patas" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="pt1"><path d="M-24 -8 L-48 -24 L-66 -40" stroke="#1d2a22" stroke-width="15"/><path d="M-24 -8 L-48 -24 L-66 -40" stroke="#5fb07a" stroke-width="8"/></g>
+  <g class="pt2"><path d="M-22 46 L-48 58 L-66 72" stroke="#1d2a22" stroke-width="15"/><path d="M-22 46 L-48 58 L-66 72" stroke="#5fb07a" stroke-width="8"/></g>
+  <g class="pt3"><path d="M22 46 L46 62 L62 78" stroke="#1d2a22" stroke-width="15"/><path d="M22 46 L46 62 L62 78" stroke="#5fb07a" stroke-width="8"/></g>
+  <g class="pt1" fill="#5fb07a" stroke="#1d2a22" stroke-width="3.5"><circle cx="-70" cy="-42" r="5.5"/><circle cx="-64" cy="-50" r="5.5"/><circle cx="-74" cy="-33" r="5.5"/></g>
+  <g class="pt2" fill="#5fb07a" stroke="#1d2a22" stroke-width="3.5"><circle cx="-70" cy="74" r="5.5"/><circle cx="-74" cy="64" r="5.5"/><circle cx="-62" cy="80" r="5.5"/></g>
+  <g class="pt3" fill="#5fb07a" stroke="#1d2a22" stroke-width="3.5"><circle cx="66" cy="80" r="5.5"/><circle cx="70" cy="70" r="5.5"/><circle cx="58" cy="84" r="5.5"/></g>
+ </g>
+ <ellipse cx="0" cy="18" rx="36" ry="48" fill="#5fb07a" stroke="#1d2a22" stroke-width="5"/>
+ <g fill="#3f8f5a"><circle cx="-12" cy="8" r="5"/><circle cx="10" cy="22" r="6"/><circle cx="-6" cy="40" r="4"/><circle cx="14" cy="-2" r="4"/></g>
+ <g class="cabeca">
+  <ellipse cx="0" cy="-56" rx="44" ry="36" fill="#5fb07a" stroke="#1d2a22" stroke-width="5"/>
+  <g class="olho"><circle cx="-22" cy="-70" r="15" fill="#fffaf0" stroke="#1d2a22" stroke-width="4"/><ellipse class="pupila" cx="-20" cy="-69" rx="4" ry="9" fill="#1d2a22"/></g>
+  <g class="olho"><circle cx="22" cy="-70" r="15" fill="#fffaf0" stroke="#1d2a22" stroke-width="4"/><ellipse class="pupila" cx="24" cy="-69" rx="4" ry="9" fill="#1d2a22"/></g>
+  <path d="M-18 -40 C-8 -32 8 -32 18 -40" fill="none" stroke="#1d2a22" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="-30" cy="-46" r="5" fill="#e98a74" fill-opacity=".7"/><circle cx="30" cy="-46" r="5" fill="#e98a74" fill-opacity=".7"/>
+ </g>
+ <g class="lupa">
+  <path d="M26 -6 L62 -40" stroke="#1d2a22" stroke-width="5"/>
+  <path d="M30 -6 L48 8" stroke="#5fb07a" stroke-width="12" stroke-linecap="round"/><path d="M30 -6 L48 8" stroke="#1d2a22" stroke-width="3" stroke-opacity=".0"/>
+  <path d="M56 -34 L72 -50" stroke="#6b4a2b" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="92" cy="-72" r="30" fill="#cfe8f0" fill-opacity=".6" stroke="#1d2a22" stroke-width="6"/>
+  <path d="M76 -84 a20 20 0 0 1 16 -8" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</g>
+<g class="carimbo" transform="translate(330 120) rotate(-12)"><rect x="-58" y="-22" width="116" height="44" rx="6" fill="none" stroke="#b8432f" stroke-width="5"/><text x="0" y="9" text-anchor="middle" font-family="Courier Prime, monospace" font-size="24" font-weight="700" fill="#b8432f">PROVADO</text></g>
+</svg></div>
+        <figure class="widget" aria-label="Ficha de evidências · simulada" data-aria-pt="Ficha de evidências · simulada" data-aria-en="Evidence log · simulated">
+          <figcaption><span data-pt="Ficha de evidências · simulada" data-en="Evidence log · simulated">Ficha de evidências · simulada</span><span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+          <ol class="w-linhas"><li class="w-info"><time>#01</time><b>CASO</b><span data-pt="R$ 99,99 → sem desconto" data-en="R$ 99.99 → no discount">R$ 99,99 → sem desconto</span></li><li class="w-ok"><time>#02</time><b>PASSOU</b><span data-pt="R$ 100,01 → 10% aplicado" data-en="R$ 100.01 → 10% applied">R$ 100,01 → 10% aplicado</span></li><li class="w-alerta"><time>#03</time><b>FALHOU</b><span data-pt="R$ 100,00 → esperado 10%, veio 0%" data-en="R$ 100.00 → expected 10%, got 0%">R$ 100,00 → esperado 10%, veio 0%</span></li><li class="w-info"><time>#03</time><b>CAUSA</b><span data-pt="regra usa &gt; 100 em vez de ≥ 100" data-en="rule uses &gt; 100 instead of ≥ 100">regra usa &gt; 100 em vez de ≥ 100</span></li><li class="w-ok"><time>#03</time><b>PASSOU</b><span data-pt="corrigido · fronteira coberta" data-en="fixed · boundary covered">corrigido · fronteira coberta</span></li><li class="w-alerta"><time>#04</time><b>FLAKY</b><span data-pt="falha 1 em 20 · depende do relógio" data-en="fails 1 in 20 · depends on the clock">falha 1 em 20 · depende do relógio</span></li><li class="w-ok"><time>#05</time><b>MUTANTE</b><span data-pt="troca de ≥ por &gt; foi detectada" data-en="swapping ≥ for &gt; was caught">troca de ≥ por &gt; foi detectada</span></li></ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="bloco faixa">
+    <div class="wrap sobre">
+      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Hermit.rs ensina a confiabilidade que a linguagem dá; Gecko.test ensina a que você precisa provar: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta." data-en="Hermit.rs teaches the reliability a language gives you; Gecko.test teaches the kind you have to prove: design good cases, isolate what matters and leave evidence that a bug will not come back.">Hermit.rs ensina a confiabilidade que a linguagem dá; Gecko.test ensina a que você precisa provar: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.</p></div>
+      <dl class="revela">
+        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Quem já entende funções e regras de negócio simples. Os casos começam visuais, antes de qualquer automação." data-en="People who already understand functions and simple business rules. Cases start visual, before any automation.">Quem já entende funções e regras de negócio simples. Os casos começam visuais, antes de qualquer automação.</dd></div>
+        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Trilha de Engenharia de Software, depois do Ant.api e antes do Heron.arch." data-en="Software Engineering track, after Ant.api and before Heron.arch.">Trilha de Engenharia de Software, depois do Ant.api e antes do Heron.arch.</dd></div>
+        <div><dt data-pt="Número no portfólio" data-en="Portfolio number">Número no portfólio</dt><dd>Nº 09 · Core Learning Games</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="jornada" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="A jornada" data-en="The journey">A jornada</span></small><span data-pt="Quatro atos, do primeiro sintoma à decisão de lançar" data-en="Four acts, from the first symptom to the release decision">Quatro atos, do primeiro sintoma à decisão de lançar</span></h2>
+      <p class="intro" data-pt="A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um caso em que você defende as suas evidências." data-en="Difficulty grows with the complexity of the problem, never with speed. Each act ends with a case where you defend your evidence.">A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um caso em que você defende as suas evidências.</p>
+      <ol class="atos"><li class="revela"><span class="num">01</span><h3 data-pt="Reconhecer" data-en="Recognise">Reconhecer</h3><p data-pt="Separar erro, defeito e falha, transformar requisitos em critérios e escolher as entradas que contam." data-en="Tell error, defect and failure apart, turn requirements into criteria and choose the inputs that matter.">Separar erro, defeito e falha, transformar requisitos em critérios e escolher as entradas que contam.</p><span class="a-mundos">Observe, Specification, Boundaries</span></li><li class="revela"><span class="num">02</span><h3 data-pt="Construir" data-en="Build">Construir</h3><p data-pt="Escrever testes unitários, simular dependências e validar a fronteira entre componentes." data-en="Write unit tests, simulate dependencies and validate the boundary between components.">Escrever testes unitários, simular dependências e validar a fronteira entre componentes.</p><span class="a-mundos">Unit, Doubles, Integration</span></li><li class="revela"><span class="num">03</span><h3 data-pt="Diagnosticar" data-en="Diagnose">Diagnosticar</h3><p data-pt="Testar jornadas inteiras, deixar o teste guiar o código e pegar mudanças silenciosas." data-en="Test whole journeys, let the test drive the code and catch silent changes.">Testar jornadas inteiras, deixar o teste guiar o código e pegar mudanças silenciosas.</p><span class="a-mundos">Journey, Design, Regression</span></li><li class="revela"><span class="num">04</span><h3 data-pt="Defender" data-en="Defend">Defender</h3><p data-pt="Medir sob carga, domar testes instáveis e decidir, com evidências, se dá para lançar." data-en="Measure under load, tame flaky tests and decide, with evidence, whether it can ship.">Medir sob carga, domar testes instáveis e decidir, com evidências, se dá para lançar.</p><span class="a-mundos">Performance, Reliability, Release</span></li></ol>
+    </div>
+  </section>
+
+  <section id="ementa" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ementa" data-en="Syllabus">Ementa</span></small><span data-pt="12 mundos, do primeiro passo à entrega" data-en="12 worlds, from first step to delivery">12 mundos, do primeiro passo à entrega</span></h2>
+      <p class="intro" data-pt="Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão." data-en="Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission.">Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act"><button type="button" data-filtro="todos" aria-pressed="true"><span data-pt="Todos" data-en="All">Todos</span></button><button type="button" data-filtro="1" aria-pressed="false"><span data-pt="Ato 1 · Reconhecer" data-en="Act 1 · Recognise">Ato 1 · Reconhecer</span></button><button type="button" data-filtro="2" aria-pressed="false"><span data-pt="Ato 2 · Construir" data-en="Act 2 · Build">Ato 2 · Construir</span></button><button type="button" data-filtro="3" aria-pressed="false"><span data-pt="Ato 3 · Diagnosticar" data-en="Act 3 · Diagnose">Ato 3 · Diagnosticar</span></button><button type="button" data-filtro="4" aria-pressed="false"><span data-pt="Ato 4 · Defender" data-en="Act 4 · Defend">Ato 4 · Defender</span></button></div>
+      <ol class="mundos" id="lista-mundos">
+        <li class="mundo" data-ato="1" style="--i:0">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='21' cy='21' r='12'/><path d='M30 30l11 11'/><path d='M15 21a6 6 0 0 1 6-6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><h3 class="m-nome" lang="en">Observe</h3><span class="m-comp" data-pt="Qualidade, defeito, erro e falha" data-en="Quality, defect, error and failure">Qualidade, defeito, erro e falha</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Reproduzir um incidente." data-en="Reproduce an incident.">Reproduzir um incidente.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma." data-en="Reproduce a reported failure and say what is error, defect and symptom.">Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:1">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M12 6h17l9 9v27H12z'/><path d='M29 6v9h9M18 24h14M18 30h14M18 36h9'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><h3 class="m-nome" lang="en">Specification</h3><span class="m-comp" data-pt="Critérios de aceitação e oráculos" data-en="Acceptance criteria and oracles">Critérios de aceitação e oráculos</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Transformar requisitos em casos de teste." data-en="Turn requirements into test cases.">Transformar requisitos em casos de teste.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever critérios de aceitação que deixam claro quando algo está certo." data-en="Write acceptance criteria that make it clear when something is right.">Escrever critérios de aceitação que deixam claro quando algo está certo.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:2">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='5' y='17' width='38' height='14' rx='2'/><path d='M12 17v6M19 17v4M26 17v6M33 17v4M40 17v6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><h3 class="m-nome" lang="en">Boundaries</h3><span class="m-comp" data-pt="Classes de equivalência e valores-limite" data-en="Equivalence classes and boundary values">Classes de equivalência e valores-limite</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escolher entradas representativas." data-en="Choose representative inputs.">Escolher entradas representativas.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Achar as fronteiras de uma regra e testar exatamente nelas." data-en="Find a rule&#x27;s boundaries and test right on them.">Achar as fronteiras de uma regra e testar exatamente nelas.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:3">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><circle cx='24' cy='24' r='10'/><circle cx='24' cy='24' r='3'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><h3 class="m-nome" lang="en">Unit</h3><span class="m-comp" data-pt="Testes unitários e isolamento" data-en="Unit tests and isolation">Testes unitários e isolamento</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Validar uma função com casos contrastantes." data-en="Validate a function with contrasting cases.">Validar uma função com casos contrastantes.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever testes unitários pequenos, legíveis e independentes." data-en="Write small, readable, independent unit tests.">Escrever testes unitários pequenos, legíveis e independentes.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:4">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 16c6-3 12-3 18 0 6-3 12-3 18 0 0 10-4 18-10 18-4 0-6-4-8-4s-4 4-8 4C10 34 6 26 6 16z'/><circle cx='15' cy='22' r='3'/><circle cx='33' cy='22' r='3'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><h3 class="m-nome" lang="en">Doubles</h3><span class="m-comp" data-pt="Mocks, stubs e fakes" data-en="Mocks, stubs and fakes">Mocks, stubs e fakes</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Simular dependências sabendo os limites." data-en="Simulate dependencies knowing their limits.">Simular dependências sabendo os limites.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher entre mock, stub e fake e saber o que cada um esconde." data-en="Choose between mock, stub and fake and know what each one hides.">Escolher entre mock, stub e fake e saber o que cada um esconde.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:5">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='m24 6 18 9-18 9-18-9z'/><path d='m6 24 18 9 18-9M6 33l18 9 18-9'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><h3 class="m-nome" lang="en">Integration</h3><span class="m-comp" data-pt="Contratos, integração e dados de teste" data-en="Contracts, integration and test data">Contratos, integração e dados de teste</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Validar as fronteiras entre componentes." data-en="Validate the boundaries between components.">Validar as fronteiras entre componentes.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Testar onde duas partes se encontram, com dados de teste controlados." data-en="Test where two parts meet, with controlled test data.">Testar onde duas partes se encontram, com dados de teste controlados.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:6">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M8 17h28M30 11l6 6-6 6'/><path d='M40 31H12M18 25l-6 6 6 6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><h3 class="m-nome" lang="en">Journey</h3><span class="m-comp" data-pt="Testes end-to-end e acessibilidade" data-en="End-to-end and accessibility testing">Testes end-to-end e acessibilidade</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Testar uma jornada completa." data-en="Test a complete journey.">Testar uma jornada completa.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela." data-en="Cover a journey end to end, including keyboard and screen reader users.">Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:7">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M17 30a12 12 0 1 1 14 0v5H17z'/><path d='M19 40h10M21 44h6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><h3 class="m-nome" lang="en">Design</h3><span class="m-comp" data-pt="TDD, BDD e refatoração" data-en="TDD, BDD and refactoring">TDD, BDD e refatoração</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Evoluir uma regra a partir do teste." data-en="Evolve a rule starting from the test.">Evoluir uma regra a partir do teste.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Deixar o teste guiar o código e refatorar sem medo de quebrar." data-en="Let the test drive the code and refactor without fear of breaking it.">Deixar o teste guiar o código e refatorar sem medo de quebrar.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:8">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 36 17 26l8 6 17-18'/><path d='M34 14h8v8'/><path d='M6 42h36' stroke-dasharray='3 4'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><h3 class="m-nome" lang="en">Regression</h3><span class="m-comp" data-pt="Cobertura, mutação e regressão" data-en="Coverage, mutation and regression">Cobertura, mutação e regressão</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Detectar uma alteração silenciosa." data-en="Catch a silent change.">Detectar uma alteração silenciosa.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Saber por que cobertura alta não basta e usar mutação para medir os testes." data-en="Know why high coverage is not enough and use mutation to measure your tests.">Saber por que cobertura alta não basta e usar mutação para medir os testes.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:9">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M27 4 10 27h12l-3 17 19-25H26z'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><h3 class="m-nome" lang="en">Performance</h3><span class="m-comp" data-pt="Carga, latência e critérios de serviço" data-en="Load, latency and service criteria">Carga, latência e critérios de serviço</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar resultados sob carga." data-en="Compare results under load.">Comparar resultados sob carga.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Medir latência sob carga e comparar com um critério de serviço combinado." data-en="Measure latency under load and compare it with an agreed service criterion.">Medir latência sob carga e comparar com um critério de serviço combinado.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:10">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 26h9l4-10 6 18 5-14 4 6h12'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><h3 class="m-nome" lang="en">Reliability</h3><span class="m-comp" data-pt="Testes instáveis, falhas intermitentes e triagem" data-en="Flaky tests, intermittent failures and triage">Testes instáveis, falhas intermitentes e triagem</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Isolar as condições de execução." data-en="Isolate the execution conditions.">Isolar as condições de execução.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Encontrar o que torna um teste instável e corrigir a causa, não o sintoma." data-en="Find what makes a test flaky and fix the cause, not the symptom.">Encontrar o que torna um teste instável e corrigir a causa, não o sintoma.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:11">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 6 39 12v10c0 10-7 17-15 20C16 39 9 32 9 22V12z'/><path d='m17 23 5 5 9-10'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><h3 class="m-nome" lang="en">Release</h3><span class="m-comp" data-pt="Estratégia de qualidade e risco" data-en="Quality strategy and risk">Estratégia de qualidade e risco</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Decidir a prontidão com evidências." data-en="Decide readiness with evidence.">Decidir a prontidão com evidências.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Montar uma estratégia de testes por risco e defender se o produto está pronto." data-en="Build a risk-based test strategy and defend whether the product is ready.">Montar uma estratégia de testes por risco e defender se o produto está pronto.</span></p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="missao" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
+      <ol class="ciclo"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Receber o relato e achar o problema." data-en="Get the report and spot the problem.">Receber o relato e achar o problema.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Registrar o resultado esperado." data-en="Write down the expected result.">Registrar o resultado esperado.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Escolher entradas e montar os casos." data-en="Choose inputs and build the cases.">Escolher entradas e montar os casos.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Comparar esperado e observado." data-en="Compare expected and observed.">Comparar esperado e observado.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></li><li class="revela"><span class="c-n">06</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
+
+      <div class="demo revela">
+        <div class="demo-cab"><span class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></span><h3 data-pt="O desconto que escapou" data-en="The discount that slipped away">O desconto que escapou</h3></div>
+        <div class="demo-grade">
+          <div class="demo-passo"><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="Uma loja dá 10% de desconto em compras a partir de R$ 100,00. A implementação, porém, usa “valor maior que 100”." data-en="A shop gives 10% off purchases from R$ 100.00. The code, however, uses “amount greater than 100”.">Uma loja dá 10% de desconto em compras a partir de R$ 100,00. A implementação, porém, usa “valor maior que 100”.</p></div>
+          <div class="demo-passo"><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você escolhe as entradas, registra o esperado e o observado e demonstra a falha antes de mexer na regra." data-en="You choose the inputs, record expected and observed results and demonstrate the failure before touching the rule.">Você escolhe as entradas, registra o esperado e o observado e demonstra a falha antes de mexer na regra.</p></div>
+          <div class="demo-passo ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="R$ 99,99 não recebe desconto; R$ 100,00 e R$ 100,01 recebem. É o caso exato da fronteira que revela o erro." data-en="R$ 99.99 gets no discount; R$ 100.00 and R$ 100.01 do. The exact boundary case is the one that reveals the bug.">R$ 99,99 não recebe desconto; R$ 100,00 e R$ 100,01 recebem. É o caso exato da fronteira que revela o erro.</p></div>
+          <div class="demo-passo"><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Agora entram valores inválidos e uma regra de arredondamento explícita. Quais casos você acrescenta?" data-en="Now invalid amounts and an explicit rounding rule come in. Which cases do you add?">Agora entram valores inválidos e uma regra de arredondamento explícita. Quais casos você acrescenta?</p></div>
+        </div>
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M20 120H240" stroke="#1d2a22" stroke-width="3"/>
+<g font-family="Courier Prime, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#1d2a22">
+<path d="M60 112v16M130 112v16M200 112v16" stroke="#1d2a22" stroke-width="3"/>
+<text x="60" y="148">99,99</text><text x="130" y="148">100,00</text><text x="200" y="148">100,01</text></g>
+<g class="c1"><circle cx="60" cy="86" r="16" fill="#fffaf0" stroke="#1d2a22" stroke-width="3"/><text x="60" y="91" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#1d2a22">0%</text></g>
+<g class="c2"><circle cx="130" cy="86" r="16" fill="#b8432f" stroke="#1d2a22" stroke-width="3"/><path d="M123 79l14 14M137 79l-14 14" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/></g>
+<g class="c3"><circle cx="200" cy="86" r="16" fill="#3f8f5a" stroke="#1d2a22" stroke-width="3"/><text x="200" y="91" text-anchor="middle" font-family="Courier Prime, monospace" font-size="12" font-weight="700" fill="#fffaf0">10%</text></g>
+<g class="selo" transform="translate(130 40)"><rect x="-50" y="-18" width="100" height="36" rx="6" fill="#fffaf0" stroke="#b8432f" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Courier Prime, monospace" font-size="17" font-weight="700" fill="#b8432f">≥ 100</text></g>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="personagens" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está com você no Instituto" data-en="Who is with you at the Institute">Quem está com você no Instituto</span></h2>
+      <ul class="pers"><li class="revela" style="--c:#3f8f5a">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="40" cy="44" rx="30" ry="26" fill="#5fb07a" stroke="#1d2a22" stroke-width="3.5"/><circle cx="27" cy="34" r="11" fill="#fffaf0" stroke="#1d2a22" stroke-width="3"/><circle cx="53" cy="34" r="11" fill="#fffaf0" stroke="#1d2a22" stroke-width="3"/><ellipse cx="28" cy="35" rx="3" ry="7" fill="#1d2a22"/><ellipse cx="54" cy="35" rx="3" ry="7" fill="#1d2a22"/><path d="M26 56c8 6 20 6 28 0" fill="none" stroke="#1d2a22" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="50" r="4" fill="#e98a74" fill-opacity=".7"/><circle cx="64" cy="50" r="4" fill="#e98a74" fill-opacity=".7"/><circle cx="40" cy="22" r="3" fill="#3f8f5a"/><circle cx="48" cy="18" r="2.5" fill="#3f8f5a"/></svg></div>
+          <h3>Gecko</h3><p class="p-papel" data-pt="Guia · inspetora de qualidade" data-en="Guide · quality inspector">Guia · inspetora de qualidade</p><p data-pt="Gruda em qualquer detalhe e não larga até reproduzir a falha. Faz a pergunta certa, mas deixa a investigação com você." data-en="Sticks to every detail and won&#x27;t let go until the failure is reproduced. She asks the right question, but leaves the investigation to you.">Gruda em qualquer detalhe e não larga até reproduzir a falha. Faz a pergunta certa, mas deixa a investigação com você.</p>
+        </li><li class="revela" style="--c:#c46a3a">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 74c2-16 12-24 26-24s24 8 26 24z" fill="#c46a3a" stroke="#1d2a22" stroke-width="3"/><circle cx="40" cy="35" r="17" fill="#8a5a3c" stroke="#1d2a22" stroke-width="3"/><path d="M22 30c0-14 36-16 36 0-6-6-30-6-36 0z" fill="#1d2a22"/><circle cx="34" cy="37" r="2.6" fill="#1d2a22"/><circle cx="46" cy="37" r="2.6" fill="#1d2a22"/><path d="M34 45c4 3 8 3 12 0" fill="none" stroke="#1d2a22" stroke-width="2.5" stroke-linecap="round"/><rect x="50" y="54" width="16" height="20" rx="2" fill="#fffaf0" stroke="#1d2a22" stroke-width="2"/><path d="M53 59h10M53 64h10M53 69h6" stroke="#1d2a22" stroke-width="1.6"/></svg></div>
+          <h3>Juno</h3><p class="p-papel" data-pt="Aprendiz · testador novo" data-en="Apprentice · new tester">Aprendiz · testador novo</p><p data-pt="Escreve vinte casos parecidos e acha que está tudo coberto. As hipóteses incompletas dele são o ponto de partida dos casos." data-en="Writes twenty similar cases and thinks everything is covered. His incomplete hypotheses are where each case starts.">Escreve vinte casos parecidos e acha que está tudo coberto. As hipóteses incompletas dele são o ponto de partida dos casos.</p>
+        </li><li class="revela" style="--c:#2f5d8a">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 74c2-16 12-24 28-24s26 8 28 24z" fill="#2f5d8a" stroke="#1d2a22" stroke-width="3"/><path d="M20 40c-2-20 10-28 20-28s22 8 20 28c-2 8-6 12-8 14H28c-2-2-6-6-8-14z" fill="#4a3a32"/><circle cx="40" cy="36" r="16" fill="#e0b28e" stroke="#1d2a22" stroke-width="3"/><g fill="none" stroke="#1d2a22" stroke-width="2.4"><rect x="27" y="31" width="11" height="8" rx="2"/><rect x="42" y="31" width="11" height="8" rx="2"/><path d="M38 35h4"/></g><path d="M35 45c3 2 7 2 10 0" fill="none" stroke="#1d2a22" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <h3>Dra. Iris</h3><p class="p-papel" data-pt="Mentora de campo · líder de qualidade" data-en="Field mentor · quality lead">Mentora de campo · líder de qualidade</p><p data-pt="Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?" data-en="Has heard plenty of “works on my machine”. She questions every result: how do you know this test would fail if the code were wrong?">Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?</p>
+        </li></ul>
+    </div>
+  </section>
+
+  <section id="projeto" class="bloco">
+    <div class="wrap final">
+      <div class="revela">
+        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="Um plano de testes que se defende sozinho" data-en="A test plan that defends itself">Um plano de testes que se defende sozinho</span></h2>
+        <p data-pt="Entregar o plano de testes de um serviço fictício, com reproduções, evidências de correção e os riscos que ainda ficam." data-en="Deliver the test plan for a fictional service, with reproductions, evidence of fixes and the risks that remain.">Entregar o plano de testes de um serviço fictício, com reproduções, evidências de correção e os riscos que ainda ficam.</p>
+        <ul class="rubrica"><li class="revela" style="--peso:20"><b data-pt="Compreensão" data-en="Understanding">Compreensão</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</span></li><li class="revela" style="--peso:30"><b data-pt="Aplicação" data-en="Application">Aplicação</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</span></li><li class="revela" style="--peso:30"><b data-pt="Transferência" data-en="Transfer">Transferência</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Adapta o método a um problema que não viu." data-en="Adapts the method to a problem it has not seen.">Adapta o método a um problema que não viu.</span></li><li class="revela" style="--peso:20"><b data-pt="Justificativa" data-en="Justification">Justificativa</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</span></li></ul>
+        <p class="nota" data-pt="Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre." data-en="Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate.">Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.</p>
+      </div>
+      <div class="revela mvp">
+        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
+        <p data-pt="O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês." data-en="The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English.">O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.</p>
+        <ul class="chips"><li lang="en">Observe</li><li lang="en">Specification</li><li lang="en">Boundaries</li><li lang="en">Unit</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Evidência, não volume" data-en="Evidence, not volume">Evidência, não volume</span></h2>
+      <ul class="princ"><li class="revela"><b data-pt="Cobertura não é qualidade" data-en="Coverage is not quality">Cobertura não é qualidade</b><span data-pt="O jogo não premia quantidade de casos repetidos. Vale o teste que pegaria o erro." data-en="The game doesn&#x27;t reward piles of repeated cases. What counts is the test that would catch the bug.">O jogo não premia quantidade de casos repetidos. Vale o teste que pegaria o erro.</span></li><li class="revela"><b data-pt="Tudo simulado" data-en="Everything simulated">Tudo simulado</b><span data-pt="Serviços, lojas e incidentes de mentira, feitos para quebrar sem medo." data-en="Pretend services, shops and incidents, built to break without fear.">Serviços, lojas e incidentes de mentira, feitos para quebrar sem medo.</span></li><li class="revela"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora." data-en="No timer, no mandatory ranking, no lost progress for being away for days.">Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora.</span></li><li class="revela"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, texto ampliável, alternativa em texto para gráficos e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, scalable text, text alternatives for charts and feedback that never relies on colour or sound alone.">Teclado e foco visível, texto ampliável, alternativa em texto para gráficos e feedback que não depende só de cor ou som.</span></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Gecko<b>.test</b></span></a></p>
+    <p data-pt="Gecko.test faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar." data-en="Gecko.test is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change.">Gecko.test faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.</p>
+    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
+    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
+  </div>
+</footer>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>

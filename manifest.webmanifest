@@ -1,0 +1,16 @@
+{
+  "name": "Gecko.test · Code Fauna",
+  "short_name": "Gecko.test",
+  "start_url": "/gecko-test/",
+  "scope": "/gecko-test/",
+  "display": "standalone",
+  "background_color": "#f2ead8",
+  "theme_color": "#f2ead8",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

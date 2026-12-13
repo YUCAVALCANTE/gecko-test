@@ -110,9 +110,15 @@ pers_html = "".join(
           <h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p")}
         </li>''' for p in S["personagens"])
 
-rub_html = "".join(
-    f'<li class="revela" style="--peso:{r["peso"]}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">{r["peso"]}%</span>{T(r["ev"], "span", "r-ev")}</li>'
-    for r in S["rubrica"])
+def rub_li(k, r):
+    # com peso: barra em %; sem peso (GDDs por níveis): barra cresce por nível
+    if "peso" in r:
+        return f'<li class="revela" style="--peso:{r["peso"]}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">{r["peso"]}%</span>{T(r["ev"], "span", "r-ev")}</li>'
+    return f'<li class="revela" style="--peso:{k * 100 // len(S["rubrica"])}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">{k}/{len(S["rubrica"])}</span>{T(r["ev"], "span", "r-ev")}</li>'
+
+
+rub_html = "".join(rub_li(k, r) for k, r in enumerate(S["rubrica"], 1))
+NOTA = S.get("rubrica_nota", L("Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.", "Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate."))
 
 mvp_html = "".join(f'<li lang="en">{e(x)}</li>' for x in S["mvp"]["mundos"])
 princ_html = "".join(f'<li class="revela">{T(p["t"], "b")}{T(p["d"], "span")}</li>' for p in S["principios"])
@@ -234,7 +240,7 @@ pagina = f'''<!doctype html>
   <section id="missao" class="bloco">
     <div class="wrap">
       <h2><small>{T(L("Ciclo de jogo", "Game loop"))}</small>{T(L("Como funciona uma missão", "How a mission works"))}</h2>
-      <ol class="ciclo">{ciclo_html}</ol>
+      <ol class="ciclo" style="--passos:{len(S["ciclo"])}">{ciclo_html}</ol>
 {missao_html}
     </div>
   </section>
@@ -252,7 +258,7 @@ pagina = f'''<!doctype html>
         <h2><small>{T(L("Projeto final", "Final project"))}</small>{T(S["projeto"]["titulo"])}</h2>
         {T(S["projeto"]["texto"], "p")}
         <ul class="rubrica">{rub_html}</ul>
-        {T(L("Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.", "Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate."), "p", "nota")}
+        {T(NOTA, "p", "nota")}
       </div>
       <div class="revela mvp">
         <h2><small>{T(L("Primeira versão", "First version"))}</small>{T(L("Por onde o jogo começa", "Where the game starts"))}</h2>

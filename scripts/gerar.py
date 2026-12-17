@@ -145,7 +145,6 @@ pagina = f'''<!doctype html>
 <meta name="color-scheme" content="{S.get("esquema", "dark")}">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
 <meta property="og:title" content="{a(S["seo"]["titulo"]["pt"])}">

@@ -306,3 +306,23 @@ h2 small { display: block; font: 600 .76rem var(--mono); letter-spacing: .16em; 
   .marca img { display: none; }
   .stats { gap: 12px 22px; }
 }
+
+/* ---------- Mascote desenhado (classes m-*) ---------- */
+.m-corpo { transform-box: fill-box; transform-origin: 50% 100%; animation: m-respira 3.6s ease-in-out infinite; }
+@keyframes m-respira { 0%, 100% { scale: 1 1; } 50% { scale: 1.012 .988; } }
+.m-o { transform-box: fill-box; transform-origin: center; animation: m-pisca 5s infinite; }
+@keyframes m-pisca { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 .08; } }
+.m-cabeca { transform-box: fill-box; transform-origin: 50% 90%; animation: m-inclina 7s ease-in-out infinite; }
+@keyframes m-inclina { 0%, 35%, 100% { rotate: 0deg; } 45%, 70% { rotate: -4deg; } }
+.m-cauda { transform-box: fill-box; transform-origin: 0% 50%; animation: m-cauda 4s ease-in-out infinite; }
+@keyframes m-cauda { 0%, 100% { rotate: 0deg; } 50% { rotate: 4deg; } }
+.m-braco { transform-box: fill-box; transform-origin: 0% 100%; animation: m-braco 3.2s ease-in-out infinite; }
+@keyframes m-braco { 0%, 100% { rotate: 0deg; } 50% { rotate: -5deg; } }
+@media (prefers-reduced-motion: reduce) { .m-corpo, .m-o, .m-cabeca, .m-cauda, .m-braco { animation: none; } }
+[data-movimento="parado"] :is(.m-corpo, .m-o, .m-cabeca, .m-cauda, .m-braco) { animation-play-state: paused; }
+.m-flutua { animation: m-flutua 6s ease-in-out infinite; }
+@keyframes m-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+.m-luz { animation: cf-acende 2.6s ease-in-out infinite; }
+.m-orelha { animation: m-orelha 4s ease-in-out infinite; }
+@keyframes m-orelha { 0%, 80%, 100% { rotate: 0deg; } 88% { rotate: -6deg; } }
+@media (prefers-reduced-motion: reduce) { .m-flutua, .m-luz, .m-orelha { animation: none; } }

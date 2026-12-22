@@ -493,8 +493,8 @@
    "arte": "p-aprendiz",
    "cor": "#c46a3a",
    "papel": {
-    "pt": "Aprendiz · testador novo",
-    "en": "Apprentice · new tester"
+    "pt": "Aprendiz · perereca, testador novo",
+    "en": "Apprentice · tree frog, new tester"
    },
    "desc": {
     "pt": "Escreve vinte casos parecidos e acha que está tudo coberto. As hipóteses incompletas dele são o ponto de partida dos casos.",
@@ -506,8 +506,8 @@
    "arte": "p-mentora",
    "cor": "#2f5d8a",
    "papel": {
-    "pt": "Mentora de campo · líder de qualidade",
-    "en": "Field mentor · quality lead"
+    "pt": "Mentora de campo · iguana, líder de qualidade",
+    "en": "Field mentor · iguana, quality lead"
    },
    "desc": {
     "pt": "Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?",

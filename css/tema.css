@@ -51,5 +51,21 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 @keyframes sela { 0%, 50% { transform: translate(130px, 40px) scale(0) rotate(-8deg); } 60% { transform: translate(130px, 40px) scale(1.15) rotate(-8deg); } 66%, 100% { transform: translate(130px, 40px) scale(1) rotate(-8deg); } }
 
 /* cartões da ementa são fichas com furo de arquivo */
-.mundo details { border-radius: 4px; box-shadow: 3px 3px 0 rgba(29, 42, 34, .12); }
-.atos .num { border-radius: 4px; transform: rotate(-4deg); }
+
+/* ---------- Cenário (v2) ---------- */
+:root { --painel: #fffaf0; --painel-2: #ebe1c9; --mapa-fundo: #d9bf8f; --trilha-base: rgba(184, 67, 47, .25); --trilha-luz: #b8432f; --trilha-larg: 5; --trilha-dash: 1 0;
+  --pulso: #b8432f; --no-fundo: #fffaf0; --no-borda: #b8432f; --no-icone: #1d2a22; --rodape: #e4d7b8; --vidro: 86%; --raio-mapa: 14px; }
+.t-luz { animation: none; }
+.gk-ficha { animation: gk-balanca 5s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+@keyframes gk-balanca { 0%, 100% { rotate: -1deg; } 50% { rotate: 1.5deg; } }
+.gk-fio { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gk-fio 7s ease-in-out infinite; }
+@keyframes gk-fio { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+.gk-carimbo { animation: gk-carimbo 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes gk-carimbo { 0%, 50% { opacity: 0; scale: 1.6; } 58% { opacity: 1; scale: .95; } 62%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+.no { --no: 56px; box-shadow: 0 6px 0 rgba(29, 42, 34, .18); }
+.no[aria-pressed="true"] { background: #b8432f; color: #fff; box-shadow: 0 0 0 8px rgba(184, 67, 47, .25); }
+.no[aria-pressed="true"]::after { border-color: #b8432f; }
+.placa { background: #fffaf0; box-shadow: 0 0 0 2px #1d2a22, 8px 8px 0 #b8432f; border-radius: 6px; transform: rotate(-.6deg); }
+.ato-rot { background: #fffaf0; color: #1d2a22; box-shadow: 3px 3px 0 rgba(29, 42, 34, .2); }
+.ato-rot b { color: #9c3524; }
+.hero-txt { box-shadow: 8px 8px 0 #b8432f, 0 0 0 2px #1d2a22; border-radius: 8px; }

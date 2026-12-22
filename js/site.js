@@ -1,4 +1,4 @@
-// Site da ementa · idioma PT/EN, pausa das animações, filtro da ementa, painel animado e revelação ao rolar.
+// Site da ementa · idioma PT/EN, pausa das animações, mapa dos mundos, painel animado e revelação ao rolar.
 // Mesmo código em todos os sites de ementa da Code Fauna; a identidade de cada jogo fica em css/tema.css.
 (function () {
   'use strict';
@@ -37,14 +37,41 @@
     gravar(CHAVE_MOV, v); aplicarMov(v);
   });
 
-  /* ---------- Filtro da ementa ---------- */
-  document.querySelectorAll('[data-filtro]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.dataset.filtro;
-      document.querySelectorAll('[data-filtro]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      document.querySelectorAll('.mundo').forEach(function (li) { li.hidden = !(f === 'todos' || li.dataset.ato === f); });
+  /* ---------- Mapa da jornada: um mundo aberto por vez, o guia pula a cada troca ---------- */
+  raiz.classList.add('js');
+  var placa = document.getElementById('placa');
+  var mapa = document.querySelector('[data-mapa]');
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('.no'));
+  var dets = Array.prototype.slice.call(document.querySelectorAll('.m-det'));
+  var balao = document.querySelector('[data-balao]');
+  var estreito = window.matchMedia('(max-width: 880px)');
+  var atual = 1;
+  function abrir(n, foco) {
+    n = Math.max(1, Math.min(dets.length, n)); atual = n;
+    botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.mundo === n)); });
+    dets.forEach(function (d) {
+      var ativo = +d.dataset.mundo === n;
+      d.hidden = !ativo;
+      if (ativo && !parado()) { d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); }
     });
+    if (balao) balao.textContent = (n < 10 ? '0' : '') + n;
+    if (placa && !parado()) { placa.classList.remove('troca'); void placa.offsetWidth; placa.classList.add('troca'); }
+    posicionar();
+    if (foco && estreito.matches && placa) placa.scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' });
+  }
+  function posicionar() {
+    if (!placa || !mapa) return;
+    if (estreito.matches) {
+      var li = botoes[atual - 1] && botoes[atual - 1].parentNode;
+      if (li && placa.parentNode !== li) li.appendChild(placa);
+    } else if (placa.parentNode !== mapa) mapa.appendChild(placa);
+  }
+  botoes.forEach(function (b) { b.addEventListener('click', function () { abrir(+b.dataset.mundo, true); }); });
+  document.querySelectorAll('[data-passo]').forEach(function (b) {
+    b.addEventListener('click', function () { abrir(atual + (+b.dataset.passo)); var bt = botoes[atual - 1]; if (bt) bt.focus({ preventScroll: estreito.matches }); });
   });
+  if (estreito.addEventListener) estreito.addEventListener('change', posicionar);
+  if (dets.length) abrir(1);
 
   /* ---------- Painel animado do topo: as linhas aparecem uma a uma ---------- */
   var linhas = Array.prototype.slice.call(document.querySelectorAll('.w-linhas li'));
@@ -77,20 +104,9 @@
     alvos.forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 90 + 'ms'); io.observe(el); });
   }
 
-  /* ---------- Linha da jornada acompanha a rolagem ---------- */
-  var atos = document.querySelector('.atos');
-  function progresso() {
-    if (!atos) return;
-    var r = atos.getBoundingClientRect(), vh = window.innerHeight;
-    atos.style.setProperty('--progresso', Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35))).toFixed(3));
-  }
-  window.addEventListener('scroll', progresso, { passive: true });
-  window.addEventListener('resize', progresso);
-
   /* ---------- Início ---------- */
   var pedido = new URLSearchParams(location.search).get('lang');
   definirIdioma(pedido || ler(CHAVE_IDIOMA, null) || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'));
   aplicarMov(ler(CHAVE_MOV, 'normal'));
-  progresso();
   if (sistema.addEventListener) sistema.addEventListener('change', painel);
 })();

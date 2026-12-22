@@ -3,7 +3,9 @@
 
 Todo texto vai para o HTML nas duas línguas (atributos data-pt e data-en), com o português
 já escrito: o conteúdo existe antes do JavaScript (busca e leitura sem JS) e js/site.js só
-troca o idioma. A arte (mascote, fundo, ícones) fica em conteudo/arte/*.svg.
+troca o idioma. A arte fica em conteudo/arte/*.svg: cena (topo inteiro, com o mascote no cenário), mapa (o cenário
+onde os mundos são desenhados), palco (chão dos personagens), demo e personagens. A composição de cada
+jogo (lado do texto, forma das divisórias, trilha e posição dos mundos no mapa) fica em conteudo/cenario.json.
 
 Uso: python3 scripts/gerar.py            (escreve index.html)
      python3 scripts/gerar.py --conferir (falha se o index.html estiver desatualizado)
@@ -16,6 +18,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 S = json.loads((RAIZ / "conteudo" / "site.json").read_text(encoding="utf-8"))
 ARTE = RAIZ / "conteudo" / "arte"
 arte = lambda nome: (ARTE / f"{nome}.svg").read_text(encoding="utf-8").strip()
+C = json.loads((RAIZ / "conteudo" / "cenario.json").read_text(encoding="utf-8"))
 ICONES = json.loads((RAIZ / "conteudo" / "icones.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 a = lambda s: html.escape(str(s), quote=True)
@@ -40,10 +43,15 @@ nome, base, suf = S["nome"], S["base"], S["sufixo"]
 n_mundos, n_atos = len(S["mundos"]), len(S["atos"])
 linha = S["linha"]
 
-# ---------- seções ----------
-nav = [("jornada", L("Jornada", "Journey")), ("ementa", L("Ementa", "Syllabus")),
-       ("missao", L("Missão", "Mission")), ("personagens", L("Personagens", "Characters")),
-       ("projeto", L("Projeto", "Project"))]
+
+def divisor(cls=""):
+    """Borda de cima de uma faixa, com a forma do cenário do jogo (ondas, colinas, circuito...)."""
+    return f'<svg class="divisor {cls}" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{C["divisor"]}"/></svg>'
+
+
+# ---------- topo ----------
+nav = [("jornada", L("Jornada", "Journey")), ("missao", L("Missão", "Mission")),
+       ("personagens", L("Personagens", "Characters")), ("projeto", L("Projeto", "Project"))]
 nav_html = "".join(f'<a href="#{i}">{T(t)}</a>' for i, t in nav)
 
 stats = [(str(n_mundos), L("mundos", "worlds")), (str(n_atos), L("atos", "acts")),
@@ -60,33 +68,78 @@ if w["tipo"] == "kpi":
         for k in w["kpis"]) + "</ul>" + f'<ol class="w-linhas">{widget_linhas}</ol>'
 else:
     widget_corpo = f'<ol class="w-linhas">{widget_linhas}</ol>'
+widget_html = f'''<figure class="widget" aria-label="{a(w["titulo"]["pt"])}" data-aria-pt="{a(w["titulo"]["pt"])}" data-aria-en="{a(w["titulo"]["en"])}">
+          <figcaption>{T(w["titulo"])}<span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+          {widget_corpo}
+        </figure>''' if C["hero"].get("widget", True) else ""
 
-atos_html = "".join(
-    f'<li class="revela"><span class="num">{k:02d}</span>{T(at["nome"], "h3")}{T(at["desc"], "p")}'
-    f'<span class="a-mundos">{", ".join(e(m["nome"]) for m in S["mundos"] if m["ato"] == k)}</span></li>'
+# ---------- mapa da jornada: os mundos desenhados dentro do cenário ----------
+M = C["mapa"]
+MW, MH = M["w"], M["h"]
+ROT = M.get("rotulo_ato", L("Ato", "Act"))
+pct = lambda x, t: f"{x * 100 / t:.2f}%"
+atos_rot = "".join(
+    f'<li class="ato-rot" style="left:{pct(M["atos"][k - 1][0], MW)};top:{pct(M["atos"][k - 1][1], MH)}">'
+    f'<b>{T(L(f"{ROT["pt"]} {k}", f"{ROT["en"]} {k}"))}</b>{T(at["nome"], "span", "ato-nome")}</li>'
     for k, at in enumerate(S["atos"], 1))
+pulsos = "".join(f'<circle class="pulso" r="{M.get("raio_pulso", 5)}" style="offset-path:path(\'{M["trilha"]}\');animation-delay:{-k * 2.2:.1f}s"/>' for k in range(M.get("pulsos", 3)))
+trilha_svg = (f'<svg class="trilha" viewBox="0 0 {MW} {MH}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+              f'<path class="t-base" d="{M["trilha"]}"/><path class="t-luz" d="{M["trilha"]}" pathLength="1"/>{pulsos}</svg>')
 
-filtros = f'<button type="button" data-filtro="todos" aria-pressed="true">{T(L("Todos", "All"))}</button>' + "".join(
-    f'<button type="button" data-filtro="{k}" aria-pressed="false">{T(L(f"Ato {k} · {at["nome"]["pt"]}", f"Act {k} · {at["nome"]["en"]}"))}</button>'
-    for k, at in enumerate(S["atos"], 1))
 
-mundos_html = "".join(
+def ato_de(m):
+    return S["atos"][m["ato"] - 1]["nome"]
+
+
+primeiro_do_ato = {}
+for m in S["mundos"]:
+    primeiro_do_ato.setdefault(m["ato"], m["n"])
+
+nos_html = "".join(
     f'''
-        <li class="mundo" data-ato="{m["ato"]}" style="--i:{k}">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">{m["n"]:02d}</span>{icone(m["icone"])}
-              <span class="m-txt"><span class="sr">{T(L(f"Mundo {m['n']}: ", f"World {m['n']}: "))}</span><h3 class="m-nome" lang="en">{e(m["nome"])}</h3>{T(m["comp"], "span", "m-comp")}</span>
-              {T(L(f"Ato {m['ato']}", f"Act {m['ato']}"), "span", "m-ato")}
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(m["missao"])}</p>
-              <p><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(m["sabe"])}</p>
-            </div>
-          </details>
-        </li>''' for k, m in enumerate(S["mundos"]))
+          <li class="no-li" data-ato="{m["ato"]}" style="--x:{pct(M["pontos"][k][0], MW)};--y:{pct(M["pontos"][k][1], MH)};--i:{k}">
+            {(f'<p class="no-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>') if primeiro_do_ato[m["ato"]] == m["n"] else ""}
+            <button type="button" class="no" data-mundo="{m["n"]}" aria-controls="placa" aria-pressed="{"true" if k == 0 else "false"}">
+              <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{icone(m["icone"])}
+              <span class="no-nome"><span class="sr">{T(L(f"Mundo {m['n']}: ", f"World {m['n']}: "))}</span><span lang="en">{e(m["nome"])}</span></span>
+            </button>
+          </li>''' for k, m in enumerate(S["mundos"]))
 
+det_html = "".join(
+    f'''
+          <article class="m-det" id="mundo-{m["n"]:02d}" data-mundo="{m["n"]}" aria-labelledby="mt-{m["n"]}">
+            <p class="m-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>
+            <h3 id="mt-{m["n"]}"><span class="m-num">{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))}</span> <span lang="en">{e(m["nome"])}</span></h3>
+            {T(m["comp"], "p", "m-comp")}
+            <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(m["missao"])}</p>
+            <p class="m-bloco"><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(m["sabe"])}</p>
+          </article>''' for m in S["mundos"])
+
+GUIA = C.get("guia", S["personagens"][0]["arte"])
+mapa_html = f'''
+      <div class="mapa" data-mapa>
+        <div class="mapa-palco" style="--ar:{MW}/{MH}">
+          <div class="mapa-arte" aria-hidden="true">{arte("mapa")}</div>
+          {trilha_svg}
+          <ul class="atos-rot" aria-hidden="true">{atos_rot}</ul>
+          <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{nos_html}
+          </ol>
+        </div>
+        <div class="placa" id="placa" aria-live="polite">
+          <div class="placa-guia" aria-hidden="true"><div class="guia">{arte(GUIA)}</div><p class="balao"><span data-balao>01</span> / {n_mundos:02d}</p></div>
+          {det_html}
+          <div class="placa-nav">
+            <button type="button" class="btn" data-passo="-1">{T(L("← Anterior", "← Previous"))}</button>
+            <button type="button" class="btn primario" data-passo="1">{T(L("Próximo →", "Next →"))}</button>
+          </div>
+        </div>
+      </div>'''
+
+# ---------- ciclo de uma missão: passos sobre uma linha ondulada ----------
+nc = len(S["ciclo"])
+pts = [((k + .5) * 100 / nc, 30 if k % 2 == 0 else 70) for k in range(nc)]
+onda = "M" + " ".join(f"{x:.1f} {y}" for x, y in pts)
+ciclo_svg = f'<svg class="ciclo-linha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="{onda}"/></svg>'
 ciclo_html = "".join(
     f'<li class="revela"><span class="c-n">{k:02d}</span>{T(c["nome"], "b")}{T(c["desc"], "span")}</li>'
     for k, c in enumerate(S["ciclo"], 1))
@@ -94,21 +147,25 @@ ciclo_html = "".join(
 md = S["missao_demo"]
 missao_html = f'''
       <div class="demo revela">
-        <div class="demo-cab"><span class="demo-tag">{T(L("Missão de exemplo", "Sample mission"))}</span>{T(md["titulo"], "h3")}</div>
-        <div class="demo-grade">
-          <div class="demo-passo">{T(L("A situação", "The situation"), "h4")}{T(md["cena"], "p")}</div>
-          <div class="demo-passo">{T(L("O que você faz", "What you do"), "h4")}{T(md["acao"], "p")}</div>
-          <div class="demo-passo ok">{T(L("Como sabe que acertou", "How you know you got it"), "h4")}{T(md["criterio"], "p")}</div>
-          <div class="demo-passo">{T(L("E se mudar?", "What if it changes?"), "h4")}{T(md["transferencia"], "p")}</div>
+        <div class="demo-arte">{arte("demo")}</div>
+        <div class="demo-txt">
+          <p class="demo-tag">{T(L("Missão de exemplo", "Sample mission"))}</p>
+          {T(md["titulo"], "h3")}
+          <ol class="demo-linha">
+            <li>{T(L("A situação", "The situation"), "h4")}{T(md["cena"], "p")}</li>
+            <li>{T(L("O que você faz", "What you do"), "h4")}{T(md["acao"], "p")}</li>
+            <li class="ok">{T(L("Como sabe que acertou", "How you know you got it"), "h4")}{T(md["criterio"], "p")}</li>
+            <li>{T(L("E se mudar?", "What if it changes?"), "h4")}{T(md["transferencia"], "p")}</li>
+          </ol>
         </div>
-        {arte("demo")}
       </div>'''
 
 pers_html = "".join(
     f'''<li class="revela" style="--c:{p["cor"]}">
           <div class="p-rosto">{arte(p["arte"])}</div>
-          <h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p")}
+          <h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p", "p-desc")}
         </li>''' for p in S["personagens"])
+
 
 def rub_li(k, r):
     # com peso: barra em %; sem peso (GDDs por níveis): barra cresce por nível
@@ -121,7 +178,7 @@ rub_html = "".join(rub_li(k, r) for k, r in enumerate(S["rubrica"], 1))
 NOTA = S.get("rubrica_nota", L("Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.", "Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate."))
 
 mvp_html = "".join(f'<li lang="en">{e(x)}</li>' for x in S["mvp"]["mundos"])
-princ_html = "".join(f'<li class="revela">{T(p["t"], "b")}{T(p["d"], "span")}</li>' for p in S["principios"])
+princ_html = "".join(f'<li class="revela"><span class="pr-n" aria-hidden="true">{k:02d}</span>{T(p["t"], "b")}{T(p["d"], "span")}</li>' for k, p in enumerate(S["principios"], 1))
 
 course = {
     "@context": "https://schema.org", "@type": "Course", "name": S["seo"]["titulo"]["pt"],
@@ -145,6 +202,7 @@ pagina = f'''<!doctype html>
 <meta name="color-scheme" content="{S.get("esquema", "dark")}">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
+<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
 <meta property="og:title" content="{a(S["seo"]["titulo"]["pt"])}">
@@ -167,9 +225,8 @@ pagina = f'''<!doctype html>
 {json.dumps(course, ensure_ascii=False, indent=1)}
 </script>
 </head>
-<body data-titulo-pt="{a(S["seo"]["titulo"]["pt"])}" data-titulo-en="{a(S["seo"]["titulo"]["en"])}">
+<body data-titulo-pt="{a(S["seo"]["titulo"]["pt"])}" data-titulo-en="{a(S["seo"]["titulo"]["en"])}" class="lado-{C["hero"].get("lado", "esquerda")}">
 <a class="skip" href="#principal">{T(L("Pular para o conteúdo", "Skip to content"))}</a>
-<div class="fundo" aria-hidden="true">{arte("fundo")}</div>
 
 <header class="topo">
   <div class="topo-in">
@@ -184,30 +241,26 @@ pagina = f'''<!doctype html>
 </header>
 
 <main id="principal">
-  <section class="hero" id="inicio" aria-labelledby="titulo">
-    <div class="wrap hero-in">
+  <section class="cena" id="inicio" aria-labelledby="titulo">
+    <div class="cena-arte">{arte("cena")}</div>
+    <div class="wrap cena-in">
       <div class="hero-txt">
         <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / {T(S["hero"]["kicker"])}</p>
-        <h1 id="titulo">{e(base)}<span>{e(suf)}</span></h1>
+        <h1 id="titulo" style="--letras:{len(base + suf)}">{e(base)}<span>{e(suf)}</span></h1>
         <p class="slogan" lang="en">{e(S["slogan"])}</p>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
-          <a class="btn primario" href="#ementa">{T(L("Ver a ementa", "See the syllabus"))}</a>
+          <a class="btn primario" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
           <span class="status"><i aria-hidden="true"></i>{T(L("Em desenho · jogo ainda não disponível", "In design · game not available yet"))}</span>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
-      <div class="hero-arte">
-        <div class="mascote">{arte("mascote")}</div>
-        <figure class="widget" aria-label="{a(w["titulo"]["pt"])}" data-aria-pt="{a(w["titulo"]["pt"])}" data-aria-en="{a(w["titulo"]["en"])}">
-          <figcaption>{T(w["titulo"])}<span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
-          {widget_corpo}
-        </figure>
-      </div>
+      {widget_html}
     </div>
   </section>
 
-  <section id="sobre" class="bloco faixa">
+  <section id="sobre" class="faixa f1">
+    {divisor()}
     <div class="wrap sobre">
       <div class="revela">{T(L("Sobre o curso", "About the course"), "p", "rotulo")}{T(S["sobre"]["texto"], "p", "sobre-txt")}</div>
       <dl class="revela">
@@ -218,40 +271,38 @@ pagina = f'''<!doctype html>
     </div>
   </section>
 
-  <section id="jornada" class="bloco">
+  <section id="jornada" class="faixa f0">
+    {divisor()}
     <div class="wrap">
-      <h2><small>{T(L("A jornada", "The journey"))}</small>{T(S["jornada"]["titulo"])}</h2>
+      <h2><small>{T(L("A jornada · ementa", "The journey · syllabus"))}</small>{T(S["jornada"]["titulo"])}</h2>
       {T(S["jornada"]["texto"], "p", "intro")}
-      <ol class="atos">{atos_html}</ol>
+      {T(L(f"São {n_mundos} mundos em {n_atos} atos. Toque num mundo do mapa para ver a missão e o que você sai sabendo.", f"{n_mundos} worlds in {n_atos} acts. Tap a world on the map to see its mission and what you leave able to do."), "p", "intro dica")}
+{mapa_html}
     </div>
   </section>
 
-  <section id="ementa" class="bloco">
-    <div class="wrap">
-      <h2><small>{T(L("Ementa", "Syllabus"))}</small>{T(L(f"{n_mundos} mundos, do primeiro passo à entrega", f"{n_mundos} worlds, from first step to delivery"))}</h2>
-      {T(L("Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.", "Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission."), "p", "intro")}
-      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act">{filtros}</div>
-      <ol class="mundos" id="lista-mundos">{mundos_html}
-      </ol>
-    </div>
-  </section>
-
-  <section id="missao" class="bloco">
+  <section id="missao" class="faixa f2">
+    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Ciclo de jogo", "Game loop"))}</small>{T(L("Como funciona uma missão", "How a mission works"))}</h2>
-      <ol class="ciclo" style="--passos:{len(S["ciclo"])}">{ciclo_html}</ol>
+      <div class="ciclo-wrap">{ciclo_svg}<ol class="ciclo" style="--passos:{nc}">{ciclo_html}</ol></div>
 {missao_html}
     </div>
   </section>
 
-  <section id="personagens" class="bloco">
+  <section id="personagens" class="faixa f0">
+    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Personagens", "Characters"))}</small>{T(S["personagens_titulo"])}</h2>
-      <ul class="pers">{"".join(pers_html)}</ul>
+      <div class="palco">
+        <div class="palco-arte" aria-hidden="true">{arte("palco")}</div>
+        <ul class="pers">{"".join(pers_html)}</ul>
+      </div>
     </div>
   </section>
 
-  <section id="projeto" class="bloco">
+  <section id="projeto" class="faixa f1">
+    {divisor()}
     <div class="wrap final">
       <div class="revela">
         <h2><small>{T(L("Projeto final", "Final project"))}</small>{T(S["projeto"]["titulo"])}</h2>
@@ -267,7 +318,8 @@ pagina = f'''<!doctype html>
     </div>
   </section>
 
-  <section id="principios" class="bloco">
+  <section id="principios" class="faixa f0">
+    {divisor()}
     <div class="wrap">
       <h2><small>{T(L("Princípios", "Principles"))}</small>{T(S["principios_titulo"])}</h2>
       <ul class="princ">{princ_html}</ul>
@@ -276,11 +328,15 @@ pagina = f'''<!doctype html>
 </main>
 
 <footer class="rodape">
+  {divisor()}
   <div class="wrap rodape-in">
+    <div class="rodape-guia" aria-hidden="true">{arte(GUIA)}</div>
+    <div>
     <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
     {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change."), "p")}
     <p class="links"><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a></p>
     {T(L("Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.", "Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0."), "p", "licenca")}
+    </div>
   </div>
 </footer>
 <script src="js/site.js?v={S["versao_css"]}"></script>

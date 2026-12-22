@@ -69,3 +69,4 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 .ato-rot { background: #fffaf0; color: #1d2a22; box-shadow: 3px 3px 0 rgba(29, 42, 34, .2); }
 .ato-rot b { color: #9c3524; }
 .hero-txt { box-shadow: 8px 8px 0 #b8432f, 0 0 0 2px #1d2a22; border-radius: 8px; }
+.pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */

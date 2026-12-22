@@ -1,0 +1,6 @@
+<svg viewBox="0 0 1600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+<path d="M0 190 H1600 V300 H0z" fill="#c9a774"/><path d="M0 190 H1600 V204 H0z" fill="#a88a58"/>
+<g transform="translate(260 178) rotate(-6)"><rect x="-60" y="-30" width="120" height="60" rx="3" fill="#fffaf0" stroke="#1d2a22" stroke-opacity=".3"/></g>
+<g transform="translate(1320 176) rotate(5)"><rect x="-50" y="-26" width="100" height="52" rx="3" fill="#f6e7a8" stroke="#1d2a22" stroke-opacity=".3"/></g>
+<g transform="translate(820 170)"><circle r="26" fill="#e8f1e4" fill-opacity=".6" stroke="#1d2a22" stroke-width="6"/><path d="M18 18 L50 46" stroke="#1d2a22" stroke-width="10" stroke-linecap="round"/></g>
+</svg>

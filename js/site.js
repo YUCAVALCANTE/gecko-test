@@ -61,7 +61,7 @@
   }
   function posicionar() {
     if (!placa || !mapa) return;
-    if (estreito.matches) {
+    if (estreito.matches && !mapa.classList.contains('mapa-celular')) {
       var li = botoes[atual - 1] && botoes[atual - 1].parentNode;
       if (li && placa.parentNode !== li) li.appendChild(placa);
     } else if (placa.parentNode !== mapa) mapa.appendChild(placa);
@@ -72,6 +72,77 @@
   });
   if (estreito.addEventListener) estreito.addEventListener('change', posicionar);
   if (dets.length) abrir(1);
+
+  /* ---------- Pergunta para jogar: achar os sinais, depois decidir ---------- */
+  document.querySelectorAll('[data-pergunta="achar"]').forEach(function (pg) {
+    var total = +pg.dataset.total;
+    var partes = Array.prototype.slice.call(pg.querySelectorAll('.pg-parte'));
+    var ops = Array.prototype.slice.call(pg.querySelectorAll('.pg-op'));
+    var fala = pg.querySelector('[data-fala] span'), conta = pg.querySelector('[data-conta]');
+    var decide = pg.querySelector('[data-decide]'), fim = pg.querySelector('[data-fim]');
+    var comeco = { pt: fala.dataset.pt, en: fala.dataset.en };
+    // guarda os dois idiomas na fala, para a troca PT/EN continuar funcionando
+    function dizer(pt, en) { fala.setAttribute('data-pt', pt); fala.setAttribute('data-en', en); fala.textContent = idioma === 'en' ? en : pt; }
+    function achados() { return partes.filter(function (b) { return b.dataset.sinal === '1' && b.getAttribute('aria-pressed') === 'true'; }).length; }
+    partes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', 'true');
+        b.querySelector('.pg-marca').hidden = false; b.querySelector('.pg-porque').hidden = false;
+        conta.textContent = achados();
+        dizer(b.dataset.dizPt, b.dataset.dizEn);
+        if (achados() === total) decide.hidden = false;
+      });
+    });
+    ops.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!fim.hidden) return;
+        dizer(b.dataset.dizPt, b.dataset.dizEn);
+        if (b.dataset.certa === '1') { b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false; ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); }); fim.hidden = false; }
+        else b.setAttribute('aria-disabled', 'true');
+      });
+    });
+    pg.querySelector('[data-denovo]').addEventListener('click', function () {
+      partes.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
+      ops.forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; });
+      conta.textContent = '0'; decide.hidden = true; fim.hidden = true; dizer(comeco.pt, comeco.en);
+      partes[0].focus({ preventScroll: true }); pg.scrollIntoView({ block: 'start', behavior: parado() ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- Pergunta em rodadas: uma situação de cada vez ---------- */
+  document.querySelectorAll('[data-pergunta="rodadas"]').forEach(function (pg) {
+    var rodadas = Array.prototype.slice.call(pg.querySelectorAll('[data-rodada]'));
+    var fala = pg.querySelector('[data-fala] span'), fim = pg.querySelector('[data-fim]');
+    var comeco = { pt: fala.dataset.pt, en: fala.dataset.en };
+    function dizer(pt, en) { fala.setAttribute('data-pt', pt); fala.setAttribute('data-en', en); fala.textContent = idioma === 'en' ? en : pt; }
+    function mostrar(k, foco) {
+      rodadas.forEach(function (r, i) { r.hidden = i !== k; });
+      if (foco) { rodadas[k].querySelector('h4').focus({ preventScroll: true }); rodadas[k].scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' }); }
+    }
+    rodadas.forEach(function (r, k) {
+      var ops = Array.prototype.slice.call(r.querySelectorAll('.pg-op')), segue = r.querySelector('[data-segue]');
+      ops.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (r.dataset.feita) return;
+          b.querySelector('.pg-porque').hidden = false;
+          dizer(b.dataset.dizPt, b.dataset.dizEn);
+          if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); return; }
+          r.dataset.feita = '1';
+          b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false;
+          ops.forEach(function (o) { if (o !== b) o.setAttribute('aria-disabled', 'true'); });
+          if (k < rodadas.length - 1) segue.hidden = false; else fim.hidden = false;
+        });
+      });
+      segue.addEventListener('click', function () { dizer(comeco.pt, comeco.en); mostrar(k + 1, true); });
+    });
+    pg.querySelector('[data-denovo]').addEventListener('click', function () {
+      rodadas.forEach(function (r) {
+        delete r.dataset.feita; r.querySelector('[data-segue]').hidden = true;
+        r.querySelectorAll('.pg-op').forEach(function (b) { b.removeAttribute('aria-disabled'); b.classList.remove('certa'); b.querySelector('.pg-marca').hidden = true; b.querySelector('.pg-porque').hidden = true; });
+      });
+      fim.hidden = true; dizer(comeco.pt, comeco.en); mostrar(0, true);
+    });
+  });
 
   /* ---------- Painel animado do topo: as linhas aparecem uma a uma ---------- */
   var linhas = Array.prototype.slice.call(document.querySelectorAll('.w-linhas li'));

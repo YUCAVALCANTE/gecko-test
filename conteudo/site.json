@@ -6,7 +6,7 @@
  "slogan": "Find it. Fix it. Prove it.",
  "num": 9,
  "linha": "Core Learning Games",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "light",
  "cores": {
   "fundo": "#f2ead8"
@@ -136,12 +136,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, do primeiro sintoma à decisão de lançar",
-   "en": "Four acts, from the first symptom to the release decision"
+   "pt": "Um caso, quatro dossiês e doze evidências",
+   "en": "One case, four files and twelve pieces of evidence"
   },
   "texto": {
-   "pt": "A dificuldade cresce pela complexidade do problema, nunca pela pressa. Cada ato termina com um caso em que você defende as suas evidências.",
-   "en": "Difficulty grows with the complexity of the problem, never with speed. Each act ends with a case where you defend your evidence."
+   "pt": "Tudo começa numa compra de R$ 100,00 que ficou sem desconto. A ordem é sugerida, e um diagnóstico pode indicar por onde começar. Cada dossiê fecha com um caso em que você defende as suas evidências.",
+   "en": "It all starts with a R$ 100.00 purchase that got no discount. The order is a suggestion, and a diagnostic can point you to a starting place. Each file closes with a case where you defend your evidence."
+  },
+  "toque": {
+   "pt": "Toque numa evidência do quadro",
+   "en": "Tap a piece of evidence on the board"
   }
  },
  "atos": [
@@ -203,7 +207,8 @@
    "sabe": {
     "pt": "Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.",
     "en": "Reproduce a reported failure and say what is error, defect and symptom."
-   }
+   },
+   "nome_pt": "Observar"
   },
   {
    "n": 2,
@@ -221,7 +226,8 @@
    "sabe": {
     "pt": "Escrever critérios de aceitação que deixam claro quando algo está certo.",
     "en": "Write acceptance criteria that make it clear when something is right."
-   }
+   },
+   "nome_pt": "Critérios"
   },
   {
    "n": 3,
@@ -239,7 +245,8 @@
    "sabe": {
     "pt": "Achar as fronteiras de uma regra e testar exatamente nelas.",
     "en": "Find a rule's boundaries and test right on them."
-   }
+   },
+   "nome_pt": "Fronteiras"
   },
   {
    "n": 4,
@@ -257,7 +264,8 @@
    "sabe": {
     "pt": "Escrever testes unitários pequenos, legíveis e independentes.",
     "en": "Write small, readable, independent unit tests."
-   }
+   },
+   "nome_pt": "Unidade"
   },
   {
    "n": 5,
@@ -275,7 +283,8 @@
    "sabe": {
     "pt": "Escolher entre mock, stub e fake e saber o que cada um esconde.",
     "en": "Choose between mock, stub and fake and know what each one hides."
-   }
+   },
+   "nome_pt": "Dublês"
   },
   {
    "n": 6,
@@ -293,7 +302,8 @@
    "sabe": {
     "pt": "Testar onde duas partes se encontram, com dados de teste controlados.",
     "en": "Test where two parts meet, with controlled test data."
-   }
+   },
+   "nome_pt": "Integração"
   },
   {
    "n": 7,
@@ -311,7 +321,8 @@
    "sabe": {
     "pt": "Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela.",
     "en": "Cover a journey end to end, including keyboard and screen reader users."
-   }
+   },
+   "nome_pt": "Jornada"
   },
   {
    "n": 8,
@@ -329,7 +340,8 @@
    "sabe": {
     "pt": "Deixar o teste guiar o código e refatorar sem medo de quebrar.",
     "en": "Let the test drive the code and refactor without fear of breaking it."
-   }
+   },
+   "nome_pt": "Desenho"
   },
   {
    "n": 9,
@@ -347,7 +359,8 @@
    "sabe": {
     "pt": "Saber por que cobertura alta não basta e usar mutação para medir os testes.",
     "en": "Know why high coverage is not enough and use mutation to measure your tests."
-   }
+   },
+   "nome_pt": "Regressão"
   },
   {
    "n": 10,
@@ -365,7 +378,8 @@
    "sabe": {
     "pt": "Medir latência sob carga e comparar com um critério de serviço combinado.",
     "en": "Measure latency under load and compare it with an agreed service criterion."
-   }
+   },
+   "nome_pt": "Desempenho"
   },
   {
    "n": 11,
@@ -383,7 +397,8 @@
    "sabe": {
     "pt": "Encontrar o que torna um teste instável e corrigir a causa, não o sintoma.",
     "en": "Find what makes a test flaky and fix the cause, not the symptom."
-   }
+   },
+   "nome_pt": "Instáveis"
   },
   {
    "n": 12,
@@ -401,7 +416,8 @@
    "sabe": {
     "pt": "Montar uma estratégia de testes por risco e defender se o produto está pronto.",
     "en": "Build a risk-based test strategy and defend whether the product is ready."
-   }
+   },
+   "nome_pt": "Lançamento"
   }
  ],
  "ciclo": [
@@ -655,5 +671,162 @@
    "en": "Coral.py is already live and free: Python from scratch, right in the browser."
   }
  },
- "nivel": "Iniciante"
+ "nivel": "Iniciante",
+ "slogan_par": {
+  "pt": "Encontre. Corrija. Prove.",
+  "en": "Find it. Fix it. Prove it."
+ },
+ "pergunta": {
+  "amigo": "p-aprendiz",
+  "marca_sinal": {
+   "pt": "Fronteira",
+   "en": "Boundary"
+  },
+  "marca_normal": {
+   "pt": "Repete",
+   "en": "Repeats"
+  },
+  "nome_sinais": {
+   "pt": "testes de fronteira",
+   "en": "boundary tests"
+  },
+  "convite": {
+   "pt": "O Juno testou com R$ 20,00 e com R$ 500,00, e passou. A reclamação continua chegando. Escolha os três valores que cercam a falha.",
+   "en": "Juno tested with R$ 20.00 and R$ 500.00, and it passed. The complaint keeps coming. Choose the three values that surround the failure."
+  },
+  "aviso": {
+   "pt": "Compras para testar",
+   "en": "Purchases to test"
+  },
+  "rotulo": {
+   "pt": "Valores de compra para testar",
+   "en": "Purchase values to test"
+  },
+  "comeco": {
+   "pt": "A regra muda em um ponto só. Onde ela muda? Teste ali, um centavo antes e um centavo depois.",
+   "en": "The rule changes at a single point. Where does it change? Test there, one cent before and one cent after."
+  },
+  "partes": [
+   {
+    "texto": {
+     "pt": "R$ 20,00",
+     "en": "R$ 20.00"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "Passou, sem desconto. Está longe da fronteira, no mesmo grupo de 99,99. Não conta nada de novo.",
+     "en": "Passed, no discount. It is far from the boundary, in the same group as 99.99. It tells you nothing new."
+    }
+   },
+   {
+    "texto": {
+     "pt": "R$ 99,99",
+     "en": "R$ 99.99"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Boa! É o último valor sem desconto. Veio 0%, como devia.",
+     "en": "Good! It is the last value without a discount. It got 0%, as it should."
+    }
+   },
+   {
+    "texto": {
+     "pt": "R$ 100,00",
+     "en": "R$ 100.00"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Achou a falha! A regra diz “a partir de 100”. Era para vir 10% e veio 0%.",
+     "en": "You found the failure! The rule says “from 100”. It should get 10% and it got 0%."
+    }
+   },
+   {
+    "texto": {
+     "pt": "R$ 100,01",
+     "en": "R$ 100.01"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Isso! Um centavo depois, os 10% aparecem. A falha está cercada.",
+     "en": "Yes! One cent later, the 10% shows up. The failure is surrounded."
+    }
+   },
+   {
+    "texto": {
+     "pt": "R$ 500,00",
+     "en": "R$ 500.00"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "Passou, com 10%. Faz o mesmo papel de 100,01, só que longe do ponto em que a regra muda.",
+     "en": "Passed, with 10%. It plays the same part as 100.01, only far from the point where the rule changes."
+    }
+   }
+  ],
+  "fonte": {
+   "titulo": {
+    "pt": "A regra da loja",
+    "en": "The shop rule"
+   },
+   "linhas": [
+    {
+     "pt": "Compras a partir de R$ 100,00 têm 10% de desconto.",
+     "en": "Purchases from R$ 100.00 get a 10% discount."
+    },
+    {
+     "pt": "No código: valor > 100",
+     "en": "In the code: value > 100"
+    }
+   ]
+  },
+  "decisao": {
+   "pt": "Falha cercada. O que você escreve na ficha?",
+   "en": "Failure surrounded. What do you write on the card?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "“O desconto às vezes some, favor verificar”",
+     "en": "“The discount sometimes disappears, please check”"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "Quem ler não consegue repetir a falha. Faltam o valor, o esperado e o que veio. Tente outra ficha.",
+     "en": "Whoever reads it cannot repeat the failure. The value, the expected result and what came out are missing. Try another card."
+    }
+   },
+   {
+    "texto": {
+     "pt": "“R$ 100,00: esperado 10%, veio 0%. O código usa > no lugar de ≥”",
+     "en": "“R$ 100.00: expected 10%, got 0%. The code uses > instead of ≥”"
+    },
+    "certa": true,
+    "porque": {
+     "pt": "É isso! Dá para repetir, comparar e corrigir. E os três valores viram testes, para a falha não voltar.",
+     "en": "That's it! It can be repeated, compared and fixed. And the three values become tests, so the failure does not come back."
+    }
+   },
+   {
+    "texto": {
+     "pt": "“Testei cinco valores e quase todos passaram”",
+     "en": "“I tested five values and almost all passed”"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "Quantidade não é prova. O que importa é o valor que falhou. Tente outra ficha.",
+     "en": "Quantity is not proof. What matters is the value that failed. Try another card."
+    }
+   }
+  ],
+  "fim": {
+   "titulo": {
+    "pt": "Caso encerrado",
+    "en": "Case closed"
+   },
+   "texto": {
+    "pt": "O Juno trocou vinte testes parecidos por três que cercam a regra. E se a falha só aparecer uma vez em cada vinte? No jogo, você descobre como prender um teste instável.",
+    "en": "Juno swapped twenty similar tests for three that surround the rule. And what if the failure only shows up once in twenty runs? In the game, you find out how to pin down a flaky test."
+   }
+  }
+ }
 }

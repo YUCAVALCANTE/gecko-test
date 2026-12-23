@@ -114,7 +114,9 @@
     var rodadas = Array.prototype.slice.call(pg.querySelectorAll('[data-rodada]'));
     var fala = pg.querySelector('[data-fala] span'), fim = pg.querySelector('[data-fim]');
     var comeco = { pt: fala.dataset.pt, en: fala.dataset.en };
-    function dizer(pt, en) { fala.setAttribute('data-pt', pt); fala.setAttribute('data-en', en); fala.textContent = idioma === 'en' ? en : pt; }
+    var motivo = pg.querySelector('[data-fala-motivo] span'), reacao = pg.querySelector('[data-certo-pt]').dataset;
+    function escrever(el, pt, en) { el.setAttribute('data-pt', pt); el.setAttribute('data-en', en); el.textContent = idioma === 'en' ? en : pt; }
+    function dizer(pt, en, motivoPt, motivoEn) { escrever(motivo, motivoPt || '', motivoEn || ''); escrever(fala, pt, en); }
     function mostrar(k, foco) {
       rodadas.forEach(function (r, i) { r.hidden = i !== k; });
       if (foco) { rodadas[k].querySelector('h4').focus({ preventScroll: true }); rodadas[k].scrollIntoView({ block: 'nearest', behavior: parado() ? 'auto' : 'smooth' }); }
@@ -125,7 +127,9 @@
         b.addEventListener('click', function () {
           if (r.dataset.feita) return;
           b.querySelector('.pg-porque').hidden = false;
-          dizer(b.dataset.dizPt, b.dataset.dizEn);
+          if (b.dataset.certa === '1' && k === rodadas.length - 1) dizer(reacao.acabouPt, reacao.acabouEn, b.dataset.dizPt, b.dataset.dizEn);
+          else if (b.dataset.certa === '1') dizer(reacao.certoPt, reacao.certoEn, b.dataset.dizPt, b.dataset.dizEn);
+          else dizer(reacao.erradoPt, reacao.erradoEn, b.dataset.dizPt, b.dataset.dizEn);
           if (b.dataset.certa !== '1') { b.setAttribute('aria-disabled', 'true'); return; }
           r.dataset.feita = '1';
           b.classList.add('certa'); b.querySelector('.pg-marca').hidden = false;

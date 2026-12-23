@@ -11,7 +11,7 @@ Uso: python3 scripts/gerar.py            (escreve index.html)
      python3 scripts/gerar.py --conferir (falha se o index.html estiver desatualizado)
 Padrão dos sites de ementa da Code Fauna (decisão 0019 no repositório code-fauna).
 """
-import html, json, sys
+import html, json, re, sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -20,8 +20,9 @@ ARTE = RAIZ / "conteudo" / "arte"
 arte = lambda nome: (ARTE / f"{nome}.svg").read_text(encoding="utf-8").strip()
 C = json.loads((RAIZ / "conteudo" / "cenario.json").read_text(encoding="utf-8"))
 ICONES = json.loads((RAIZ / "conteudo" / "icones.json").read_text(encoding="utf-8"))
-e = lambda s: html.escape(str(s), quote=False)
-a = lambda s: html.escape(str(s), quote=True)
+junto = lambda s: re.sub(r"R\$ (?=\d)", "R$\u00a0", str(s))  # o valor não se separa do R$ na quebra de linha
+e = lambda s: html.escape(junto(s), quote=False)
+a = lambda s: html.escape(junto(s), quote=True)
 URL = f"https://yucavalcante.com/{S['slug']}/"
 
 
@@ -185,13 +186,26 @@ criterios = f'''<ol class="demo-linha">
           </ol>'''
 
 
+def sem_quebra(x):
+    """Nome de espécie com hífen não parte no meio (rolinha-roxa): um caractere invisível segura os dois lados.
+    O papel fica numa linha e a espécie na outra."""
+    return {i: v.replace("-", "\u2060-\u2060").replace(" · ", "\n", 1) for i, v in x.items()}
+
+
 def dados_diz(x):
     return f'data-diz-pt="{a(x["pt"])}" data-diz-en="{a(x["en"])}"'
 
 
+def sem_convite(x):
+    """O balão já convida a tentar de novo; no cartão, que continua à vista depois do acerto, fica só o motivo."""
+    return {i: re.sub(r"(?<=[.!?]) (Tente outr[ao][^.]*|Tente de novo|Olhe de novo|Try (again|another)[^.]*|Look again)\.$", "", v) for i, v in x.items()}
+
+
 def pg_opcao(x):
+    if not x["certa"]:
+        x = {**x, "porque": sem_convite(x["porque"])}
     return f'''
-              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados_diz(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Melhor saída", "Best way out"))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(x["porque"])}</span></button></li>'''
+              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados_diz(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Resposta certa", "Right answer"))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(x["porque"])}</span></button></li>'''
 
 
 def pg_guia():
@@ -201,6 +215,7 @@ def pg_guia():
 def pg_final():
     return f'''<div class="pg-fim" data-fim hidden>
             {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {f'<div class="pg-fim-arte" aria-hidden="true">{arte(PG["fim"]["arte"])}</div>' if "arte" in PG["fim"] else ""}
             {T(PG["fim"]["titulo"], "h4")}
             {T(PG["fim"]["texto"], "p")}
             <button type="button" class="btn contorno" data-denovo>{T(L("Jogar de novo", "Play again"))}</button>
@@ -223,7 +238,11 @@ def pg_moldura(classe, miolo):
 
 
 def pergunta_rodadas():
-    """Várias situações seguidas: em cada uma, escolher a melhor saída. Cada rodada pode ter um desenho."""
+    """Várias situações seguidas: em cada uma, escolher a resposta. Cada rodada pode ter um desenho.
+    O cartão mostra o motivo; o balão só reage (PG["certo"] e PG["errado"]) e entrega o motivo aos leitores de tela."""
+    certo = PG.get("certo", L("É essa. Leia o porquê na resposta.", "That is the one. Read why on the answer."))
+    acabou = PG.get("acabou", L("Missão cumprida!", "Mission done!"))
+    errado = PG.get("errado", L("Ainda não. Leia o motivo na resposta e tente outra.", "Not yet. Read why on the answer and try another."))
     n = len(PG["rodadas"])
     rs = "".join(
         f'''
@@ -241,7 +260,7 @@ def pergunta_rodadas():
           </div>
         </div>''' for k, x in enumerate(PG["rodadas"], 1))
     return pg_moldura("pg-rodadas", f'''
-        <div class="pg-fala">{pg_guia()}<div class="pg-balao"><p data-fala role="status">{T(PG["comeco"])}</p></div></div>{rs}
+        <div class="pg-fala">{pg_guia()}<div class="pg-balao"><div role="status" data-certo-pt="{a(certo["pt"])}" data-certo-en="{a(certo["en"])}" data-errado-pt="{a(errado["pt"])}" data-errado-en="{a(errado["en"])}" data-acabou-pt="{a(acabou["pt"])}" data-acabou-en="{a(acabou["en"])}"><p data-fala>{T(PG["comeco"])}</p><p class="so-leitor" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>{rs}
         {pg_final()}
         <noscript><p>Para jogar aqui, ligue o JavaScript do navegador.</p></noscript>''')
 
@@ -256,7 +275,7 @@ def pergunta():
         for x in PG["partes"])
     opcoes = "".join(
         f'''
-              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Melhor saída", "Best way out"))}</span></button></li>'''
+              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(PG.get("marca_certa", L("Resposta certa", "Right answer")))}</span></button></li>'''
         for x in PG["opcoes"])
     # opcional: documento ao lado, para conferir o que a mensagem diz
     fonte = ""
@@ -291,6 +310,7 @@ def pergunta():
           </div>
           <div class="pg-fim" data-fim hidden>
             {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {f'<div class="pg-fim-arte" aria-hidden="true">{arte(PG["fim"]["arte"])}</div>' if "arte" in PG["fim"] else ""}
             {T(PG["fim"]["titulo"], "h4")}
             {T(PG["fim"]["texto"], "p")}
             <button type="button" class="btn contorno" data-denovo>{T(L("Jogar de novo", "Play again"))}</button>
@@ -316,7 +336,7 @@ missao_html = (pergunta_rodadas() if PG.get("tipo") == "rodadas" else pergunta()
 pers_html = "".join(
     f'''<li class="revela" style="--c:{p["cor"]}">
           <div class="p-rosto">{arte(p["arte"])}</div>
-          <h3>{e(p["nome"])}</h3>{T(p["papel"], "p", "p-papel")}{T(p["desc"], "p", "p-desc")}
+          <h3>{e(p["nome"])}</h3>{T(sem_quebra(p["papel"]), "p", "p-papel")}{T(p["desc"], "p", "p-desc")}
         </li>''' for p in S["personagens"])
 
 

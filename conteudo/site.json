@@ -6,7 +6,7 @@
  "slogan": "Find it. Fix it. Prove it.",
  "num": 9,
  "linha": "Core Learning Games",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "light",
  "cores": {
   "fundo": "#f2ead8"
@@ -53,35 +53,50 @@
   "linhas": [
    {
     "t": "#01",
-    "rotulo": "CASO",
+    "rotulo": {
+     "pt": "CASO",
+     "en": "CASE"
+    },
     "nivel": "info",
     "pt": "R$ 99,99 → sem desconto",
     "en": "R$ 99.99 → no discount"
    },
    {
     "t": "#02",
-    "rotulo": "PASSOU",
+    "rotulo": {
+     "pt": "PASSOU",
+     "en": "PASSED"
+    },
     "nivel": "ok",
     "pt": "R$ 100,01 → 10% aplicado",
     "en": "R$ 100.01 → 10% applied"
    },
    {
     "t": "#03",
-    "rotulo": "FALHOU",
+    "rotulo": {
+     "pt": "FALHOU",
+     "en": "FAILED"
+    },
     "nivel": "alerta",
     "pt": "R$ 100,00 → esperado 10%, veio 0%",
     "en": "R$ 100.00 → expected 10%, got 0%"
    },
    {
     "t": "#03",
-    "rotulo": "CAUSA",
+    "rotulo": {
+     "pt": "CAUSA",
+     "en": "CAUSE"
+    },
     "nivel": "info",
     "pt": "regra usa > 100 em vez de ≥ 100",
     "en": "rule uses > 100 instead of ≥ 100"
    },
    {
     "t": "#03",
-    "rotulo": "PASSOU",
+    "rotulo": {
+     "pt": "PASSOU",
+     "en": "PASSED"
+    },
     "nivel": "ok",
     "pt": "corrigido · fronteira coberta",
     "en": "fixed · boundary covered"
@@ -95,7 +110,10 @@
    },
    {
     "t": "#05",
-    "rotulo": "MUTANTE",
+    "rotulo": {
+     "pt": "MUTANTE",
+     "en": "MUTANT"
+    },
     "nivel": "ok",
     "pt": "troca de ≥ por > foi detectada",
     "en": "swapping ≥ for > was caught"
@@ -112,8 +130,8 @@
    "en": "People who already understand functions and simple business rules. Cases start visual, before any automation."
   },
   "lugar": {
-   "pt": "Trilha de Engenharia de Software, depois do Ant.api e antes do Heron.arch.",
-   "en": "Software Engineering track, after Ant.api and before Heron.arch."
+   "pt": "Trilha de Engenharia de software, depois do Weaver.hub e antes do Heron.arch.",
+   "en": "Software engineering track, after Weaver.hub and before Heron.arch."
   }
  },
  "jornada": {
@@ -628,5 +646,14 @@
     "en": "Keyboard and visible focus, scalable text, text alternatives for charts and feedback that never relies on colour or sound alone."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "coral-py",
+  "nome": "Coral.py",
+  "texto": {
+   "pt": "O Coral.py já está no ar e é gratuito: Python do zero, direto no navegador.",
+   "en": "Coral.py is already live and free: Python from scratch, right in the browser."
+  }
+ },
+ "nivel": "Iniciante"
 }

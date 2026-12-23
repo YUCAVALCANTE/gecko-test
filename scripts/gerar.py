@@ -69,7 +69,8 @@ nav = [("jornada", L("Jornada", "Journey")), ("missao", L("Missão", "Mission"))
        ("personagens", L("Personagens", "Characters")), ("projeto", L("Projeto", "Project"))]
 nav_html = "".join(f'<a href="#{i}">{T(t)}</a>' for i, t in nav)
 
-stats = [(str(n_mundos), L("mundos", "worlds")), (str(n_atos), L("atos", "acts")),
+ATOS = C["mapa"].get("rotulo_atos", L("atos", "acts"))
+stats = [(str(n_mundos), L("mundos", "worlds")), (str(n_atos), ATOS),
          ("PT/EN", L("bilíngue", "bilingual")), ("0", L("custo", "cost"))]
 stats_html = "".join(f'<li><b>{v}</b>{T(t)}</li>' for v, t in stats)
 
@@ -94,8 +95,14 @@ M = C["mapa"]
 MW, MH = M["w"], M["h"]
 ROT = M.get("rotulo_ato", L("Ato", "Act"))
 pct = lambda x, t: f"{x * 100 / t:.2f}%"
+# opcional: "celular" traz um mapa desenhado para a tela estreita (senão os mundos viram uma lista vertical);
+# "lugares" troca os ícones pelos desenhos conteudo/arte/lugar-NN.svg
+MC = M.get("celular")
+def pos_cel(p):
+    return f';--cx:{pct(p[0], MC["w"])};--cy:{pct(p[1], MC["h"])}' if MC else ""
+LUGARES = M.get("lugares", False)
 atos_rot = "".join(
-    f'<li class="ato-rot" style="left:{pct(M["atos"][k - 1][0], MW)};top:{pct(M["atos"][k - 1][1], MH)}">'
+    f'<li class="ato-rot" style="--x:{pct(M["atos"][k - 1][0], MW)};--y:{pct(M["atos"][k - 1][1], MH)}{pos_cel(MC["atos"][k - 1]) if MC else ""}">'
     f'<b>{T(L(f"{ROT["pt"]} {k}", f"{ROT["en"]} {k}"))}</b>{T(at["nome"], "span", "ato-nome")}</li>'
     for k, at in enumerate(S["atos"], 1))
 pulsos = "".join(f'<circle class="pulso" r="{M.get("raio_pulso", 5)}" style="offset-path:path(\'{M["trilha"]}\');animation-delay:{-k * 2.2:.1f}s"/>' for k in range(M.get("pulsos", 3)))
@@ -120,10 +127,10 @@ for m in S["mundos"]:
 
 nos_html = "".join(
     f'''
-          <li class="no-li" data-ato="{m["ato"]}" style="--x:{pct(M["pontos"][k][0], MW)};--y:{pct(M["pontos"][k][1], MH)};--i:{k}">
+          <li class="no-li" data-ato="{m["ato"]}" style="--x:{pct(M["pontos"][k][0], MW)};--y:{pct(M["pontos"][k][1], MH)};--i:{k}{pos_cel(MC["pontos"][k]) if MC else ""}">
             {(f'<p class="no-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>') if primeiro_do_ato[m["ato"]] == m["n"] else ""}
             <button type="button" class="no" data-mundo="{m["n"]}" aria-controls="placa" aria-pressed="{"true" if k == 0 else "false"}">
-              <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{icone(m["icone"])}
+              <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{arte(f"lugar-{m['n']:02d}") if LUGARES else icone(m["icone"])}
               <span class="no-nome"><span class="sr">{T(L(f"Mundo {m['n']}: ", f"World {m['n']}: "))}</span>{nome_mundo(m)}</span>
             </button>
           </li>''' for k, m in enumerate(S["mundos"]))
@@ -140,9 +147,10 @@ det_html = "".join(
 
 GUIA = C.get("guia", S["personagens"][0]["arte"])
 mapa_html = f'''
-      <div class="mapa" data-mapa>
-        <div class="mapa-palco" style="--ar:{MW}/{MH}">
-          <div class="mapa-arte" aria-hidden="true">{arte("mapa")}</div>
+      <div class="mapa{" com-lugares" if LUGARES else ""}{" placa-embaixo" if M.get("placa") == "embaixo" else ""}{" mapa-celular" if MC else ""}" data-mapa>
+        <div class="mapa-palco" style="--ar:{MW}/{MH}{f";--ar-cel:{MC['w']}/{MC['h']}" if MC else ""}">
+          <div class="mapa-arte" aria-hidden="true">{arte("mapa")}</div>{f"""
+          <div class="mapa-arte mapa-arte-cel" aria-hidden="true">{arte("mapa-celular")}</div>""" if MC else ""}
           {trilha_svg}
           <ul class="atos-rot" aria-hidden="true">{atos_rot}</ul>
           <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{nos_html}
@@ -168,18 +176,140 @@ ciclo_html = "".join(
     for k, c in enumerate(S["ciclo"], 1))
 
 md = S["missao_demo"]
-missao_html = f'''
+PG = S.get("pergunta")
+criterios = f'''<ol class="demo-linha">
+            <li>{T(L("A situação", "The situation"), "h4")}{T(md["cena"], "p")}</li>
+            <li>{T(L("O que você faz", "What you do"), "h4")}{T(md["acao"], "p")}</li>
+            <li class="ok">{T(L("Como sabe que acertou", "How you know you got it"), "h4")}{T(md["criterio"], "p")}</li>
+            <li>{T(L("E se mudar?", "What if it changes?"), "h4")}{T(md["transferencia"], "p")}</li>
+          </ol>'''
+
+
+def dados_diz(x):
+    return f'data-diz-pt="{a(x["pt"])}" data-diz-en="{a(x["en"])}"'
+
+
+def pg_opcao(x):
+    return f'''
+              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados_diz(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Melhor saída", "Best way out"))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(x["porque"])}</span></button></li>'''
+
+
+def pg_guia():
+    return f'''<div class="pg-guia" aria-hidden="true">{arte(GUIA)}</div>'''
+
+
+def pg_final():
+    return f'''<div class="pg-fim" data-fim hidden>
+            {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {T(PG["fim"]["titulo"], "h4")}
+            {T(PG["fim"]["texto"], "p")}
+            <button type="button" class="btn contorno" data-denovo>{T(L("Jogar de novo", "Play again"))}</button>
+          </div>'''
+
+
+def pg_moldura(classe, miolo):
+    """Título, convite e o quadro da pergunta; os critérios da missão ficam num bloco que abre."""
+    return f'''
+      <div class="pg {classe}" id="jogar" data-pergunta="{PG.get("tipo", "achar")}">
+        <div class="pg-topo">
+          <p class="demo-tag">{T(L("Experimente uma missão", "Try a mission"))}</p>
+          {T(md["titulo"], "h3")}
+          {T(PG["convite"], "p", "pg-convite")}
+        </div>{miolo}
+      </div>
+      <details class="pg-mais"><summary>{T(L("Como essa missão funciona no jogo", "How this mission works in the game"))}</summary>
+          {criterios}
+      </details>'''
+
+
+def pergunta_rodadas():
+    """Várias situações seguidas: em cada uma, escolher a melhor saída. Cada rodada pode ter um desenho."""
+    n = len(PG["rodadas"])
+    rs = "".join(
+        f'''
+        <div class="pg-rodada" data-rodada="{k}"{"" if k == 1 else " hidden"}>
+          <div class="pg-tela">
+            <p class="pg-aviso">{T(PG["aviso"])}</p>
+            {f'<div class="pg-arte" aria-hidden="true"><div class="pg-antes">{arte(x["arte"])}</div>{f'<div class="pg-depois">{arte(x["arte_fim"])}</div>' if "arte_fim" in x else ""}</div>' if "arte" in x else ""}
+            {f'<div class="pg-situacao">{T(x["situacao"], "p", "pg-antes")}{T(x["situacao_fim"], "p", "pg-depois")}</div>' if "situacao_fim" in x else T(x["situacao"], "p", "pg-situacao")}
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta">{T(L(f"{PG['nome_rodada']['pt']} {k} de {n}", f"{PG['nome_rodada']['en']} {k} of {n}"))}</span> {T(x["pergunta"])}</h4>
+            <ul class="pg-ops">{"".join(pg_opcao(o) for o in x["opcoes"])}
+            </ul>
+            <button type="button" class="btn primario" data-segue hidden>{T(L("Continuar", "Continue"))}</button>
+          </div>
+        </div>''' for k, x in enumerate(PG["rodadas"], 1))
+    return pg_moldura("pg-rodadas", f'''
+        <div class="pg-fala">{pg_guia()}<div class="pg-balao"><p data-fala role="status">{T(PG["comeco"])}</p></div></div>{rs}
+        {pg_final()}
+        <noscript><p>Para jogar aqui, ligue o JavaScript do navegador.</p></noscript>''')
+
+
+def pergunta():
+    """Missão curta para jogar na página: achar os sinais e depois decidir. Textos em conteudo/site.json."""
+    def dados(x):
+        return f'data-diz-pt="{a(x["pt"])}" data-diz-en="{a(x["en"])}"'
+    partes = "".join(
+        f'''
+              <li><button type="button" class="pg-parte" data-sinal="{1 if x["sinal"] else 0}" aria-pressed="false" {dados(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(PG.get("marca_sinal", L("Sinal de golpe", "Scam sign")) if x["sinal"] else PG.get("marca_normal", L("Isso é normal", "This is fine")))}</span><span class="pg-porque" aria-hidden="true" hidden>{T(x["porque"])}</span></button></li>'''
+        for x in PG["partes"])
+    opcoes = "".join(
+        f'''
+              <li><button type="button" class="pg-op" data-certa="{1 if x["certa"] else 0}" {dados(x["porque"])}>{T(x["texto"])}<span class="pg-marca" hidden>{T(L("Melhor saída", "Best way out"))}</span></button></li>'''
+        for x in PG["opcoes"])
+    # opcional: documento ao lado, para conferir o que a mensagem diz
+    fonte = ""
+    if "fonte" in PG:
+        fonte = f'''
+          <div class="pg-fonte">{T(PG["fonte"]["titulo"], "h4")}<ul>{"".join(T(x, "li") for x in PG["fonte"]["linhas"])}</ul></div>'''
+    total = sum(1 for x in PG["partes"] if x["sinal"])
+    return f'''
+      <div class="pg pg-achar" id="jogar" data-pergunta="achar" data-total="{total}">
+        <div class="pg-topo">
+          <p class="demo-tag">{T(L("Experimente uma missão", "Try a mission"))}</p>
+          {T(md["titulo"], "h3")}
+          {T(PG["convite"], "p", "pg-convite")}
+        </div>
+        <div class="pg-celular">
+          <p class="pg-aviso">{T(PG["aviso"])}</p>
+          <ul class="pg-partes" aria-label="{a(PG["rotulo"]["pt"])}" data-aria-pt="{a(PG["rotulo"]["pt"])}" data-aria-en="{a(PG["rotulo"]["en"])}">{partes}
+          </ul>{fonte}
+        </div>
+        <div class="pg-lado">
+          <div class="pg-fala">
+            <div class="pg-guia" aria-hidden="true">{arte(GUIA)}</div>
+            <div class="pg-balao">
+              <p class="pg-conta"><b data-conta>0</b> {T(L(f"de {total} {PG.get('nome_sinais', L('sinais', 'signs'))['pt']}", f"of {total} {PG.get('nome_sinais', L('sinais', 'signs'))['en']}"))}</p>
+              <p data-fala role="status">{T(PG["comeco"])}</p>
+            </div>
+          </div>
+          <div class="pg-decide" data-decide hidden>
+            {T(PG["decisao"], "h4")}
+            <ul class="pg-ops">{opcoes}
+            </ul>
+          </div>
+          <div class="pg-fim" data-fim hidden>
+            {f'<div class="pg-amigo" aria-hidden="true">{arte(PG["amigo"])}</div>' if "amigo" in PG else ""}
+            {T(PG["fim"]["titulo"], "h4")}
+            {T(PG["fim"]["texto"], "p")}
+            <button type="button" class="btn contorno" data-denovo>{T(L("Jogar de novo", "Play again"))}</button>
+          </div>
+          <noscript><p>Para jogar aqui, ligue o JavaScript do navegador.</p></noscript>
+        </div>
+      </div>
+      <details class="pg-mais"><summary>{T(L("Como essa missão funciona no jogo", "How this mission works in the game"))}</summary>
+          {criterios}
+      </details>'''
+
+
+missao_html = (pergunta_rodadas() if PG.get("tipo") == "rodadas" else pergunta()) if PG else f'''
       <div class="demo revela">
         <div class="demo-arte">{arte("demo")}</div>
         <div class="demo-txt">
           <p class="demo-tag">{T(L("Missão de exemplo", "Sample mission"))}</p>
           {T(md["titulo"], "h3")}
-          <ol class="demo-linha">
-            <li>{T(L("A situação", "The situation"), "h4")}{T(md["cena"], "p")}</li>
-            <li>{T(L("O que você faz", "What you do"), "h4")}{T(md["acao"], "p")}</li>
-            <li class="ok">{T(L("Como sabe que acertou", "How you know you got it"), "h4")}{T(md["criterio"], "p")}</li>
-            <li>{T(L("E se mudar?", "What if it changes?"), "h4")}{T(md["transferencia"], "p")}</li>
-          </ol>
+          {criterios}
         </div>
       </div>'''
 
@@ -211,7 +341,7 @@ course = {
     "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
     "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-    "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['n']}: {m['nome']}", "description": m["comp"]["pt"]} for m in S["mundos"]],
+    "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['n']}: {m.get('nome_pt', m['nome'])}", "description": m["comp"]["pt"]} for m in S["mundos"]],
 }
 
 pagina = f'''<!doctype html>
@@ -270,10 +400,10 @@ pagina = f'''<!doctype html>
       <div class="hero-txt">
         <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / {T(S["hero"]["kicker"])}</p>
         <h1 id="titulo" style="--letras:{len(base + suf)}">{e(base)}<span>{e(suf)}</span></h1>
-        <p class="slogan" lang="en">{e(S["slogan"])}</p>
+        {T(S["slogan_par"], "p", "slogan") if "slogan_par" in S else f'<p class="slogan" lang="en">{e(S["slogan"])}</p>'}
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
-          <a class="btn primario" href="#jornada">{T(L("Ver a ementa", "See the syllabus"))}</a>
+          <a class="btn primario" href="#jornada">{T(S["hero"].get("botao", L("Ver a ementa", "See the syllabus")))}</a>
           <a class="btn contorno" href="{ENQ_URL}">{T(ENQ_BTN)}</a>
           <span class="status"><i aria-hidden="true"></i>{T(L("Em desenho · jogo ainda não disponível", "In design · game not available yet"))}</span>
         </div>
@@ -300,7 +430,7 @@ pagina = f'''<!doctype html>
     <div class="wrap">
       <h2><small>{T(L("A jornada · ementa", "The journey · syllabus"))}</small>{T(S["jornada"]["titulo"])}</h2>
       {T(S["jornada"]["texto"], "p", "intro")}
-      {T(L(f"São {n_mundos} mundos em {n_atos} atos. Toque num mundo do mapa para ver a missão e o que você sai sabendo.", f"{n_mundos} worlds in {n_atos} acts. Tap a world on the map to see its mission and what you leave able to do."), "p", "intro dica")}
+      {T(L(f"São {n_mundos} mundos em {n_atos} {ATOS["pt"]}. {S["jornada"].get("toque", L("Toque num mundo do mapa", "Tap a world on the map"))["pt"]} para ver a missão e o que você sai sabendo.", f"{n_mundos} worlds in {n_atos} {ATOS["en"]}. {S["jornada"].get("toque", L("Toque num mundo do mapa", "Tap a world on the map"))["en"]} to see its mission and what you leave able to do."), "p", "intro dica")}
 {mapa_html}
     </div>
   </section>

@@ -17,6 +17,23 @@ for (const [nome, w, h] of [['computador', 1280, 900], ['celular', 390, 844], ['
       await p.goto(`${BASE}?lang=${lang}`); await p.waitForTimeout(400);
       await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       await p.evaluate(() => document.querySelectorAll('.revela').forEach((el) => el.classList.add('visivel')));
+      // pergunta para jogar: metade das rodadas audita o começo, a outra metade joga até o fim (parte por parte, com um erro)
+      if (movimento === 'reduce' && await p.locator('[data-pergunta]').count()) {
+        for (const x of await p.locator('.pg-parte').all()) await x.click();
+        const rodadas = await p.locator('[data-rodada]').count();
+        for (let k = 1; k <= Math.max(rodadas, 1); k++) {
+          const caixa = rodadas ? p.locator(`[data-rodada="${k}"]`) : p;
+          if (rodadas) {
+            await caixa.locator('.pg-op[data-certa="0"]').first().click();
+            await caixa.locator('.pg-op[data-certa="1"]').click();
+          } else {
+            for (const x of await caixa.locator('.pg-op[data-certa="0"]').all()) await x.click();
+            await caixa.locator('.pg-op[data-certa="1"]').click();
+          }
+          if (rodadas && k < rodadas) await caixa.locator('[data-segue]').click();
+        }
+        if (!(await p.locator('[data-fim]').isVisible())) { problemas++; console.log(`✗ ${nome} ${lang}: a pergunta não chegou ao fim`); }
+      }
       await p.waitForTimeout(800);
       await p.addScriptTag({ content: axe });
       const r = await p.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] }));

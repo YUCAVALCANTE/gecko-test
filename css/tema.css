@@ -73,7 +73,7 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 
 /* ---------- Mapa, pergunta e personagens deste curso ---------- */
 /* quadro de investigação: evidências presas por alfinetes, tira datilografada, barbante vermelho no desenho */
-.trilha { display: none; }
+.trilha { display: none; } .cena-arte.com-recorte::after { display: none; } .pg-op { border-color: #1d2a22; }
 .com-lugares .no { width: 150px; background: none; box-shadow: none !important; } .com-lugares .no .lugar { width: 138px; }
 .com-lugares .no-nome { font: 700 1.08rem/1.2 var(--mono); padding: 4px 10px 2px; margin-top: 0; background: #fffaf0; color: #1d2a22; border-radius: 0; box-shadow: 2px 3px 0 rgba(29, 42, 34, .3); }
 .com-lugares .no-n { min-width: 28px; height: 26px; font: 700 1rem/1 var(--mono); padding-top: 3px; box-sizing: border-box; background: #1d2a22; color: #fffaf0; border-radius: 0; right: 2px; top: 6px; box-shadow: none; z-index: 2; }

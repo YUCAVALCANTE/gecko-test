@@ -261,6 +261,7 @@ export function telaMissao(C, raiz, id) {
         mundoFeito ? null : h('span', { class: 'fg-cont' }, `${feitasMundo}/${mundo.missoes.length}`)),
       mundoFeito ? h('img', { class: 'vitoria-juno', src: 'img/juno-feliz-lista.webp', alt: '', width: 560, height: 360 }) : null,
       h('p', { class: 'vitoria-tx' }, mundoFeito ? L(`Ficha ${mundo.numero} carimbada no mural.`, `Card ${mundo.numero} stamped on the board.`) : L(`Ficha ${mundo.numero}: ${feitasMundo} de ${mundo.missoes.length} missões. Falta a outra para o carimbo.`, `Card ${mundo.numero}: ${feitasMundo} of ${mundo.missoes.length} missions. The other one earns the stamp.`)));
+    limpar(etiquetas); // no fim da missão as palavras do caso já não servem: sobra a Gecko comemorando
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, tx(mi.titulo)),
       h('h1', { tabindex: '-1' }, t('fimTitulo')),

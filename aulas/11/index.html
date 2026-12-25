@@ -101,7 +101,7 @@
     <img class="aula-icone" src="../../img/mundo-11.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 11 · Confiabilidade</p>
     <h1>Testes instáveis, falhas intermitentes e triagem</h1>
-    <p class="sub">Isolar as condições de execução. Ao final, você vai saber: encontrar o que torna um teste instável e corrigir a causa, não o sintoma.</p>
+    <p class="sub">Ao final, você sabe encontrar o que torna um teste instável e corrigir a causa, não o sintoma.</p>
     <p><a class="btn" href="../../#/mundo/11">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -111,6 +111,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> O teste da saudação do app passa no computador do Juno, que trabalha de manhã, e falha no servidor de integração, que roda a suíte às 15h. O Juno já apertou “rodar de novo” três vezes até ficar verde. A Dra. Iris quer saber por que ele falha, não como fazê-lo passar.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>teste instável</strong> (flaky) dá resultados diferentes sem que o código mude. As causas mais comuns: <strong>tempo</strong> (relógio, fuso, datas), <strong>ordem</strong> e <strong>estado compartilhado</strong> entre testes, <strong>concorrência</strong> (esperas fixas, corridas), <strong>rede</strong> e serviços de fora, e <strong>aleatoriedade</strong> sem semente. A cura é controlar a fonte: injetar um relógio fixo, isolar dados, esperar por condições em vez de tempo. Em testes de unidade, <strong>relógios falsos</strong> (fake timers, como <code>jest.useFakeTimers()</code> e <code>jest.setSystemTime()</code>) fixam a hora e fazem o tempo andar sem esperar.</p>
       <h3>Palavras do caso</h3>
@@ -128,6 +129,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> A suíte do Instituto tem 2.400 testes. Cinquenta deles falham de vez em quando, e a equipe já se acostumou a ignorar o vermelho. Na semana passada, um defeito real passou porque “esse aí sempre falha”. A Dra. Iris quer uma política de triagem antes do próximo lançamento.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Instabilidade tem conta: um teste que falha à toa 2% das vezes, rodado 50 vezes, falha pelo menos uma vez com probabilidade 1 − 0,98⁵⁰, uns 64%. Com 50 testes assim, quase toda execução tem vermelho falso, e o vermelho perde o significado. A política: <strong>medir</strong> a taxa de cada teste, pôr os instáveis em <strong>quarentena</strong> (rodam, mas não bloqueiam), com <strong>dono e prazo</strong>, e consertar a causa ou apagar.</p>
       <h3>Palavras do caso</h3>
@@ -141,7 +143,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../10/">‹ Mundo 10</a> <a href="../12/">Mundo 12 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

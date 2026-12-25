@@ -104,7 +104,7 @@
     <img class="aula-icone" src="../../img/mundo-05.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 5 · Dublês</p>
     <h1>Mocks, stubs e fakes</h1>
-    <p class="sub">Simular dependências sabendo os limites. Ao final, você vai saber: escolher entre mock, stub e fake e saber o que cada um esconde.</p>
+    <p class="sub">Ao final, você sabe escolher entre mock, stub e fake e saber o que cada um esconde.</p>
     <p><a class="btn" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -114,6 +114,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> O Juno quer testar a cobrança e mandou cobrar R$ 10,00 num cartão de verdade, no gateway de verdade, a cada execução da suíte. A fatura chegou, e o teste ainda falha quando o gateway demora. Não se testa o tratamento de uma demora esperando a internet ficar lenta: troca-se a dependência por um <strong>dublê</strong>.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Dublês substituem dependências que são lentas, caras ou imprevisíveis. O <strong>dummy</strong> só ocupa um parâmetro que nunca é usado. O <strong>stub</strong> devolve respostas prontas (“recusado”, “timeout”). O <strong>fake</strong> é uma versão simples que funciona de verdade (um banco em memória). O <strong>spy</strong> grava como foi chamado. O <strong>mock</strong> já vem com a expectativa de como deve ser chamado. O <code>gatewayStub</code> da bancada é um stub com um espião embutido (<code>tentativas</code>, <code>chaves</code>). O teste controla o roteiro e confere o comportamento: com timeout seguido de “ok”, a cobrança tenta de novo, <strong>com a mesma chave de idempotência</strong>, porque a primeira pode ter passado. E uma regra de ouro: <strong>não faça dublê do que não é seu</strong>. Em vez de imitar a API do gateway espalhada pelo código, escreva um <strong>adaptador</strong> seu, fino, testado contra o <strong>sandbox</strong> do gateway, e use dublês do adaptador no resto.</p>
       <h3>Palavras do caso</h3>
@@ -133,6 +134,7 @@
         <img class="caso-retrato" src="../../img/retrato-iris.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Dra. Iris</span> Clientes recebem duas confirmações do mesmo pedido. O e-mail é um efeito colateral: a função devolve true e parece tudo certo. Para ver quantas vezes o e-mail saiu, e para quem, o teste precisa de um <strong>espião</strong> no lugar do envio de verdade.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>espião</strong> anota cada chamada com os argumentos. Com ele, o teste verifica <strong>interações</strong>: <code>toHaveBeenCalledTimes(1)</code> (quantas vezes), <code>toHaveBeenCalledWith(&quot;ana@exemplo.com&quot;, &quot;Pedido 81 confirmado&quot;)</code> (com o quê) e <code>.not.toHaveBeenCalled()</code> (que não aconteceu). Use para efeitos que só se veem por fora. E não exagere: espionar tudo prende o teste ao jeito de implementar. No Jest, o espião é <code>jest.fn()</code>, e <code>jest.mock(&quot;./email&quot;)</code> troca um módulo inteiro por dublês. Há duas escolas: a <strong>clássica</strong> (de Detroit) usa objetos reais sempre que dá e dublês só nas fronteiras lentas ou externas, conferindo estado; a <strong>de Londres</strong> (mockista) isola cada classe com mocks e confere interações.</p>
       <h3>Palavras do caso</h3>
@@ -147,7 +149,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 4</a> <a href="../06/">Mundo 6 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

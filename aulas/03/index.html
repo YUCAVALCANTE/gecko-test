@@ -103,7 +103,7 @@
     <img class="aula-icone" src="../../img/mundo-03.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 3 · Limites</p>
     <h1>Classes de equivalência e valores-limite</h1>
-    <p class="sub">Escolher entradas representativas. Ao final, você vai saber: achar as fronteiras de uma regra e testar exatamente nelas.</p>
+    <p class="sub">Ao final, você sabe achar as fronteiras de uma regra e testar exatamente nelas.</p>
     <p><a class="btn" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -113,6 +113,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> O parque Prisma aluga bicicletas para quem tem de 18 a 70 anos. O Juno quer testar as idades de 0 a 120, uma por uma. São 121 testes, e mesmo assim ele pode esquecer a idade negativa. Existe um jeito melhor: dividir as entradas em <strong>classes</strong> e testar onde elas se encontram.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p><strong>Classes de equivalência</strong> juntam entradas que o sistema deveria tratar do mesmo jeito: de 0 a 17, de 18 a 70, acima de 70 e as inválidas (negativas, que não são inteiras). Um valor de cada classe representa a classe toda. Os defeitos, porém, gostam das <strong>fronteiras</strong>: o &gt; no lugar de ≥. A <strong>análise de valor-limite</strong> testa cada lado de cada fronteira: −1 e 0, 17 e 18, 70 e 71. No Jest, <code>test.each</code> roda o mesmo teste sobre uma tabela desses valores, e cada linha aparece como um teste com nome próprio.</p>
       <h3>Palavras do caso</h3>
@@ -130,8 +131,13 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Fim do ato 1. O parcelamento da loja vai ao ar amanhã, e o Juno escreveu um teste só: “100 em 2 dá 50 e 50”. A especificação tem faixa de parcelas, parcela mínima e uma regra de centavos. Seis mutantes esperam na bancada.</p>
       </div>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-juno.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Juno</span> 100 em 2 dá 50 e 50. O teste passou, então está pronto, né?</p>
+      </div>
       <h3>A ideia</h3>
-      <p>Junte tudo do ato: <strong>classes</strong> (n válido, n inválido, parcela abaixo do mínimo), <strong>fronteiras</strong> (n = 1, 12 e 13; parcela de R$ 20,00 exatos) e um <strong>oráculo</strong> exato para os centavos (R$ 100,00 em 3 não divide certo: alguém fica com um centavo a mais, e a especificação diz quem). Depois vem o degrau novo deste desafio, que vai além do que o ato mostrou e também conta para o certificado: o <strong>teste baseado em propriedades</strong> escreve o que vale para <strong>toda</strong> entrada (as parcelas somam o total, são n, a última é a maior) e deixa o computador gerar centenas de casos.</p>
+      <p>Junte tudo do ato (aqui, <strong>n</strong> é o número de parcelas):</p>
+      <ul class="lista-ideia"><li><strong>Classes:</strong> n válido, n inválido, parcela abaixo do mínimo.</li><li><strong>Fronteiras:</strong> n = 0 e 1 embaixo, n = 12 e 13 em cima; e a parcela de R$ 20,00 exatos.</li><li><strong>Oráculo:</strong> a resposta exata para os centavos. R$ 100,00 em 3 não divide certo: alguém fica com um centavo a mais, e a especificação diz quem.</li><li><strong>Novo, teste baseado em propriedades:</strong> o degrau deste desafio, que vai além do que o ato mostrou e também conta para o certificado. Ele escreve o que vale para <strong>toda</strong> entrada (as parcelas somam o total, são n, a última é a maior) e deixa o computador gerar centenas de casos.</li></ul>
       <h3>Palavras do caso</h3>
         <dl class="termos">
           <div><dt>Análise de dois valores</dt><dd>Em cada fronteira, testar o último valor de um lado e o primeiro do outro.</dd></div>
@@ -145,7 +151,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Mundo 2</a> <a href="../04/">Mundo 4 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

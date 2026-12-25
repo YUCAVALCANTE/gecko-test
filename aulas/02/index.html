@@ -104,7 +104,7 @@
     <img class="aula-icone" src="../../img/mundo-02.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 2 · Especificar</p>
     <h1>Critérios de aceitação e oráculos</h1>
-    <p class="sub">Transformar requisitos em casos de teste. Ao final, você vai saber: escrever critérios de aceitação que deixam claro quando algo está certo.</p>
+    <p class="sub">Ao final, você sabe escrever critérios de aceitação que deixam claro quando algo está certo.</p>
     <p><a class="btn" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -114,6 +114,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> A Dra. Iris recebeu um pedido do produto: “frete grátis para compras grandes”. Ela devolve com uma pergunta: “grande quanto? Em qual região? E produto pesado?”. Um requisito que não diz como verificar não pode ser testado: ele é uma opinião.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>critério de aceitação</strong> é uma frase verificável: com esta entrada, o sistema faz aquilo. O formato <strong>Dado / Quando / Então</strong> ajuda: *Dado* um contexto, *Quando* uma ação, *Então* um resultado observável. E todo teste precisa de um <strong>oráculo</strong>: o jeito de saber qual é o resultado certo. Sem oráculo, o teste só confere que “não deu erro”. Quando não há resposta exata, ainda dá para usar <strong>relações metamórficas</strong>: mudar a entrada de um jeito conhecido e conferir como a saída deve mudar (buscar um termo mais específico nunca traz mais resultados).</p>
       <h3>Palavras do caso</h3>
@@ -132,6 +133,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Os critérios do frete foram aprovados. Agora o código existe, mas você não vai olhar para ele: vai testar como <strong>caixa-preta</strong>, só pela especificação. Na bancada há cinco versões com um defeito plantado cada (os <strong>mutantes</strong>). Uma suíte que pega todos é uma suíte que cobre os critérios.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Cada critério pede pelo menos um caso, e cada caso tem entrada e resultado esperado vindos da especificação. Critério com número pede o caso <strong>no número</strong> (R$ 200,00, 30 kg). Critério com “sempre” pede o caso que tenta quebrá-lo (pesado <strong>e</strong> caro). E cada região é uma classe diferente. Quando as condições se combinam, uma <strong>tabela de decisão</strong> lista cada combinação (região × valor acima do limite × peso acima de 30 kg) com a ação esperada; com muitos parâmetros, o <strong>teste por pares</strong> (pairwise) escolhe poucos casos em que cada par de valores aparece pelo menos uma vez.</p>
       <h3>Palavras do caso</h3>
@@ -147,7 +149,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

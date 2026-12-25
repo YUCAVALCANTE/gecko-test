@@ -101,7 +101,7 @@
     <img class="aula-icone" src="../../img/mundo-09.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 9 · Regressão</p>
     <h1>Cobertura, mutação e regressão</h1>
-    <p class="sub">Detectar uma alteração silenciosa. Ao final, você vai saber: saber por que cobertura alta não basta e usar mutação para medir os testes.</p>
+    <p class="sub">Ao final, você sabe saber por que cobertura alta não basta e usar mutação para medir os testes.</p>
     <p><a class="btn" href="../../#/mundo/9">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -111,6 +111,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> A equipe comemorou: a suíte do frete por distância tem <strong>100% de cobertura de linhas</strong>. Uma semana depois, alguém trocou &gt; por &gt;= e o frete de 100 km ficou 10% mais barato. Todas as linhas estavam cobertas. O que a cobertura não contou?</p>
       </div>
+      
       <h3>A ideia</h3>
       <p><strong>Cobertura</strong> mede quais linhas o teste <strong>executou</strong>, não o que ele <strong>verificou</strong>. Uma linha pode rodar com um oráculo fraco, ou com um valor longe da fronteira. O <strong>teste de mutação</strong> mede melhor: planta pequenos defeitos (mutantes) e conta quantos a suíte mata. A <strong>pontuação de mutação</strong> é mortos ÷ total. Cobertura baixa prova que falta teste; cobertura alta não prova que sobra. Na prática, ferramentas como <strong>Stryker</strong> (JavaScript) e <strong>PIT</strong> (Java) aplicam <strong>operadores de mutação</strong> (trocar &gt; por &gt;=, + por −, apagar uma chamada); mutantes <strong>equivalentes</strong> (que se comportam igual ao original) saem do denominador; e, como rodar tudo custa caro, roda-se só nos arquivos mudados no PR. Cobertura também tem graus: a <strong>de ramo</strong> (cada if nos dois sentidos) pega mais que a <strong>de linha</strong>, e a <strong>MC/DC</strong> (cada condição mudando a decisão sozinha) é exigida em software de aviação.</p>
       <h3>Palavras do caso</h3>
@@ -128,6 +129,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Fim do ato 3. A função de taxa do sistema antigo tem seis anos, nenhum teste e uma regra que ninguém lembra direito; a contabilidade conta com os valores exatos que ela cobra. A equipe vai reescrevê-la. A Dra. Iris só libera a refatoração com uma rede de segurança: testes que fixem o comportamento de <strong>hoje</strong>, certo ou não.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p><strong>Testes de caracterização</strong> registram o que o código legado faz, não o que deveria fazer. O método: escolha uma entrada, escreva um palpite, rode, leia o “veio …” e fixe esse valor. Concentre-se em <strong>faixas e fronteiras</strong> (onde a regra muda) e em <strong>centavos</strong> (arredondamento). Depois, a refatoração só é aceita se todos continuarem verdes: é um <strong>teste de regressão</strong> feito antes da mudança.</p>
       <h3>Palavras do caso</h3>
@@ -141,7 +143,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../08/">‹ Mundo 8</a> <a href="../10/">Mundo 10 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

@@ -160,3 +160,25 @@ h2, h3 { font-weight: 800; }
 }
 .ciclo-nota { margin-bottom: 40px; }
 @media (max-width: 360px) { .topo-in { padding-left: 10px; padding-right: 10px; } .marca span { font-size: .98rem; } .ajustes { gap: 6px; } }
+/* rodada 4 do crítico */
+/* a ficha escolhida no mural ganha o mesmo laço vermelho à mão (com retícula) da ficha atual no jogo, não um retângulo */
+.com-lugares .no[aria-pressed="true"] { outline: none; }
+.com-lugares .no[aria-pressed="true"]::before { content: ""; position: absolute; left: -11.8%; top: -17.8%; width: 123.6%; height: 135.6%; z-index: 1; pointer-events: none;
+  background: url("../img/ficha-lupa.webp") 0 0 / 100% 100% no-repeat; }
+.com-lugares .no:focus-visible { outline: 3px solid #2f78b4; outline-offset: 6px; }
+.mapa-celular .no[aria-pressed="true"]::before { left: -11.8%; top: -17.8%; }
+/* personagens: o texto vira uma ficha de papel de verdade, com borda e sombra em retícula */
+.p-desc { background: #fdf8ec; border: 1px solid rgba(29, 42, 34, .45); border-radius: 2px; padding: 12px 14px; margin-top: 10px;
+  box-shadow: 4px 4px 0 -1px transparent; filter: drop-shadow(4px 4px 0 rgba(47, 120, 180, .3)); }
+/* demonstração: a Gecko sobe pela borda direita do papel, com o balão logo ao lado */
+@media (min-width: 881px) {
+  .pg { column-gap: 0; }
+  .pg-lado { margin-left: -46px; position: relative; z-index: 2; }
+  .pg-fala { grid-template-columns: 124px 1fr; gap: 4px; }
+}
+/* botão de pausar com rótulo visível (no celular o rótulo fica só para leitores de tela) */
+.ajuste-rot { width: auto; min-width: 38px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 4px; border-color: var(--tinta); color: var(--tinta); font: 600 .82rem var(--fonte); }
+@media (max-width: 760px) {
+  .ajuste-rot { padding: 0; width: 38px; justify-content: center; }
+  .ajuste-rot .ajuste-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

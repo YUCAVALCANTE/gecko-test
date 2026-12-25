@@ -55,7 +55,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
         // régua dividida em passos: os feitos e o atual em tijolo, o atual sublinhado
         const { atual, total } = passos;
         caixa.classList.add('por-passos');
-        rotulo.textContent = `${L('Passo', 'Step')} ${atual}/${total}`;
+        rotulo.replaceChildren(h('span', { class: 'fb-palavra' }, `${L('Passo', 'Step')} `), `${atual}/${total}`);
         caixa.setAttribute('aria-valuetext', `${L('Passo', 'Step')} ${atual} ${L('de', 'of')} ${total}`);
         trilho.replaceChildren(...Array.from({ length: total }, (_, k) => h('span', { class: `fb-passo${k + 1 < atual ? ' feito' : k + 1 === atual ? ' atual' : ''}` }, String(k + 1))));
         return;

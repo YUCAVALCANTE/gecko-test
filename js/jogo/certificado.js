@@ -113,7 +113,7 @@ export function telaCertificado(C, raiz) {
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),
     validacao,
-    h('p', { class: 'cert-nota' }, L('Gecko.test é um jogo gratuito e open source da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Gecko.test is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
+    h('p', { class: 'cert-nota' }, L('Gecko.test é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Gecko.test is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')));
 
   pintarNome();
   if (st.certificado?.codigo) mostrarCodigo(st.certificado);

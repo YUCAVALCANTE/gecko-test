@@ -203,8 +203,9 @@ function metasDaBancada(m, S) {
   const nm = m.mutantes === 'todos' ? Object.keys(S.mutantes || {}).length : (m.mutantes || []).length;
   if (nm) itens.push(L(`mate ${nm === 1 ? 'o mutante' : `os ${nm} mutantes`}`, `kill ${nm === 1 ? 'the mutant' : `all ${nm} mutants`}`));
   if (m.aceitaveis && m.aceitaveis.length) {
-    const descs = m.aceitaveis.map(a => tx((S.aceitaveis || {})[a] || '')).filter(Boolean).join('; ');
-    itens.push(L(`nenhum teste falha no código certo nem na outra versão válida.${descs ? ` Versão válida: ${descs}.` : ''}`, `no test fails on the correct code or on the other valid version.${descs ? ` Valid version: ${descs}.` : ''}`));
+    // a meta só diz o que cumprir; o que é a versão válida fica na ficha do sistema
+    const nomes = m.aceitaveis.map(a => tx((S.nomesAceitaveis || {})[a] || '')).filter(Boolean).join(L(' nem na ', ' or on the '));
+    itens.push(L(`nenhum teste falha no código certo nem na ${nomes || 'outra versão válida'}`, `no test fails on the correct code or on the ${nomes || 'other valid version'}`));
   } else itens.push(L('nenhum teste falha no código certo', 'no test fails on the correct code'));
   if (m.estavel) itens.push(L(`a suíte passa nas ${m.estavel} rodadas, com horas e sortes diferentes`, `the suite passes in all ${m.estavel} runs, with different times and luck`));
   if (m.max) itens.push(L(`no máximo ${m.max} asserções`, `at most ${m.max} assertions`));
@@ -244,7 +245,12 @@ function bancadaDeTestes(ex) {
     }
     numeros.replaceChildren(...Array.from({ length: n }, (_, i) => {
       const sp = h('span', { class: marcadas.get(i + 1) || null }, String(i + 1));
-      if (alturas[i]) sp.style.setProperty('height', `${alturas[i]}px`);
+      if (alturas[i]) {
+        sp.style.setProperty('height', `${alturas[i]}px`);
+        // linha que quebrou na tela: cada continuação ganha um ↪ na calha, para não parecer linha nova sem número
+        const extra = Math.round(alturas[i] / 28) - 1;
+        for (let k = 0; k < extra; k++) sp.append(h('i', { class: 'banc-cont' }, '↪'));
+      }
       return sp;
     }));
     const total = alturas.length ? alturas.reduce((a, b) => a + b, 0) : n * 28;
@@ -348,8 +354,9 @@ function bancadaDeTestes(ex) {
     h('div', { class: 'banc-grade' },
       // a ficha começa fechada para o caderno aparecer logo; o resumo diz o que tem dentro
       h('details', { class: 'banc-ficha-caixa' },
-        h('summary', {}, L('Ficha do sistema', 'System card'), h('small', {}, L(' · as funções e os critérios: toque para abrir', ' · the functions and the criteria: tap to open'))),
-        h('div', { class: 'banc-ficha', id: idFicha }, fichaLegivel(tx(S.ficha))),
+        h('summary', {}, L('Ficha do sistema', 'System card'), h('small', {}, L(' · as funções e os critérios (abrir)', ' · the functions and the criteria (open)'))),
+        h('div', { class: 'banc-ficha', id: idFicha }, fichaLegivel(tx(S.ficha)),
+          ...(meta.aceitaveis || []).map(a => (S.aceitaveis || {})[a] ? h('p', { class: 'banc-valida' }, h('b', {}, `${tx((S.nomesAceitaveis || {})[a] || L('Versão válida', 'Valid version')).replace(/^./, c => c.toUpperCase())}: `), `${tx(S.aceitaveis[a]).replace(/\*\*/g, '')}.`) : null)),
         S.funcoes ? h('div', { class: 'banc-funcoes' }, h('p', {}, L('Você pode chamar:', 'You can call:')), h('ul', {}, S.funcoes.map(f => h('li', {}, h('code', {}, f))))) : null),
       h('div', { class: 'banc-escrever' },
         h('label', { for: idEd }, L('Seus testes', 'Your tests'), h('small', {}, L(' · test("nome", () => { expect(…).toBe(…) })', ' · test("name", () => { expect(…).toBe(…) })'))),

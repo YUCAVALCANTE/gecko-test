@@ -101,7 +101,7 @@
     <img class="aula-icone" src="../../img/mundo-10.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 10 · Desempenho</p>
     <h1>Carga, latência e critérios de serviço</h1>
-    <p class="sub">Comparar resultados sob carga. Ao final, você vai saber: medir latência sob carga e comparar com um critério de serviço combinado.</p>
+    <p class="sub">Ao final, você sabe medir latência sob carga e comparar com um critério de serviço combinado.</p>
     <p><a class="btn" href="../../#/mundo/10">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -111,6 +111,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> A versão nova da busca saiu com um relatório de desempenho: “tempo médio de 168 ms, dentro do aceitável”. No mesmo dia, o suporte recebeu reclamações de buscas que demoram quase um segundo. As duas coisas são verdade. A média está certa e, mesmo assim, conta a história errada.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Tempo de resposta não se resume com a média: poucas requisições muito lentas quase não mexem na média, mas são exatamente as que o cliente sente. Use <strong>percentis</strong>: o <strong>p50</strong> (mediana) mostra o caso típico; o <strong>p95</strong> e o <strong>p99</strong> mostram a cauda, o que 1 em cada 20 ou 1 em cada 100 <strong>requisições</strong> vive. E a cauda pega mais gente do que parece: quem faz 20 buscas numa visita tem uns 64% de chance (1 − 0,95²⁰) de cair em pelo menos uma acima do p95. Percentis também não se somam nem se tira média deles: a média dos p95 de três servidores não é o p95 do total; junte as medições (ou os histogramas) e calcule de novo. Um critério de serviço bom fala de percentil: “95% das buscas em até 400 ms”.</p>
       <h3>Palavras do caso</h3>
@@ -128,6 +129,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> O produto quer “o checkout sempre no ar e rápido”. A Dra. Iris traduz para números que dá para medir e testar: um indicador (o que medir), um objetivo (quanto) e um orçamento de erro (quanto se pode falhar sem descumprir a promessa).</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>SLI</strong> é o indicador medido (ex.: fração de checkouts concluídos em até 2 s). Um <strong>SLO</strong> é o objetivo para ele (ex.: 99,9% em 30 dias). O <strong>orçamento de erro</strong> é o que sobra, na mesma unidade do SLI: para esse SLI por requisição, 0,1% dos checkouts (1 em cada mil pode passar de 2 s); num SLO de <strong>disponibilidade medida em tempo</strong>, 0,1% de 30 dias são uns 43 minutos. Na carga, vazão e latência andam juntas (<strong>lei de Little</strong>: requisições em andamento = vazão × tempo de resposta), e ferramentas como <strong>k6</strong> ou <strong>Gatling</strong> geram a carga. E um teste de desempenho só vale se o ambiente for representativo: mesmos dados em volume real, aquecimento antes de medir, e a carga gerada sem esperar a resposta anterior (senão o próprio teste esconde a fila).</p>
       <h3>Palavras do caso</h3>
@@ -141,7 +143,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../09/">‹ Mundo 9</a> <a href="../11/">Mundo 11 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

@@ -64,3 +64,8 @@ body.aula .rodape { border-bottom: 1.5px solid var(--tinta); margin-bottom: 40px
 details.em-ingles { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed rgba(29, 42, 34, .35); }
 details.em-ingles summary { cursor: pointer; font-weight: 700; color: var(--azul-txt, #1f5a8c); min-height: 32px; display: flex; align-items: center; }
 details.em-ingles p { margin: 6px 0 0; }
+/* rodada 4 do crítico: o fundo corre até o fim da página (sem a faixa creme embaixo) e as falas ficam no mesmo papel das falas da lição */
+html:has(body.aula) { background: #e9c98f; }
+body.aula { display: flow-root; }
+.regra-aula { background: #f6ecd6; }
+.caso-fala .caso { background: #f6ecd6; border-color: rgba(29, 42, 34, .6); box-shadow: 3px 3px 0 rgba(47, 120, 180, .22); }

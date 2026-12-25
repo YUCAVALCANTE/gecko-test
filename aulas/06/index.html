@@ -104,7 +104,7 @@
     <img class="aula-icone" src="../../img/mundo-06.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 6 · Integração</p>
     <h1>Contratos, integração e dados de teste</h1>
-    <p class="sub">Validar as fronteiras entre componentes. Ao final, você vai saber: testar onde duas partes se encontram, com dados de teste controlados.</p>
+    <p class="sub">Ao final, você sabe testar onde duas partes se encontram, com dados de teste controlados.</p>
     <p><a class="btn" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -114,6 +114,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Sexta à noite, a equipe da API de pedidos trocou o nome de um campo. Os testes deles passaram, os testes do app passaram (o app usa um dublê da API), e mesmo assim o app mostra “R$ NaN” no total. Cada lado testou sozinho; ninguém testou o <strong>encontro</strong>.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>teste de integração</strong> verifica partes conversando de verdade. Um <strong>teste de contrato</strong> verifica o combinado entre um consumidor (o app) e um fornecedor (a API): os campos que o consumidor usa, com os tipos que ele espera. O fornecedor pode <strong>acrescentar</strong> campos; não pode <strong>tirar nem renomear</strong>. Por isso o teste usa <code>toMatchObject</code> (confere só o que o contrato exige) em vez de comparar o objeto inteiro. No contrato <strong>guiado pelo consumidor</strong> (como no Pact), o teste do app gera um arquivo, o *pact*; ele vai para um <strong>broker</strong>; a API baixa e verifica o pact contra o código dela; e, antes de cada deploy, o <code>can-i-deploy</code> pergunta ao broker se as versões combinam. Valor exato só onde o estado é combinado (o pedido 7); onde o fornecedor gera o dado (um id novo), o contrato confere o <strong>tipo</strong>, com <code>expect.any(Number)</code>. E o encontro também tem segurança: pedir o pedido de <strong>outra pessoa</strong> tem que dar erro (IDOR, o primeiro da lista de riscos de API da OWASP).</p>
       <h3>Palavras do caso</h3>
@@ -133,6 +134,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Fim do ato 2. Os testes de integração do estoque passam sozinhos e falham juntos: um teste reserva 3 canecas, o seguinte espera 5. E alguém sugeriu copiar o banco de produção “para ter dados reais”. A Dra. Iris quer as duas coisas resolvidas antes de liberar a reserva de estoque.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Cada teste cria <strong>os próprios dados</strong> e não depende do que outro deixou (aqui, <code>novoEstoque</code> cria um estoque novo só para o teste). No Jest, um <code>beforeEach</code> monta esse estado novo antes de cada teste. Dados de teste são <strong>sintéticos</strong> (inventados com cara de reais) ou <strong>anonimizados</strong> de verdade; copiar dados pessoais de produção para testar expõe clientes e viola os princípios de <strong>finalidade e necessidade</strong> da LGPD (art. 6º). Cuidado com a <strong>pseudonimização</strong> (trocar nome e e-mail por falsos): pelos arts. 12 e 13 da LGPD, dado que ainda permite voltar à pessoa, pelo histórico, pelo CEP ou pelos valores, continua sendo dado pessoal. E teste de integração verifica o efeito <strong>no estado</strong>: depois de reservar, o saldo mudou? Depois de recusar, o saldo ficou igual? Por fim, o banco em memória é um <strong>fake</strong>: rápido, mas sem trava, transação nem concorrência; para isso, um banco de verdade descartável (como o Testcontainers sobe num contêiner).</p>
       <h3>Palavras do caso</h3>
@@ -147,7 +149,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

@@ -37,7 +37,10 @@ export const novasDesde = (C, st, antes) => calcularConquistas(C, st).filter(c =
 // cada conquista tem o seu carimbo de borracha (img/selos, gerados por ferramentas/gerar_selos.py);
 // o que ainda falta aparece como contorno fantasma, sem tinta
 export function selo(c, ganha = true) {
-  return h('span', { class: `selo${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, h('img', { src: `img/selos/${c.id}.svg`, alt: '', width: 120, height: 120 }));
+  const el = h('span', { class: `selo${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, h('img', { src: `img/selos/${c.id}.svg`, alt: '', width: 120, height: 120 }));
+  // selo ainda não ganho: impresso só no tambor azul, em retícula, com o contorno do carimbo (a máscara usa o próprio desenho)
+  if (!ganha) el.style.setProperty('--m', `url("img/selos/${c.id}.svg")`);
+  return el;
 }
 export function avisoNovas(novas) {
   if (!novas.length) return null;

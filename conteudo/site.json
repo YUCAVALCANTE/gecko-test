@@ -122,8 +122,8 @@
  },
  "sobre": {
   "texto": {
-   "pt": "Uma linguagem segura evita alguns erros sozinha; o resto, você precisa provar. Gecko.test ensina essa prova: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.",
-   "en": "A safe language prevents some bugs on its own; the rest you have to prove. Gecko.test teaches that proof: design good cases, isolate what matters and leave evidence that a bug will not come back."
+   "pt": "Código que compila e roda ainda pode estar errado, e só um teste bem desenhado mostra onde. Gecko.test ensina essa prova: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.",
+   "en": "Code that compiles and runs can still be wrong, and only a well-designed test shows where. Gecko.test teaches that proof: design good cases, isolate what matters and leave evidence that a bug will not come back."
   },
   "publico": {
    "pt": "Quem já entende funções e regras de negócio simples. Os casos começam visuais, antes de qualquer automação.",
@@ -144,8 +144,8 @@
    "en": "It all starts with a R$ 100.00 purchase that got no discount. The order is a suggestion, and a diagnostic can point you to a starting place. Each of the four acts closes with a challenge, and then comes the final project: the Prisma Diary test plan."
   },
   "toque": {
-   "pt": "Toque numa ficha do mural",
-   "en": "Tap a card on the board"
+   "pt": "Escolha uma ficha do mural",
+   "en": "Pick a card on the board"
   }
  },
  "atos": [

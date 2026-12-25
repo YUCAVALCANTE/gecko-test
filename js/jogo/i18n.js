@@ -43,7 +43,7 @@ const T = {
     textoMaior: 'Texto maior', contraste: 'Mais contraste', animacoes: 'Animações', sons: 'Sons', metricas: 'Métricas anônimas', metricasTx: 'Ajudam a descobrir onde as pessoas travam. Nada que você digita sai do aparelho.',
     apagar: 'Apagar meu progresso neste aparelho', apagarQ: 'Tem certeza? Clique de novo para apagar.', apagado: 'Progresso apagado.', sim: 'Ligado', nao: 'Desligado', auto: 'Seguir o sistema',
     quemGecko: 'Gecko, investigadora de defeitos', quemJuno: 'Juno, aprendiz', quemIris: 'Dra. Iris, mentora de qualidade',
-    rodape: 'Gecko.test faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
+    rodape: 'Gecko.test faz parte da Code Fauna. Gratuito e de código aberto.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
     nivelNome1: 'Ovo na parede', nivelNome2: 'Filhote no rodapé', nivelNome3: 'Filhote na janela', nivelNome4: 'Lagartixa da lâmpada', nivelNome5: 'Lagartixa do teto', nivelNome6: 'Lagartixa do forro', nivelNome7: 'Lagartixa do Prisma',
   },

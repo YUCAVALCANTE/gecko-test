@@ -101,7 +101,7 @@
     <img class="aula-icone" src="../../img/mundo-04.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 4 · Unidade</p>
     <h1>Testes unitários e isolamento</h1>
-    <p class="sub">Validar uma função com casos contrastantes. Ao final, você vai saber: escrever testes unitários pequenos, legíveis e independentes.</p>
+    <p class="sub">Ao final, você sabe escrever testes unitários pequenos, legíveis e independentes.</p>
     <p><a class="btn" href="../../#/mundo/4">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -111,6 +111,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> A Dra. Iris abre a suíte do carrinho e encontra um teste chamado “teste1”, com 14 asserções, que depende de outro teste ter rodado antes. Quando ele falha, ninguém sabe o que quebrou. Hoje você escreve testes unitários do jeito que a equipe consegue ler numa revisão de código.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Um <strong>teste unitário</strong> verifica uma unidade pequena (uma função, uma classe) isolada do resto: rápido, sem rede, sem banco. Ele segue <strong>Preparar, Agir, Verificar</strong> (Arrange, Act, Assert), tem um <strong>nome que diz o comportamento</strong> (“carrinho vazio vale zero”) e não depende da ordem dos outros. E cuidado com números quebrados: em JavaScript, 0,1 + 0,2 dá 0,30000000000000004; o código precisa arredondar, e o teste precisa saber disso.</p>
       <h3>Palavras do caso</h3>
@@ -128,6 +129,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Chamado novo: “cupom BEMVINDO dando desconto em compra de R$ 30”. O código está na bancada. Leia o código e a regra lado a lado: a diferença entre o que está escrito no comentário e o que está escrito na função é o defeito.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p><strong>Casos contrastantes</strong> são pares que mudam um fator só: mesmo cupom, um total abaixo e outro acima do mínimo; mesmo total, “bemvindo” e “BEMVINDO”. Quando só um fator muda e o resultado muda, o teste mostra <strong>qual</strong> fator a regra usa. E entrada inválida também é comportamento: o teste confere que o código <strong>recusa</strong> com <code>toThrow</code> (código desconhecido, vazio ou ausente).</p>
       <h3>Palavras do caso</h3>
@@ -141,7 +143,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../03/">‹ Mundo 3</a> <a href="../05/">Mundo 5 ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

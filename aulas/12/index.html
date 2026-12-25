@@ -101,7 +101,7 @@
     <img class="aula-icone" src="../../img/mundo-12.svg" alt="" width="96" height="96">
     <p class="kicker-claro">Aula aberta · Mundo 12 · Liberação</p>
     <h1>Estratégia de qualidade e risco</h1>
-    <p class="sub">Decidir a prontidão com evidências. Ao final, você vai saber: montar uma estratégia de testes por risco e defender se o produto está pronto.</p>
+    <p class="sub">Ao final, você sabe montar uma estratégia de testes por risco e defender se o produto está pronto.</p>
     <p><a class="btn" href="../../#/mundo/12">Praticar este mundo jogando</a></p>
   </header>
     <section class="pagina capitulo" aria-labelledby="c0">
@@ -111,6 +111,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Faltam três dias para a versão 4.2 e há trabalho para três semanas: 18 áreas mudaram. Não dá para testar tudo com a mesma profundidade, e fingir que dá é pior. A Dra. Iris propõe decidir <strong>onde</strong> testar mais olhando para o risco de cada área.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p><strong>Teste baseado em risco</strong>: para cada área, estime a <strong>probabilidade</strong> de ter defeito (código novo, complexo, mexido às pressas, com histórico de falhas) e o <strong>impacto</strong> se falhar (dinheiro, dados, segurança, quantas pessoas). Risco = probabilidade × impacto. As áreas de risco alto ganham testes mais profundos e variados; as de risco baixo, uma verificação leve. E o risco que sobra é <strong>registrado</strong>, não escondido. Uma ressalva honesta: notas de 1 a 5 são escala <strong>ordinal</strong>, e multiplicá-las é uma aproximação (a matriz de risco); serve para ordenar e conversar, não como medida exata.</p>
       <h3>Palavras do caso</h3>
@@ -128,6 +129,7 @@
         <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
         <p class="caso"><span class="caso-quem">Gecko</span> Último caso do ato 4. A versão 4.2 sai amanhã e a última mudança é a combinação de cupom com pontos, risco 20. O comitê de lançamento pede duas coisas: uma suíte que prove a regra aprovada pelo produto, e a sua recomendação com evidências.</p>
       </div>
+      
       <h3>A ideia</h3>
       <p>Junte o curso inteiro: leia a regra como critérios verificáveis, ache as <strong>fronteiras</strong> (o limite de 30%), use <strong>oráculos exatos</strong> com centavos, escreva <strong>poucos testes que matam muitos mutantes</strong> e, no fim, transforme o resultado numa <strong>decisão com evidências</strong>: o que passou, o que falhou, o risco que fica e a condição para lançar. E testar não acaba no lançamento (<strong>shift-right</strong>): <strong>feature flag</strong> para ligar a mudança aos poucos, <strong>canário</strong> (uma fatia pequena do tráfego primeiro, com reversão automática se os indicadores piorarem), <strong>observabilidade</strong> (logs, métricas e rastros) e <strong>monitoramento sintético</strong> (uma jornada-robô rodando em produção de tempos em tempos). O par disso é o <strong>shift-left</strong>: revisar requisitos e testar cedo, quando corrigir é barato.</p>
       <h3>Palavras do caso</h3>
@@ -141,7 +143,7 @@
   <nav class="vizinhos" aria-label="Outros mundos"><a href="../11/">‹ Mundo 11</a> <a href="../../#/projeto">Projeto final ›</a></nav>
 </main>
 <footer class="rodape">
-  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>

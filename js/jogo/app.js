@@ -151,7 +151,7 @@ function mural() {
     const corpo = [h('img', { class: 'fm-estado', src: `img/ficha-${estado}.webp`, alt: '', width: 220, height: 160 }),
       h('span', { class: 'fm-nome' }, nomeMundo(m.numero)),
       lib && f < n ? h('span', { class: 'fm-conta', 'aria-hidden': 'true' }, `${f}/${n}`) : null,
-      i % 3 === 0 ? h('span', { class: 'fm-ato', 'aria-hidden': 'true' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)}`) : null,
+      i % 3 === 0 ? h('span', { class: `fm-ato${FICHAS.cel[i][0] > 50 ? ' dir-cel' : ''}`, 'aria-hidden': 'true' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)}`) : null,
       h('span', { class: 'visualmente-oculto' }, `${i % 3 === 0 ? `${t('ato', { n: m.ato })}, ${tx(C.atos[m.ato - 1].nome)}. ` : ''}${t('mundo', { n: m.numero })}: ${tx(m.tema)}. ${oculto}`)];
     li.append(lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('span', { class: 'fm-in', 'aria-disabled': 'true' }, corpo));
     return li;
@@ -247,21 +247,17 @@ function chaoComGecko(estado) {
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
   const n = lista.filter(c => c.ganha).length;
-  // a Gecko fica ao lado do contador, comemorando o que já foi carimbado
-  const vivoSelos = geckoVivo({ classe: 'nos-selos' });
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'selos-pag' },
       h('div', { class: 'selos-cab' },
         h('div', {}, h('h1', { tabindex: '-1' }, t('conquistas')),
           h('p', { class: 'sub' }, L('Selos por coisas que o jogo consegue ver você fazer. Não liberam nada: só marcam o papel.', 'Badges for things the game can see you do. They unlock nothing: they just mark the paper.'))),
-        h('p', { class: 'selos-conta' }, h('b', {}, `${n}/${lista.length}`), h('span', {}, L('selos ganhos', 'badges earned'))),
-        vivoSelos.el),
+        h('p', { class: 'selos-conta' }, h('b', {}, `${n}/${lista.length}`), h('span', {}, L('selos ganhos', 'badges earned')))),
       h('ul', { class: 'selos' }, lista.map(c => h('li', { class: `folha${c.ganha ? ' ganho' : ''}` }, selo(c, c.ganha),
         h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
         h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))),
     rodape()));
-  if (n) setTimeout(() => vivoSelos.reagir('feliz'), 500);
   raiz.querySelector('h1').focus();
 }
 

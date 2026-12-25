@@ -12,7 +12,7 @@ const b = await chromium.launch();
 let problemas = 0;
 for (const [nome, w, h] of [['computador', 1280, 900], ['celular', 390, 844], ['320 px', 320, 700]]) {
   for (const movimento of ['reduce', 'no-preference']) {
-    const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: movimento });
+    const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: movimento, bypassCSP: true }); // a ementa tem CSP; o axe entra por script inline só no teste
     for (const lang of ['pt', 'en']) {
       await p.goto(`${BASE}?lang=${lang}`); await p.waitForTimeout(400);
       await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));

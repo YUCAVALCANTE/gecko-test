@@ -398,9 +398,7 @@ pagina = f'''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{S["fontes"]["google"]}&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="../css/estilo.css?v={S["versao_css"]}">
 <link rel="stylesheet" href="../css/tema.css?v={S["versao_css"]}">
 <script type="application/ld+json">
@@ -532,12 +530,25 @@ pagina = f'''<!doctype html>
 </html>
 '''
 
+# A CSP (style-src 'self') não aceita atributo style: cada estilo de elemento (só variáveis CSS de posição e cor)
+# vira uma regra numa folha própria, ementa/elementos.css, e o elemento ganha data-e="N".
+regras = []
+def _tira_style(m):
+    regras.append(m.group(1))
+    return f' data-e="{len(regras)}"'
+pagina = re.sub(r' style="([^"]*)"', _tira_style, pagina)
+css_elementos = "/* Gerado por scripts/gerar.py: estilos de cada elemento da ementa (a CSP não aceita atributo style). */\n" + "".join(
+    f'[data-e="{i}"] {{ {html.unescape(r)} }}\n' for i, r in enumerate(regras, 1))
+pagina = pagina.replace('<link rel="stylesheet" href="../css/tema.css', f'<link rel="stylesheet" href="elementos.css?v={S["versao_css"]}">\n<link rel="stylesheet" href="../css/tema.css', 1)
+
 arq = RAIZ / "ementa" / "index.html"
+arq_css = RAIZ / "ementa" / "elementos.css"
 arq.parent.mkdir(exist_ok=True)
 if "--conferir" in sys.argv:
-    if not arq.exists() or arq.read_text(encoding="utf-8") != pagina:
+    if not arq.exists() or arq.read_text(encoding="utf-8") != pagina or not arq_css.exists() or arq_css.read_text(encoding="utf-8") != css_elementos:
         sys.exit("ementa/index.html desatualizado: rode python3 scripts/gerar.py")
     print("ementa/index.html em dia com conteudo/.")
 else:
     arq.write_text(pagina, encoding="utf-8")
+    arq_css.write_text(css_elementos, encoding="utf-8")
     print(f"ementa/index.html gerado: {n_mundos} mundos, {n_atos} atos.")

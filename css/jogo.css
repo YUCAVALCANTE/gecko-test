@@ -1029,7 +1029,8 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 @media (max-width: 359px) { .topo .marca { display: none; } }
 /* linha de contexto da missão: pedaços inteiros; no celular o título da missão numa linha própria */
 .kicker-missao .kk { white-space: nowrap; }
-@media (max-width: 760px) { .kicker-missao .kk, .kicker-missao .kk-tit { display: block; } .kicker-missao .kk-tit { margin-top: 2px; } .kicker-missao .kk-sep { display: none; } }
+/* rodada 8: no celular, uma linha só, "MUNDO 07 · MISSÃO 2"; o nome do mundo e o da missão saem (o título logo abaixo já dá o contexto) */
+@media (max-width: 760px) { .kicker-missao .kk-nome, .kicker-missao .kk-tit { display: none; } }
 /* bancada: forma do teste numa etiqueta de código que não quebra; ficha do sistema com título e seta na mesma linha */
 .banc-forma { font: 400 .8rem var(--mono); white-space: nowrap; color: var(--suave); background: none; padding: 0; }
 .banc-ficha-caixa > summary small::before { content: "· "; }
@@ -1042,7 +1043,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 }
 /* celular: o código não quebra (linha da tela = linha do código, sem continuação sem recuo); rolagem lateral com aviso */
 @media (max-width: 760px) {
-  .banc-editor { white-space: pre-wrap; overflow-wrap: break-word; word-break: break-all; overflow-x: hidden; overflow-y: hidden; font-size: .84rem; }
+  .banc-editor { white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; overflow-x: hidden; overflow-y: hidden; font-size: .84rem; }
   .banc-caderno.passa::after { display: block; content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; pointer-events: none;
     background: linear-gradient(to left, rgba(47, 120, 180, .38), rgba(47, 120, 180, 0)); }
 }
@@ -1061,6 +1062,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .fp-etq { display: inline-block; white-space: nowrap; padding: 1px 6px; border: 1px solid rgba(29, 42, 34, .35); background: var(--folha-2); color: var(--tinta); font-size: .84rem; }
 .fp-etq b { font: 700 .78rem var(--mono); color: var(--tijolo-txt); }
 .fp-etq small { font-size: .78rem; color: var(--suave); }
+.fp-etq .fp-parcial { font: 700 .78rem var(--mono); color: var(--azul-txt); }
 .dossie-acoes { margin-bottom: 36px; }
 /* selos: o ganho sai em tinta cheia (disco ocre por baixo, azul forte, leve giro de carimbo); os que faltam ficam claramente apagados */
 .selo.ganho { position: relative; transform: rotate(-6deg); }
@@ -1129,3 +1131,23 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .fp-rot { font-size: 12px; color: var(--tinta); letter-spacing: .08em; }
 .fp-estado { font-size: 12px; }
 .ficha-passo:not(.pronto) .fp-estado { color: var(--tijolo-txt); }
+/* o glossário escrito dentro da lição só aparece no celular; no computador ele está na coluna ao lado */
+@media (min-width: 1021px) { .so-cel { display: none; } }
+.foco-corpo .nota-pal.no-pe { margin: 18px 0 0; }
+.foco-corpo .nota-pal.no-pe .nota-corpo { padding-top: 8px; }
+/* rodada 8: o balão nunca cobre as palavras do caso. A Gecko usa só a altura que sobra entre o balão e a régua
+   (até 420 px) e encolhe quando o balão cresce; o desenho fica inteiro (contain), preso logo abaixo da ponta do balão */
+@media (min-width: 1021px) {
+  .foco-lado .lado-base { display: flex; flex-direction: column; justify-content: flex-end; }
+  .foco-lado .lado-base .balao { flex: none; align-self: stretch; }
+  .foco-lado .gecko-vivo.no-palco { flex: 0 1 420px; min-height: 0; height: auto; width: 100%; max-width: 100%; aspect-ratio: auto; align-self: stretch; margin: -4px 0 -44px; }
+  .foco-lado .gecko-vivo.no-palco .gk-respira img { object-fit: contain; object-position: center top; }
+}
+/* rodada 8: no computador, a bancada ganha largura (cerca de 80 colunas de código) e a coluna lateral fica mais estreita */
+@media (min-width: 1021px) {
+  .palco:has(.banc-caderno) { max-width: 1290px; grid-template-columns: minmax(0, 1fr) 260px; gap: 8px 26px; }
+}
+/* rodada 8: o Juno no fim da missão ganha nome e fala */
+.vitoria-juno-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.vitoria-juno-fig figcaption { max-width: 220px; font: 400 .9rem/1.35 var(--sans); text-align: center; color: var(--tinta); }
+.vitoria-juno-fig figcaption b { font-weight: 700; color: var(--azul-txt); }

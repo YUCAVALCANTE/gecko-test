@@ -94,13 +94,16 @@ const MISSOES_DO_PASSO = [['m01a', 'm12a'], ['m02a', 'm08b'], ['m03a', 'm03b'], 
 const mundoDe = id => Number(id.slice(1, 3));
 // um mundo que aparece em dois passos ganha o número da missão, para os dois não parecerem repetidos
 const REPETIDOS = (() => { const c = {}; MISSOES_DO_PASSO.forEach(ms => new Set(ms.map(mundoDe)).forEach(n => { c[n] = (c[n] || 0) + 1; })); return c; })();
-function rotuloPasso(ms) {
+function rotuloPasso(C, ms) {
   const porMundo = [];
   for (const id of ms) { const n = mundoDe(id); let g = porMundo.find(x => x.n === n); if (!g) porMundo.push(g = { n, ks: [], ids: [] }); g.ks.push(id.endsWith('a') ? 1 : 2); g.ids.push(id); }
   // uma etiqueta por mundo ("07 Jornada", com a missão quando o mundo aparece em dois passos)
   // a etiqueta de um mundo já feito ganha o ✓ azul do carimbo (e o texto para leitor de tela)
-  const etiqueta = g => { const ok = g.ids.every(feita); return h('span', { class: `fp-etq${ok ? ' feito' : ''}` },
+  // o ✓ só vem com o mundo inteiro feito (as duas missões); com uma só, a etiqueta mostra "1/2", como a ficha do mural
+  const etiqueta = g => { const mw = C.mundos[g.n - 1].missoes, nf = mw.filter(feita).length, ok = nf === mw.length;
+    return h('span', { class: `fp-etq${ok ? ' feito' : ''}` },
     ok ? h('span', { class: 'fp-ok', 'aria-hidden': 'true' }, '✓ ') : null, h('b', {}, String(g.n).padStart(2, '0')), ` ${nomeMundo(g.n)}`,
+    !ok && nf > 0 ? h('span', { class: 'fp-parcial' }, ` ${nf}/${mw.length}`) : null,
     REPETIDOS[g.n] > 1 && g.ks.length === 1 ? h('small', {}, L(` (missão ${g.ks[0]})`, ` (mission ${g.ks[0]})`)) : null,
     ok ? h('span', { class: 'visualmente-oculto' }, L(', feito', ', done')) : null); };
   return [h('span', { class: 'fp-rot' }, porMundo.length === 1 ? L('Mundo', 'World') : L('Mundos', 'Worlds')), ...porMundo.map(etiqueta)];
@@ -135,7 +138,7 @@ function dossieFechado(C, raiz) {
           return h('li', { class: `ficha-passo${pronto ? ' pronto' : ''}` },
             h('span', { class: 'fp-n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
             h('span', { class: 'fp-tema' }, tx(d.tema)),
-            h('span', { class: 'fp-mundo' }, ms.length ? rotuloPasso(ms) : ''),
+            h('span', { class: 'fp-mundo' }, ms.length ? rotuloPasso(C, ms) : ''),
             h('span', { class: 'fp-estado' }, pronto ? L('pronto', 'ready') : L('falta', 'to do')));
         })),
         rico(P.como, 'p', { class: 'small' }))),

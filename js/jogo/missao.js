@@ -56,8 +56,10 @@ export function telaMissao(C, raiz, id) {
     const corpo = h('div', { class: 'nota-corpo' }, h('dl', { class: 'nota-termos' }, vistas.map(ficha)),
       resto.length ? h('details', { class: 'nota-mais' }, h('summary', {}, `+${resto.length} ${L(resto.length > 1 ? 'palavras' : 'palavra', resto.length > 1 ? 'words' : 'word')}`), h('dl', { class: 'nota-termos' }, resto.map(ficha))) : null);
     const caixa = h('details', { class: 'nota-pal' }, h('summary', { class: 'nota-tit aba-papel' }, L('Palavras do caso', 'Words in this case'), h('span', { class: 'nota-n' }, ` · ${lista.length}`)), corpo);
-    if (!matchMedia('(max-width: 1020px)').matches) caixa.open = true;
-    etiquetas.append(caixa);
+    if (!matchMedia('(max-width: 1020px)').matches) { caixa.open = true; etiquetas.append(caixa); return; }
+    // no celular a barra recolhida fica no pé da folha, como na arte aprovada (a folha é montada logo depois desta chamada)
+    caixa.classList.add('no-pe');
+    queueMicrotask(() => { if (F.corpo.isConnected) F.corpo.append(caixa); });
   };
   const base = h('div', { class: 'lado-base' }, balao, vivo.el);
   F.lado.append(etiquetas, base);
@@ -81,7 +83,7 @@ export function telaMissao(C, raiz, id) {
   // linha de contexto em pedaços que não quebram por dentro: no celular o nome da missão desce para uma linha só dele
   const nb = x => x.replace(/ /g, '\u00a0');
   const kicker = (comTitulo = true) => h('p', { class: 'kicker kicker-missao' },
-    h('span', { class: 'kk' }, nb(`${t('mundo', { n: String(mundo.numero).padStart(2, '0') })} · ${nomeMundo(mundo.numero)}`)), ' ',
+    h('span', { class: 'kk' }, nb(t('mundo', { n: String(mundo.numero).padStart(2, '0') })), h('span', { class: 'kk-nome' }, nb(` · ${nomeMundo(mundo.numero)}`))), ' ',
     h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, '· '), h('span', { class: 'kk' }, nb(`${L('missão', 'mission')} ${posNoMundo}${mi.desafio ? ` · ${t('desafioAto')}` : ''}`)),
     comTitulo ? h('span', { class: 'kk-tit' }, h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, ' · '), tx(mi.titulo)) : null);
   const dizer = (txt) => { base.classList.remove('sem-fala'); limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
@@ -150,7 +152,7 @@ export function telaMissao(C, raiz, id) {
     let pista = 0, demo = false, resolvido = false, certeza = null;
     const npistas = (ex.pistas || []).length;
     // na bancada a pergunta de certeza sai: o resultado aparece a cada rodada, e a calibragem perderia o sentido
-    const certezaEl = (!transf && indice === 0 && ex.tipo !== 'bancada') ? h('fieldset', { class: 'certeza' }, h('legend', {}, t('certeza')),
+    const certezaEl = (ex.tipo !== 'bancada') ? h('fieldset', { class: 'certeza' }, h('legend', {}, t('certeza')),
       ...[1, 2, 3].map(n => { const idc = `cz-${n}`; const r = h('input', { type: 'radio', name: 'certeza', id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); })) : null;
     limpar(F.corpo).append(
       transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(),
@@ -188,7 +190,7 @@ export function telaMissao(C, raiz, id) {
       if (r.vazio) { limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.vazio)); retorno.className = 'retorno aviso'; retorno.setAttribute('role', 'status'); anunciar(r.vazio); return; }
       const chave = `${id}.${transf ? 'T' : indice + 1}`;
       ev('resposta', { licao: id, exercicio: chave, acertou: !!r.ok, detalhe: r.detalhe });
-      if (!transf && indice === 0 && certeza) E.registrarPrevisao(id, 0, { certeza, acertou: !!r.ok });
+      if (certeza) E.registrarPrevisao(id, transf ? 'transf' : indice, { certeza, acertou: !!r.ok });
       if (r.ok) {
         resolvido = true;
         x.travar();
@@ -206,7 +208,7 @@ export function telaMissao(C, raiz, id) {
         limpar(retorno).append(
           h('p', { class: 'retorno-tit' }, resumo ? L('Meta da bancada cumprida', 'Bench goal met') : t('certo')),
           resumo ? h('p', { class: 'banc-resumo' }, resumo) : null,
-          certeza === 3 && !transf && indice === 0 ? h('p', { class: 'calibra' }, t('calibrou')) : null,
+          certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null,
           r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica, { class: 'explica' }));
         dizer(ex.falaOk || (ex.tipo === 'bancada' ? L('Pegou! A suíte cumpre a meta. Agora siga até o fim da missão.', 'Caught it! The suite meets the goal. Now carry on to the end of the mission.') : L('Isso! Mais uma pista confirmada.', 'Yes! One more clue confirmed.')));
         reagir('feliz'); som.certo();
@@ -218,7 +220,7 @@ export function telaMissao(C, raiz, id) {
         if (r.porque || r.msg) E.registrarErro(id, r.detalhe || '');
         retorno.className = 'retorno nao'; retorno.setAttribute('role', 'alert');
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')),
-          certeza === 3 && !transf && indice === 0 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
+          certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
           r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null,
           h('p', { class: 'small' }, L('Ajuste e verifique de novo, ou peça uma dica.', 'Adjust and check again, or get a hint.')));
         reagir('murcha'); som.erro();
@@ -265,7 +267,7 @@ export function telaMissao(C, raiz, id) {
       h('div', { class: 'ficha-ganha' }, h('img', { src: `img/ficha-${mundoFeito ? 'carimbo-ok' : 'lupa'}.webp`, alt: '', width: 220, height: 160 }),
         h('span', { class: 'fg-n' }, nn), h('img', { class: 'fg-icone', src: `img/mundo-${nn}.svg`, alt: '', width: 64, height: 64 }), h('span', { class: 'fg-nome' }, nomeMundo(mundo.numero)),
         mundoFeito ? null : h('span', { class: 'fg-cont' }, `${feitasMundo}/${mundo.missoes.length}`)),
-      mundoFeito ? h('img', { class: 'vitoria-juno', src: 'img/juno-feliz-lista.webp', alt: '', width: 560, height: 360 }) : null,
+      mundoFeito ? h('figure', { class: 'vitoria-juno-fig' }, h('img', { class: 'vitoria-juno', src: 'img/juno-feliz-lista.webp', alt: '', width: 560, height: 360 }), h('figcaption', {}, h('b', {}, 'Juno: '), L('“Essa vai para a minha lista de casos!”', '“That one goes on my list of cases!”'))) : null,
       h('p', { class: 'vitoria-tx' }, mundoFeito ? L(`Ficha ${nn} carimbada no mural.`, `Card ${nn} stamped on the board.`) : L(`Ficha ${nn}: ${feitasMundo} de ${mundo.missoes.length} missões. Falta a outra para o carimbo.`, `Card ${nn}: ${feitasMundo} of ${mundo.missoes.length} missions. The other one earns the stamp.`)));
     limpar(etiquetas); // no fim da missão as palavras do caso já não servem: sobra a Gecko comemorando
     limpar(F.corpo).append(h('div', { class: 'fim' },
@@ -276,7 +278,7 @@ export function telaMissao(C, raiz, id) {
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
       avisoNovas(novas)));
-    const falaFim = mundoFeito ? (prox ? L(`Mundo ${nn} fechado. A próxima pista está em “${tx(C.missoes[prox].titulo)}”.`, `World ${nn} closed. The next clue is in “${tx(C.missoes[prox].titulo)}”.`) : L('Os 12 mundos estão carimbados. O dossiê do projeto final está aberto.', 'All 12 worlds are stamped. The final project dossier is open.')) : L('Falta a outra missão deste mundo para a ficha ganhar o carimbo.', 'The other mission in this world is still to do before the card gets its stamp.');
+    const falaFim = mundoFeito ? (prox ? (() => { const mp = C.mundos.find(w => w.missoes.includes(prox)); const np = String(mp.numero).padStart(2, '0'); return L(`Mundo ${nn} fechado. A próxima pista está no Mundo ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`, `World ${nn} closed. The next clue is in World ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`); })() : L('Os 12 mundos estão carimbados. O dossiê do projeto final está aberto.', 'All 12 worlds are stamped. The final project dossier is open.')) : L('Falta a outra missão deste mundo para a ficha ganhar o carimbo.', 'The other mission in this world is still to do before the card gets its stamp.');
     dizer(falaFim);
     // no celular a Gecko não aparece no fim (a tela cabe inteira): a fala dela vira uma linha da própria folha
     F.corpo.querySelector('.fim').append(h('p', { class: 'fim-prox' }, falaFim));

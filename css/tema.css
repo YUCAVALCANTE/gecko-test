@@ -241,3 +241,13 @@ h2, h3 { font-weight: 800; }
 a { color: #1f5a8c; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--destaque-txt); }
 .m-num { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
+/* cartão do mundo: as duas missões numeradas */
+.m-missoes { margin: 2px 0 0; padding-left: 1.3em; }
+.m-missoes li { margin: 2px 0; }
+/* rodada 8: a rubrica é peso, não progresso: só o bloco proporcional, sem a parte vazia quadriculada */
+.r-barra { background: none; border: 0; }
+.r-barra i { border: 1px solid rgba(29, 42, 34, .5); box-sizing: border-box; }
+.r-peso { white-space: nowrap; font-size: .78rem; }
+@media (max-width: 400px) { .r-peso { white-space: normal; } }
+/* rodada 8: no celular os quatro números ficam em grade 2 × 2 (nenhum sozinho na linha) */
+@media (max-width: 600px) { .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; } }

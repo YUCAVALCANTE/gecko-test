@@ -146,7 +146,7 @@ det_html = "".join(
             <p class="m-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>
             <h3 id="mt-{m["n"]}"><span class="m-num">{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))}</span> {nome_mundo(m)}</h3>
             {T(m["comp"], "p", "m-comp")}
-            <p class="m-bloco"><b>{T(L("Missão prática", "Hands-on mission"))}</b>{T(m["missao"])}</p>
+            <div class="m-bloco"><b>{T(L("Missões", "Missions"))}</b><ol class="m-missoes">{"".join(f'<li>{T(J["missoes"][mid]["titulo"])}{T(L(" (desafio do ato)", " (act challenge)")) if J["missoes"][mid].get("desafio") else ""}</li>' for mid in J["mundos"][m["n"] - 1]["missoes"])}</ol></div>
             <p class="m-bloco"><b>{T(L("Você sai sabendo", "You leave able to"))}</b>{T(m["sabe"])}</p>
           </article>''' for m in S["mundos"])
 
@@ -352,7 +352,7 @@ pers_html = "".join(
 def rub_li(k, r):
     # com peso: barra em %; sem peso (GDDs por níveis): barra cresce por nível
     if "peso" in r:
-        return f'<li class="revela" style="--peso:{r["peso"]}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">{r["peso"]}%</span>{T(r["ev"], "span", "r-ev")}</li>'
+        return f'<li class="revela" style="--peso:{r["peso"]}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span>{T(L(f"peso {r['peso']}%", f"weight {r['peso']}%"), "span", "r-peso")}{T(r["ev"], "span", "r-ev")}</li>'
     return f'<li class="revela" style="--peso:{k * 100 // len(S["rubrica"])}">{T(r["nome"], "b")}<span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">{k}/{len(S["rubrica"])}</span>{T(r["ev"], "span", "r-ev")}</li>'
 
 

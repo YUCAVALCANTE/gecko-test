@@ -1166,11 +1166,14 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
   clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); filter: drop-shadow(2px 2px 0 rgba(47, 120, 180, .28)); }
 .ficha::after { content: ""; position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
   border: 2.5px solid #9c6a14; background: var(--papel, #f2ead8); }
-.ficha .marc { display: block; position: absolute; left: -14px; top: 50%; width: 32px; height: 18px; margin-top: -9px; pointer-events: none;
-  border: 2px solid var(--tijolo-txt); border-color: var(--tijolo-txt) transparent transparent var(--tijolo-txt); border-radius: 60% 0 0 0; transform: rotate(-12deg); }
+.ficha .marc { display: block; position: absolute; z-index: 1; left: -16px; top: 50%; width: 34px; height: 16px; margin-top: -16px; pointer-events: none;
+  border: 2px solid var(--tijolo-txt); border-color: var(--tijolo-txt) var(--tijolo-txt) transparent var(--tijolo-txt); border-radius: 70% 70% 0 0; transform: none; } /* o arco do barbante desce até o centro do ilhós: passa por dentro dele */
+.ficha .marc::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 4px; height: 4px; border-radius: 50%; background: var(--tijolo-txt); }
 .ficha .l { background: #fbf4e2; }
 .ficha:hover { background: transparent; box-shadow: none; }
 .ficha:hover::before { background-color: #f6e7c2; }
 .ficha:has(input:checked) { background: transparent; box-shadow: none; }
 .ficha:has(input:checked)::before { background-color: #d9e6f2; filter: drop-shadow(3px 3px 0 var(--azul-txt)); }
 .ficha:has(input:focus-visible) { outline: 3px solid var(--azul); outline-offset: 4px; }
+
+.fim-nivel .fim-estrelas { display: block; letter-spacing: .12em; margin-bottom: 2px; }

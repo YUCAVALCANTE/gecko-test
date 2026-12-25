@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Carga, latência e critérios de serviço: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 10 do Gecko.test: Medir latência sob carga e comparar com um critério de serviço combinado. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/10/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Carga, latência e critérios de serviço: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 10 do Gecko.test: Medir latência sob carga e comparar com um critério de serviço combinado. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/10/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Carga, latência e critérios de serviço",
+  "description": "Mundo 10 do Gecko.test: Medir latência sob carga e comparar com um critério de serviço combinado. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/10/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Percentil",
+   "Cauda",
+   "SLO",
+   "Orçamento de erro"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Carga, latência e critérios de serviço",
+    "item": "https://yucavalcante.com/gecko-test/aulas/10/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-10.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 10 · Desempenho</p>
+    <h1>Carga, latência e critérios de serviço</h1>
+    <p class="sub">Comparar resultados sob carga. Ao final, você vai saber: medir latência sob carga e comparar com um critério de serviço combinado.</p>
+    <p><a class="btn" href="../../#/mundo/10">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 10.1</p>
+      <h2 id="c0">A média que esconde a fila</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> A versão nova da busca saiu com um relatório de desempenho: “tempo médio de 168 ms, dentro do aceitável”. No mesmo dia, o suporte recebeu reclamações de buscas que demoram quase um segundo. As duas coisas são verdade. A média está certa e, mesmo assim, conta a história errada.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Tempo de resposta não se resume com a média: poucas requisições muito lentas quase não mexem na média, mas são exatamente as que o cliente sente. Use <strong>percentis</strong>: o <strong>p50</strong> (mediana) mostra o caso típico; o <strong>p95</strong> e o <strong>p99</strong> mostram a cauda, o que 1 em cada 20 ou 1 em cada 100 <strong>requisições</strong> vive. E a cauda pega mais gente do que parece: quem faz 20 buscas numa visita tem uns 64% de chance (1 − 0,95²⁰) de cair em pelo menos uma acima do p95. Percentis também não se somam nem se tira média deles: a média dos p95 de três servidores não é o p95 do total; junte as medições (ou os histogramas) e calcule de novo. Um critério de serviço bom fala de percentil: “95% das buscas em até 400 ms”.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Percentil</dt><dd>O p95 é o valor até o qual ficam 95% das medições (no método do posto mais próximo, é uma das medições).</dd></div>
+          <div><dt>Cauda</dt><dd>As medições mais lentas, que a média esconde.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Meça a <strong>cauda</strong> com percentis (p95, p99) e escreva o critério de serviço com eles; a média esconde quem espera.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The average that hides the queue. Measure the <strong>tail</strong> with percentiles (p95, p99) and write the service criterion with them; the mean hides who&#x27;s waiting.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 10.2</p>
+      <h2 id="c1">O critério de serviço</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> O produto quer “o checkout sempre no ar e rápido”. A Dra. Iris traduz para números que dá para medir e testar: um indicador (o que medir), um objetivo (quanto) e um orçamento de erro (quanto se pode falhar sem descumprir a promessa).</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um <strong>SLI</strong> é o indicador medido (ex.: fração de checkouts concluídos em até 2 s). Um <strong>SLO</strong> é o objetivo para ele (ex.: 99,9% em 30 dias). O <strong>orçamento de erro</strong> é o que sobra, na mesma unidade do SLI: para esse SLI por requisição, 0,1% dos checkouts (1 em cada mil pode passar de 2 s); num SLO de <strong>disponibilidade medida em tempo</strong>, 0,1% de 30 dias são uns 43 minutos. Na carga, vazão e latência andam juntas (<strong>lei de Little</strong>: requisições em andamento = vazão × tempo de resposta), e ferramentas como <strong>k6</strong> ou <strong>Gatling</strong> geram a carga. E um teste de desempenho só vale se o ambiente for representativo: mesmos dados em volume real, aquecimento antes de medir, e a carga gerada sem esperar a resposta anterior (senão o próprio teste esconde a fila).</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>SLO</dt><dd>Objetivo de nível de serviço: a meta para um indicador, num período.</dd></div>
+          <div><dt>Orçamento de erro</dt><dd>Quanto o serviço pode falhar no período sem descumprir o SLO.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Critério de serviço = <strong>SLI</strong> medido, <strong>SLO</strong> como meta e <strong>orçamento de erro</strong>; teste de desempenho só vale em ambiente e carga <strong>representativos</strong>.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The service criterion. Service criterion = a measured <strong>SLI</strong>, an <strong>SLO</strong> as target and an <strong>error budget</strong>; a performance test only counts with <strong>representative</strong> environment and load.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../09/">‹ Mundo 9</a> <a href="../11/">Mundo 11 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

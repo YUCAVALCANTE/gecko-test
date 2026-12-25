@@ -294,8 +294,6 @@ h2 small { display: block; font: 600 .86rem var(--mono); letter-spacing: .16em; 
 .licenca { font-size: .82rem; }
 
 /* ---------- Revelar ao rolar ---------- */
-.com-revela .revela { opacity: 0; transform: translateY(18px); transition: opacity .7s ease var(--d, 0ms), transform .7s ease var(--d, 0ms); }
-.com-revela .revela.visivel { opacity: 1; transform: none; }
 
 /* ---------- Movimento ---------- */
 [data-movimento="parado"] *, [data-movimento="parado"] *::before, [data-movimento="parado"] *::after { animation-play-state: paused !important; transition: none !important; }

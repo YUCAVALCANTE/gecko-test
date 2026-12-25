@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Aulas abertas de testes de software · Gecko.test</title>
+<meta name="description" content="As 12 aulas do Gecko.test para ler sem instalar nada: observar e relatar defeitos, especificação verificável, valores-limite, testes de unidade, dublês, contratos e integração, jornadas e acessibilidade, TDD e BDD, regressão e mutação, desempenho, testes instáveis e liberação baseada em risco.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aulas abertas de testes de software · Gecko.test">
+<meta property="og:description" content="As 12 aulas do Gecko.test para ler sem instalar nada: observar e relatar defeitos, especificação verificável, valores-limite, testes de unidade, dublês, contratos e integração, jornadas e acessibilidade, TDD e BDD, regressão e mutação, desempenho, testes instáveis e liberação baseada em risco.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/jogo.css?v=2">
+<link rel="stylesheet" href="../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Aulas abertas de testes de software · Gecko.test",
+  "url": "https://yucavalcante.com/gecko-test/aulas/",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "url": "https://yucavalcante.com/gecko-test/aulas/01/",
+    "name": "Qualidade, defeito, erro e falha"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "url": "https://yucavalcante.com/gecko-test/aulas/02/",
+    "name": "Critérios de aceitação e oráculos"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "url": "https://yucavalcante.com/gecko-test/aulas/03/",
+    "name": "Classes de equivalência e valores-limite"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "url": "https://yucavalcante.com/gecko-test/aulas/04/",
+    "name": "Testes unitários e isolamento"
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "url": "https://yucavalcante.com/gecko-test/aulas/05/",
+    "name": "Mocks, stubs e fakes"
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "url": "https://yucavalcante.com/gecko-test/aulas/06/",
+    "name": "Contratos, integração e dados de teste"
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "url": "https://yucavalcante.com/gecko-test/aulas/07/",
+    "name": "Testes ponta a ponta e acessibilidade"
+   },
+   {
+    "@type": "ListItem",
+    "position": 8,
+    "url": "https://yucavalcante.com/gecko-test/aulas/08/",
+    "name": "TDD, BDD e refatoração"
+   },
+   {
+    "@type": "ListItem",
+    "position": 9,
+    "url": "https://yucavalcante.com/gecko-test/aulas/09/",
+    "name": "Cobertura, mutação e regressão"
+   },
+   {
+    "@type": "ListItem",
+    "position": 10,
+    "url": "https://yucavalcante.com/gecko-test/aulas/10/",
+    "name": "Carga, latência e critérios de serviço"
+   },
+   {
+    "@type": "ListItem",
+    "position": 11,
+    "url": "https://yucavalcante.com/gecko-test/aulas/11/",
+    "name": "Testes instáveis, falhas intermitentes e triagem"
+   },
+   {
+    "@type": "ListItem",
+    "position": 12,
+    "url": "https://yucavalcante.com/gecko-test/aulas/12/",
+    "name": "Estratégia de qualidade e risco"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../">Gecko.test</a> › Aulas</nav>
+  <header class="aula-topo">
+    <p class="kicker-claro">Curso aberto · 12 mundos · 24 casos</p>
+    <h1>Aulas de testes de software</h1>
+    <p class="sub">As 12 aulas do Gecko.test para ler sem instalar nada: observar e relatar defeitos, especificação verificável, valores-limite, testes de unidade, dublês, contratos e integração, jornadas e acessibilidade, TDD e BDD, regressão e mutação, desempenho, testes instáveis e liberação baseada em risco. Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
+    <p><a class="btn" href="../">Jogar o Gecko.test</a> <a class="btn couro" href="../ementa/">Ver a ementa</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="a1">
+      <h2 id="a1">Ato 1 · Reconhecer</h2>
+      <ol class="indice">
+        <li><a href="01/"><img class="num" src="../img/mundo-01.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 1 · Observar</span><br><strong>Qualidade, defeito, erro e falha</strong><br>Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.</span></a></li>
+        <li><a href="02/"><img class="num" src="../img/mundo-02.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 2 · Especificar</span><br><strong>Critérios de aceitação e oráculos</strong><br>Escrever critérios de aceitação que deixam claro quando algo está certo.</span></a></li>
+        <li><a href="03/"><img class="num" src="../img/mundo-03.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 3 · Limites</span><br><strong>Classes de equivalência e valores-limite</strong><br>Achar as fronteiras de uma regra e testar exatamente nelas.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a2">
+      <h2 id="a2">Ato 2 · Construir</h2>
+      <ol class="indice">
+        <li><a href="04/"><img class="num" src="../img/mundo-04.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 4 · Unidade</span><br><strong>Testes unitários e isolamento</strong><br>Escrever testes unitários pequenos, legíveis e independentes.</span></a></li>
+        <li><a href="05/"><img class="num" src="../img/mundo-05.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 5 · Dublês</span><br><strong>Mocks, stubs e fakes</strong><br>Escolher entre mock, stub e fake e saber o que cada um esconde.</span></a></li>
+        <li><a href="06/"><img class="num" src="../img/mundo-06.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 6 · Integração</span><br><strong>Contratos, integração e dados de teste</strong><br>Testar onde duas partes se encontram, com dados de teste controlados.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a3">
+      <h2 id="a3">Ato 3 · Diagnosticar</h2>
+      <ol class="indice">
+        <li><a href="07/"><img class="num" src="../img/mundo-07.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 7 · Jornada</span><br><strong>Testes ponta a ponta e acessibilidade</strong><br>Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela.</span></a></li>
+        <li><a href="08/"><img class="num" src="../img/mundo-08.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 8 · Design</span><br><strong>TDD, BDD e refatoração</strong><br>Deixar o teste guiar o código e refatorar sem medo de quebrar.</span></a></li>
+        <li><a href="09/"><img class="num" src="../img/mundo-09.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 9 · Regressão</span><br><strong>Cobertura, mutação e regressão</strong><br>Saber por que cobertura alta não basta e usar mutação para medir os testes.</span></a></li>
+      </ol>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="a4">
+      <h2 id="a4">Ato 4 · Defender</h2>
+      <ol class="indice">
+        <li><a href="10/"><img class="num" src="../img/mundo-10.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 10 · Desempenho</span><br><strong>Carga, latência e critérios de serviço</strong><br>Medir latência sob carga e comparar com um critério de serviço combinado.</span></a></li>
+        <li><a href="11/"><img class="num" src="../img/mundo-11.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 11 · Confiabilidade</span><br><strong>Testes instáveis, falhas intermitentes e triagem</strong><br>Encontrar o que torna um teste instável e corrigir a causa, não o sintoma.</span></a></li>
+        <li><a href="12/"><img class="num" src="../img/mundo-12.svg" alt="" width="44" height="44"> <span><span class="ind-nome">Mundo 12 · Liberação</span><br><strong>Estratégia de qualidade e risco</strong><br>Montar uma estratégia de testes por risco e defender se o produto está pronto.</span></a></li>
+      </ol>
+    </section>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

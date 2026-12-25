@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Critérios de aceitação e oráculos: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 2 do Gecko.test: Escrever critérios de aceitação que deixam claro quando algo está certo. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/02/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Critérios de aceitação e oráculos: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 2 do Gecko.test: Escrever critérios de aceitação que deixam claro quando algo está certo. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/02/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Critérios de aceitação e oráculos",
+  "description": "Mundo 2 do Gecko.test: Escrever critérios de aceitação que deixam claro quando algo está certo. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/02/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Critério de aceitação",
+   "Oráculo",
+   "Teste metamórfico",
+   "Caixa-preta",
+   "Mutante",
+   "Tabela de decisão",
+   "Teste por pares"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Critérios de aceitação e oráculos",
+    "item": "https://yucavalcante.com/gecko-test/aulas/02/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 2</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-02.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 2 · Especificar</p>
+    <h1>Critérios de aceitação e oráculos</h1>
+    <p class="sub">Transformar requisitos em casos de teste. Ao final, você vai saber: escrever critérios de aceitação que deixam claro quando algo está certo.</p>
+    <p><a class="btn" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 2.1</p>
+      <h2 id="c0">Critérios antes de casos</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> A Dra. Iris recebeu um pedido do produto: “frete grátis para compras grandes”. Ela devolve com uma pergunta: “grande quanto? Em qual região? E produto pesado?”. Um requisito que não diz como verificar não pode ser testado: ele é uma opinião.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um <strong>critério de aceitação</strong> é uma frase verificável: com esta entrada, o sistema faz aquilo. O formato <strong>Dado / Quando / Então</strong> ajuda: *Dado* um contexto, *Quando* uma ação, *Então* um resultado observável. E todo teste precisa de um <strong>oráculo</strong>: o jeito de saber qual é o resultado certo. Sem oráculo, o teste só confere que “não deu erro”. Quando não há resposta exata, ainda dá para usar <strong>relações metamórficas</strong>: mudar a entrada de um jeito conhecido e conferir como a saída deve mudar (buscar um termo mais específico nunca traz mais resultados).</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Critério de aceitação</dt><dd>Condição verificável que a entrega precisa cumprir.</dd></div>
+          <div><dt>Oráculo</dt><dd>A fonte que diz qual é o resultado certo de um teste.</dd></div>
+          <div><dt>Teste metamórfico</dt><dd>Compara duas execuções ligadas por uma relação conhecida, sem precisar da resposta exata.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Sem <strong>critério verificável</strong> não há teste; sem <strong>oráculo</strong>, o teste só confere que não deu erro.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Criteria before cases. Without a <strong>verifiable criterion</strong> there&#x27;s no test; without an <strong>oracle</strong>, the test only checks that nothing crashed.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 2.2</p>
+      <h2 id="c1">Do critério ao teste</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Os critérios do frete foram aprovados. Agora o código existe, mas você não vai olhar para ele: vai testar como <strong>caixa-preta</strong>, só pela especificação. Na bancada há cinco versões com um defeito plantado cada (os <strong>mutantes</strong>). Uma suíte que pega todos é uma suíte que cobre os critérios.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Cada critério pede pelo menos um caso, e cada caso tem entrada e resultado esperado vindos da especificação. Critério com número pede o caso <strong>no número</strong> (R$ 200,00, 30 kg). Critério com “sempre” pede o caso que tenta quebrá-lo (pesado <strong>e</strong> caro). E cada região é uma classe diferente. Quando as condições se combinam, uma <strong>tabela de decisão</strong> lista cada combinação (região × valor acima do limite × peso acima de 30 kg) com a ação esperada; com muitos parâmetros, o <strong>teste por pares</strong> (pairwise) escolhe poucos casos em que cada par de valores aparece pelo menos uma vez.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Caixa-preta</dt><dd>Testar pelo comportamento prometido, sem olhar o código.</dd></div>
+          <div><dt>Mutante</dt><dd>Cópia do código com um defeito pequeno plantado; o teste bom o “mata”.</dd></div>
+          <div><dt>Tabela de decisão</dt><dd>Uma coluna por combinação de condições, com a ação esperada em cada uma.</dd></div>
+          <div><dt>Teste por pares</dt><dd>Poucos casos que cobrem cada par de valores de dois parâmetros pelo menos uma vez.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cada critério vira casos <strong>na fronteira</strong> e <strong>contra a regra</strong>; um mutante vivo mostra o critério que ficou sem teste.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">From criterion to test. Each criterion becomes cases <strong>on the boundary</strong> and <strong>against the rule</strong>; a living mutant shows the criterion left untested.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

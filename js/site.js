@@ -169,15 +169,7 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else painel(); });
 
-  /* ---------- Revelar ao rolar ---------- */
-  var alvos = document.querySelectorAll('.revela');
-  if ('IntersectionObserver' in window && !parado()) {
-    raiz.classList.add('com-revela');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visivel'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    alvos.forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 90 + 'ms'); io.observe(el); });
-  }
+  /* O conteúdo aparece na hora: nada fica escondido à espera de rolagem (leitura sem JS, capturas e impressão). */
 
   /* ---------- Início ---------- */
   var pedido = new URLSearchParams(location.search).get('lang');

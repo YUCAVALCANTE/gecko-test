@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Cobertura, mutação e regressão: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 9 do Gecko.test: Saber por que cobertura alta não basta e usar mutação para medir os testes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/09/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cobertura, mutação e regressão: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 9 do Gecko.test: Saber por que cobertura alta não basta e usar mutação para medir os testes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/09/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Cobertura, mutação e regressão",
+  "description": "Mundo 9 do Gecko.test: Saber por que cobertura alta não basta e usar mutação para medir os testes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/09/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Cobertura",
+   "Pontuação de mutação",
+   "Teste de caracterização",
+   "Regressão"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Cobertura, mutação e regressão",
+    "item": "https://yucavalcante.com/gecko-test/aulas/09/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 9</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-09.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 9 · Regressão</p>
+    <h1>Cobertura, mutação e regressão</h1>
+    <p class="sub">Detectar uma alteração silenciosa. Ao final, você vai saber: saber por que cobertura alta não basta e usar mutação para medir os testes.</p>
+    <p><a class="btn" href="../../#/mundo/9">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 9.1</p>
+      <h2 id="c0">Cem por cento de cobertura e um defeito vivo</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> A equipe comemorou: a suíte do frete por distância tem <strong>100% de cobertura de linhas</strong>. Uma semana depois, alguém trocou &gt; por &gt;= e o frete de 100 km ficou 10% mais barato. Todas as linhas estavam cobertas. O que a cobertura não contou?</p>
+      </div>
+      <h3>A ideia</h3>
+      <p><strong>Cobertura</strong> mede quais linhas o teste <strong>executou</strong>, não o que ele <strong>verificou</strong>. Uma linha pode rodar com um oráculo fraco, ou com um valor longe da fronteira. O <strong>teste de mutação</strong> mede melhor: planta pequenos defeitos (mutantes) e conta quantos a suíte mata. A <strong>pontuação de mutação</strong> é mortos ÷ total. Cobertura baixa prova que falta teste; cobertura alta não prova que sobra. Na prática, ferramentas como <strong>Stryker</strong> (JavaScript) e <strong>PIT</strong> (Java) aplicam <strong>operadores de mutação</strong> (trocar &gt; por &gt;=, + por −, apagar uma chamada); mutantes <strong>equivalentes</strong> (que se comportam igual ao original) saem do denominador; e, como rodar tudo custa caro, roda-se só nos arquivos mudados no PR. Cobertura também tem graus: a <strong>de ramo</strong> (cada if nos dois sentidos) pega mais que a <strong>de linha</strong>, e a <strong>MC/DC</strong> (cada condição mudando a decisão sozinha) é exigida em software de aviação.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Cobertura</dt><dd>Fração do código executada pelos testes.</dd></div>
+          <div><dt>Pontuação de mutação</dt><dd>Mutantes mortos dividido pelo total de mutantes.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cobertura diz o que <strong>rodou</strong>; mutação diz o que foi <strong>verificado</strong>. Mutante vivo aponta o caso que falta.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">A hundred per cent coverage and a living defect. Coverage says what <strong>ran</strong>; mutation says what was <strong>checked</strong>. A living mutant points to the missing case.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 9.2</p>
+      <h2 id="c1">A mudança silenciosa</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Fim do ato 3. A função de taxa do sistema antigo tem seis anos, nenhum teste e uma regra que ninguém lembra direito; a contabilidade conta com os valores exatos que ela cobra. A equipe vai reescrevê-la. A Dra. Iris só libera a refatoração com uma rede de segurança: testes que fixem o comportamento de <strong>hoje</strong>, certo ou não.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p><strong>Testes de caracterização</strong> registram o que o código legado faz, não o que deveria fazer. O método: escolha uma entrada, escreva um palpite, rode, leia o “veio …” e fixe esse valor. Concentre-se em <strong>faixas e fronteiras</strong> (onde a regra muda) e em <strong>centavos</strong> (arredondamento). Depois, a refatoração só é aceita se todos continuarem verdes: é um <strong>teste de regressão</strong> feito antes da mudança.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Teste de caracterização</dt><dd>Teste que fixa o comportamento atual de um código, para mudá-lo com segurança.</dd></div>
+          <div><dt>Regressão</dt><dd>Algo que funcionava e deixou de funcionar depois de uma mudança.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de mexer em legado, <strong>caracterize</strong>: fixe o comportamento de hoje nas faixas, fronteiras e centavos, e só então refatore.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The silent change. Before touching legacy code, <strong>characterise</strong> it: pin today&#x27;s behaviour on bands, boundaries and cents, and only then refactor.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../08/">‹ Mundo 8</a> <a href="../10/">Mundo 10 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Testes ponta a ponta e acessibilidade: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 7 do Gecko.test: Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/07/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testes ponta a ponta e acessibilidade: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 7 do Gecko.test: Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/07/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Testes ponta a ponta e acessibilidade",
+  "description": "Mundo 7 do Gecko.test: Cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/07/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ponta a ponta",
+   "Jornada crítica",
+   "Nome acessível",
+   "Ordem do foco"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Testes ponta a ponta e acessibilidade",
+    "item": "https://yucavalcante.com/gecko-test/aulas/07/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 7</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-07.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 7 · Jornada</p>
+    <h1>Testes ponta a ponta e acessibilidade</h1>
+    <p class="sub">Testar uma jornada completa. Ao final, você vai saber: cobrir uma jornada de ponta a ponta, incluindo quem usa teclado e leitor de tela.</p>
+    <p><a class="btn" href="../../#/mundo/7">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 7.1</p>
+      <h2 id="c0">A jornada da caneca térmica</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> O suporte recebeu dez chamados iguais: “não consigo comprar a Caneca térmica; as outras canecas vão”. Os testes unitários da busca passam e os do carrinho também. O defeito está no caminho <strong>entre</strong> eles, e só aparece quando alguém faz a jornada inteira, como o cliente faz.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um <strong>teste ponta a ponta</strong> (end-to-end) segue uma jornada real, do começo ao fim: buscar, pôr no carrinho, pagar, ver a confirmação. Ele pega defeitos que nenhuma parte sozinha mostra, mas é <strong>lento, caro e mais frágil</strong>: por isso são poucos, só para as jornadas que valem dinheiro ou confiança. E a jornada tem que usar <strong>dados de verdade da jornada</strong>: o nome exatamente como a busca devolve, com acento.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Ponta a ponta</dt><dd>Teste que percorre a jornada inteira de quem usa, por todas as camadas.</dd></div>
+          <div><dt>Jornada crítica</dt><dd>Caminho do usuário que, quebrado, custa dinheiro ou confiança.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Poucos testes <strong>ponta a ponta</strong>, nas jornadas críticas, com os <strong>dados reais da jornada</strong>, incluindo os caminhos de erro.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The thermal mug journey. A few <strong>end-to-end</strong> tests, on critical journeys, with the <strong>journey&#x27;s real data</strong>, including the error paths.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 7.2</p>
+      <h2 id="c1">Quem paga sem mouse</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Uma cliente que usa leitor de tela escreveu: “no pagamento, o botão final só diz ‘botão’”. O botão está sem nome acessível nenhum: o leitor anuncia só o tipo do controle. Para ela, a jornada termina ali. A Dra. Iris lembra: acessibilidade é parte da jornada, e o critério do Instituto é a WCAG 2.2 nível AA. Dá para testar boa parte disso automaticamente, toda vez.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Testes automáticos de acessibilidade conferem coisas objetivas: todo botão tem <strong>nome acessível</strong>, todo campo tem <strong>rótulo</strong>, o <strong>contraste</strong> do texto é de pelo menos 4,5:1, o <strong>foco</strong> segue uma ordem <strong>significativa</strong> (a da tarefa; não precisa ser idêntica à visual), o <strong>alvo de toque</strong> tem pelo menos 24 px. Ferramentas como o axe pegam uma parte dos problemas (algo como um terço a metade); o resto pede teste <strong>manual</strong> com teclado e leitor de tela, e de preferência com pessoas que usam essas tecnologias.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Nome acessível</dt><dd>O que o leitor de tela anuncia para um controle, como “Pagar”.</dd></div>
+          <div><dt>Ordem do foco</dt><dd>A sequência em que o Tab percorre os controles.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Acessibilidade entra na jornada: teste automático para <strong>o que é objetivo</strong>, teste manual e com pessoas para o resto.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Who pays without a mouse. Accessibility is part of the journey: automated tests for <strong>what&#x27;s objective</strong>, manual testing and real people for the rest.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../06/">‹ Mundo 6</a> <a href="../08/">Mundo 8 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

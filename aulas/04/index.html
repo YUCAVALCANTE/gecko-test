@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Testes unitários e isolamento: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 4 do Gecko.test: Escrever testes unitários pequenos, legíveis e independentes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/04/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testes unitários e isolamento: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 4 do Gecko.test: Escrever testes unitários pequenos, legíveis e independentes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/04/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Testes unitários e isolamento",
+  "description": "Mundo 4 do Gecko.test: Escrever testes unitários pequenos, legíveis e independentes. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/04/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste unitário",
+   "Preparar, Agir, Verificar",
+   "Caso contrastante",
+   "toThrow"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Testes unitários e isolamento",
+    "item": "https://yucavalcante.com/gecko-test/aulas/04/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 4</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-04.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 4 · Unidade</p>
+    <h1>Testes unitários e isolamento</h1>
+    <p class="sub">Validar uma função com casos contrastantes. Ao final, você vai saber: escrever testes unitários pequenos, legíveis e independentes.</p>
+    <p><a class="btn" href="../../#/mundo/4">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 4.1</p>
+      <h2 id="c0">Um teste, um comportamento</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> A Dra. Iris abre a suíte do carrinho e encontra um teste chamado “teste1”, com 14 asserções, que depende de outro teste ter rodado antes. Quando ele falha, ninguém sabe o que quebrou. Hoje você escreve testes unitários do jeito que a equipe consegue ler numa revisão de código.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um <strong>teste unitário</strong> verifica uma unidade pequena (uma função, uma classe) isolada do resto: rápido, sem rede, sem banco. Ele segue <strong>Preparar, Agir, Verificar</strong> (Arrange, Act, Assert), tem um <strong>nome que diz o comportamento</strong> (“carrinho vazio vale zero”) e não depende da ordem dos outros. E cuidado com números quebrados: em JavaScript, 0,1 + 0,2 dá 0,30000000000000004; o código precisa arredondar, e o teste precisa saber disso.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Teste unitário</dt><dd>Verifica uma unidade pequena, isolada, em milissegundos.</dd></div>
+          <div><dt>Preparar, Agir, Verificar</dt><dd>A estrutura do teste: montar o cenário, executar uma vez, conferir o resultado.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Teste unitário: <strong>isolado</strong>, <strong>Preparar, Agir, Verificar</strong>, nome que diz o comportamento e dados que <strong>mudam o resultado</strong> se o código errar.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">One test, one behaviour. Unit test: <strong>isolated</strong>, <strong>Arrange, Act, Assert</strong>, a name stating the behaviour and data that <strong>change the result</strong> if the code is wrong.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 4.2</p>
+      <h2 id="c1">Casos contrastantes</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Chamado novo: “cupom BEMVINDO dando desconto em compra de R$ 30”. O código está na bancada. Leia o código e a regra lado a lado: a diferença entre o que está escrito no comentário e o que está escrito na função é o defeito.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p><strong>Casos contrastantes</strong> são pares que mudam um fator só: mesmo cupom, um total abaixo e outro acima do mínimo; mesmo total, “bemvindo” e “BEMVINDO”. Quando só um fator muda e o resultado muda, o teste mostra <strong>qual</strong> fator a regra usa. E entrada inválida também é comportamento: o teste confere que o código <strong>recusa</strong> com <code>toThrow</code> (código desconhecido, vazio ou ausente).</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Caso contrastante</dt><dd>Par de testes que difere em um fator só.</dd></div>
+          <div><dt>toThrow</dt><dd>Confere que a chamada lança um erro; a chamada vai dentro de () =&gt; …</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Pares que mudam <strong>um fator</strong> mostram qual fator a regra usa; teste o <strong>comportamento</strong>, não o jeito interno.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Contrasting cases. Pairs that change <strong>one factor</strong> show which factor the rule uses; test <strong>behaviour</strong>, not internals.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../03/">‹ Mundo 3</a> <a href="../05/">Mundo 5 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

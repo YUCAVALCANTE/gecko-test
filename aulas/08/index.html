@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>TDD, BDD e refatoração: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 8 do Gecko.test: Deixar o teste guiar o código e refatorar sem medo de quebrar. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/08/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TDD, BDD e refatoração: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 8 do Gecko.test: Deixar o teste guiar o código e refatorar sem medo de quebrar. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/08/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "TDD, BDD e refatoração",
+  "description": "Mundo 8 do Gecko.test: Deixar o teste guiar o código e refatorar sem medo de quebrar. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/08/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "TDD",
+   "Refatorar",
+   "BDD",
+   "Cenário declarativo"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "TDD, BDD e refatoração",
+    "item": "https://yucavalcante.com/gecko-test/aulas/08/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 8</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-08.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 8 · Design</p>
+    <h1>TDD, BDD e refatoração</h1>
+    <p class="sub">Evoluir uma regra a partir do teste. Ao final, você vai saber: deixar o teste guiar o código e refatorar sem medo de quebrar.</p>
+    <p><a class="btn" href="../../#/mundo/8">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 8.1</p>
+      <h2 id="c0">Vermelho, verde, refatorar</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> O programa de fidelidade ainda não tem código: só uma história e uma função que devolve 0. O Juno quer escrever o código primeiro “e testar depois, se der tempo”. A Dra. Iris propõe o contrário: o teste vem antes, falha (vermelho), o código mínimo o faz passar (verde) e só então se arruma o código (refatorar).</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>No <strong>TDD</strong> (desenvolvimento guiado por testes), cada regra da história vira um teste <strong>antes</strong> do código. O teste precisa começar <strong>vermelho</strong>: se ele já passa com o esqueleto, ele não está testando a regra. Depois, o código mínimo deixa tudo <strong>verde</strong>, e a <strong>refatoração</strong> melhora o código sem mudar o comportamento, com os testes como rede de segurança. O ganho não é “ter testes”: é desenhar a regra pelos exemplos.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>TDD</dt><dd>Escrever o teste que falha, o código mínimo que passa, e então refatorar.</dd></div>
+          <div><dt>Refatorar</dt><dd>Mudar a estrutura do código sem mudar o que ele faz.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> No TDD, o teste vem antes e <strong>precisa nascer vermelho</strong>; o código mínimo o deixa verde; refatorar só com tudo verde.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Red, green, refactor. In TDD the test comes first and <strong>must be born red</strong>; minimal code turns it green; refactor only when everything is green.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 8.2</p>
+      <h2 id="c1">Dado, quando, então</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> O produto, o desenvolvimento e o teste discordam sobre o que “o ouro ganha o dobro” quer dizer: o dobro antes ou depois do teto? A Dra. Iris junta os três numa sala (os “três amigos”) e pede exemplos concretos, escritos de um jeito que todos leiam e que vire teste.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p><strong>BDD</strong> (desenvolvimento guiado por comportamento) usa exemplos em Dado / Quando / Então como linguagem comum entre negócio e técnica. Bons cenários são <strong>declarativos</strong> (dizem o quê: “Dado um cliente ouro com compra de R$ 800”) e não <strong>imperativos</strong> (como clicar: “clico no campo valor, digito 800…”). Cada cenário mostra <strong>uma regra</strong>, com o exemplo que tira a dúvida, de preferência na fronteira.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>BDD</dt><dd>Exemplos de comportamento como linguagem comum entre negócio e técnica.</dd></div>
+          <div><dt>Cenário declarativo</dt><dd>Descreve o que acontece, sem os passos de interface.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Exemplos <strong>concretos e declarativos</strong>, escolhidos onde as interpretações se separam, viram o acordo e o teste.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Given, when, then. <strong>Concrete, declarative</strong> examples, chosen where interpretations diverge, become both the agreement and the test.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../07/">‹ Mundo 7</a> <a href="../09/">Mundo 9 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

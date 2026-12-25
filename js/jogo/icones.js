@@ -1,0 +1,42 @@
+// Gecko.test: ícones de traço simples (24 × 24), como traço de carimbo: carimbos de conquista e atalhos do arquivo.
+import { s } from './ui.js';
+export const ICONES = {
+  tensor: 'M4 8l8-4 8 4-8 4zM4 8v8l8 4V12M20 8v8l-8 4M8 6v8M16 6v8',
+  neuronio: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M2 6l6.5 4M2 18l6.5-4M15.8 12H22',
+  seta: 'M3 12h14M13 7l5 5-5 5M3 6v12',
+  ladeira: 'M3 6c4 0 5 12 9 12s5-8 9-8M15 14l-3 4-1-5',
+  volta: 'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5',
+  curva: 'M3 5c2 0 3 14 9 14s7-4 9-4M3 19h18',
+  camadas: 'M5 5h2v14H5zM11 3h2v18h-2zM17 7h2v10h-2zM7 9l4-3M7 15l4 3M13 6l4 3M13 18l4-3',
+  filtro: 'M4 4h16v16H4zM4 10h16M10 4v16M14 14h4v4h-4z',
+  onda: 'M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0M2 18h20',
+  pontos: 'M6 7h.01M9 9h.01M7 11h.01M16 15h.01M18 17h.01M15 18h.01M17 6h.01M4 20l16-16',
+  lupa: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M14.5 14.5L20 20M7 10h6',
+  blocos: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  pincel: 'M19 3l-8 9 1 1 9-8zM11 12c-3 0-5 2-5 5 0 1-1 2-3 2 2 2 9 2 9-6z',
+  chip: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
+  frasco: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10',
+  bolha: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M8.5 9a4 4 0 0 1 3-2.5',
+  balanca: 'M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM12 4l-1-1h2z',
+  lista: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  etiqueta: 'M3 12l9-9h8v8l-9 9zM15.5 8.5h.01',
+  cracha: 'M6 3h12v18H6zM9 3v3h6V3M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 18c.6-1.8 1.7-2.5 3-2.5s2.4.7 3 2.5',
+  alvo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2',
+  coroa: 'M4 18h16M5 18l-1-10 5 4 3-6 3 6 5-4-1 10',
+  cascata: 'M4 5h5v4H4zM4 15h5v4H4zM15 10h5v4h-5zM9 7c3 0 3 5 6 5M9 17c3 0 3-5 6-5',
+  cadeado: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3M12 14v3',
+  chave: 'M14 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10M10.5 12.5L4 19M7 16l2 2M5 18l2 2',
+  engrenagem: 'M19.19 10.24 L21.89 10.51 L21.89 13.49 L19.19 13.76 L18.33 15.84 L20.05 17.93 L17.93 20.05 L15.84 18.33 L13.76 19.19 L13.49 21.89 L10.51 21.89 L10.24 19.19 L8.16 18.33 L6.07 20.05 L3.95 17.93 L5.67 15.84 L4.81 13.76 L2.11 13.49 L2.11 10.51 L4.81 10.24 L5.67 8.16 L3.95 6.07 L6.07 3.95 L8.16 5.67 L10.24 4.81 L10.51 2.11 L13.49 2.11 L13.76 4.81 L15.84 5.67 L17.93 3.95 L20.05 6.07 L18.33 8.16 Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+  colunas: 'M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18',
+  estrela: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+  folha: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7',
+  relogio: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
+  fogo: 'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1.5 1 2 2 2 3 1-2 1-4 1-7z',
+  olho: 'M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+  pena: 'M20 4C12 4 6 9 5 19M5 19l3-3M9 15c4 0 8-3 9-8',
+};
+export function icone(nome, classe = '') {
+  return s('svg', { viewBox: '0 0 24 24', class: `ico ${classe}`, 'aria-hidden': 'true', focusable: 'false' },
+    s('path', { d: ICONES[nome] || ICONES.estrela, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Contratos, integração e dados de teste: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 6 do Gecko.test: Testar onde duas partes se encontram, com dados de teste controlados. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/06/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contratos, integração e dados de teste: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 6 do Gecko.test: Testar onde duas partes se encontram, com dados de teste controlados. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Contratos, integração e dados de teste",
+  "description": "Mundo 6 do Gecko.test: Testar onde duas partes se encontram, com dados de teste controlados. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste de contrato",
+   "toMatchObject",
+   "Contrato guiado pelo consumidor",
+   "IDOR",
+   "Dados sintéticos",
+   "Isolamento",
+   "Pseudonimização"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Contratos, integração e dados de teste",
+    "item": "https://yucavalcante.com/gecko-test/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 6</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-06.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 6 · Integração</p>
+    <h1>Contratos, integração e dados de teste</h1>
+    <p class="sub">Validar as fronteiras entre componentes. Ao final, você vai saber: testar onde duas partes se encontram, com dados de teste controlados.</p>
+    <p><a class="btn" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 6.1</p>
+      <h2 id="c0">O contrato do pedido</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Sexta à noite, a equipe da API de pedidos trocou o nome de um campo. Os testes deles passaram, os testes do app passaram (o app usa um dublê da API), e mesmo assim o app mostra “R$ NaN” no total. Cada lado testou sozinho; ninguém testou o <strong>encontro</strong>.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um <strong>teste de integração</strong> verifica partes conversando de verdade. Um <strong>teste de contrato</strong> verifica o combinado entre um consumidor (o app) e um fornecedor (a API): os campos que o consumidor usa, com os tipos que ele espera. O fornecedor pode <strong>acrescentar</strong> campos; não pode <strong>tirar nem renomear</strong>. Por isso o teste usa <code>toMatchObject</code> (confere só o que o contrato exige) em vez de comparar o objeto inteiro. No contrato <strong>guiado pelo consumidor</strong> (como no Pact), o teste do app gera um arquivo, o *pact*; ele vai para um <strong>broker</strong>; a API baixa e verifica o pact contra o código dela; e, antes de cada deploy, o <code>can-i-deploy</code> pergunta ao broker se as versões combinam. Valor exato só onde o estado é combinado (o pedido 7); onde o fornecedor gera o dado (um id novo), o contrato confere o <strong>tipo</strong>, com <code>expect.any(Number)</code>. E o encontro também tem segurança: pedir o pedido de <strong>outra pessoa</strong> tem que dar erro (IDOR, o primeiro da lista de riscos de API da OWASP).</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Teste de contrato</dt><dd>Confere que o fornecedor entrega os campos e tipos que o consumidor usa.</dd></div>
+          <div><dt>toMatchObject</dt><dd>Passa se o objeto tem pelo menos aqueles campos com aqueles valores.</dd></div>
+          <div><dt>Contrato guiado pelo consumidor</dt><dd>O consumidor escreve o que usa; o fornecedor verifica esse contrato antes de publicar.</dd></div>
+          <div><dt>IDOR</dt><dd>Referência direta insegura: trocar o id na chamada e receber o dado de outra pessoa.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cada lado testar sozinho não basta: o <strong>contrato</strong> verifica o encontro, exigindo o que o consumidor usa e tolerando o que é acrescentado.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The order contract. Each side testing alone isn&#x27;t enough: the <strong>contract</strong> checks the meeting point, requiring what the consumer uses and tolerating additions.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 6.2</p>
+      <h2 id="c1">Dados que não mentem</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Fim do ato 2. Os testes de integração do estoque passam sozinhos e falham juntos: um teste reserva 3 canecas, o seguinte espera 5. E alguém sugeriu copiar o banco de produção “para ter dados reais”. A Dra. Iris quer as duas coisas resolvidas antes de liberar a reserva de estoque.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Cada teste cria <strong>os próprios dados</strong> e não depende do que outro deixou (aqui, <code>novoEstoque</code> cria um estoque novo só para o teste). No Jest, um <code>beforeEach</code> monta esse estado novo antes de cada teste. Dados de teste são <strong>sintéticos</strong> (inventados com cara de reais) ou <strong>anonimizados</strong> de verdade; copiar dados pessoais de produção para testar expõe clientes e viola os princípios de <strong>finalidade e necessidade</strong> da LGPD (art. 6º). Cuidado com a <strong>pseudonimização</strong> (trocar nome e e-mail por falsos): pelos arts. 12 e 13 da LGPD, dado que ainda permite voltar à pessoa, pelo histórico, pelo CEP ou pelos valores, continua sendo dado pessoal. E teste de integração verifica o efeito <strong>no estado</strong>: depois de reservar, o saldo mudou? Depois de recusar, o saldo ficou igual? Por fim, o banco em memória é um <strong>fake</strong>: rápido, mas sem trava, transação nem concorrência; para isso, um banco de verdade descartável (como o Testcontainers sobe num contêiner).</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Dados sintéticos</dt><dd>Dados inventados que imitam os reais sem pertencer a ninguém.</dd></div>
+          <div><dt>Isolamento</dt><dd>Cada teste prepara e usa só o seu próprio estado.</dd></div>
+          <div><dt>Pseudonimização</dt><dd>Trocar identificadores por falsos; se ainda dá para voltar à pessoa, continua dado pessoal.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Cada teste com <strong>os próprios dados</strong>, sintéticos ou anonimizados; verifique o <strong>estado</strong> depois da ação, inclusive quando ela é recusada.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Data that doesn&#x27;t lie. Each test with <strong>its own data</strong>, synthetic or anonymised; check the <strong>state</strong> after the action, including when it&#x27;s refused.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

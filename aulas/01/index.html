@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Qualidade, defeito, erro e falha: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 1 do Gecko.test: Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/01/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qualidade, defeito, erro e falha: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 1 do Gecko.test: Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/01/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Qualidade, defeito, erro e falha",
+  "description": "Mundo 1 do Gecko.test: Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/01/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Falha",
+   "Reproduzir",
+   "Teste estático",
+   "Severidade",
+   "Prioridade",
+   "Charter"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Qualidade, defeito, erro e falha",
+    "item": "https://yucavalcante.com/gecko-test/aulas/01/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 1</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-01.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 1 · Observar</p>
+    <h1>Qualidade, defeito, erro e falha</h1>
+    <p class="sub">Reproduzir um incidente. Ao final, você vai saber: reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.</p>
+    <p><a class="btn" href="../../#/mundo/1">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 1.1</p>
+      <h2 id="c0">O desconto que escapou</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> Chegou um chamado ao Instituto Prisma: “às vezes o desconto some”. Às vezes? Código não tem humor: com a mesma entrada, o mesmo estado e o mesmo ambiente, ele faz a mesma coisa (dados guardados, relógio e corridas entre processos também contam como entrada; o mundo 11 volta a isso). Antes de mexer em qualquer linha, vamos <strong>reproduzir</strong> a falha: achar a entrada exata que a faz aparecer, sempre.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Três palavras que parecem iguais e não são. O <strong>erro</strong> é o engano de uma pessoa (escrever &gt; em vez de ≥). O <strong>defeito</strong> é o que esse engano deixou num artefato: no código, mas também num requisito ou num desenho (um rascunho de regra ambíguo já é um defeito, e uma <strong>revisão</strong>, que é teste estático, o acha sem executar nada). A <strong>falha</strong> é o que alguém observa quando o defeito é executado (a compra de R$ 100,00 sai sem desconto). Um teste só prova alguma coisa quando compara o <strong>esperado</strong> com o <strong>observado</strong> numa entrada que você escolheu de propósito.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Falha</dt><dd>O comportamento errado que alguém vê ao usar o sistema.</dd></div>
+          <div><dt>Reproduzir</dt><dd>Achar passos e entradas que fazem a falha aparecer toda vez.</dd></div>
+          <div><dt>Teste estático</dt><dd>Examinar um artefato (requisito, código) sem executá-lo, como numa revisão.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Antes de corrigir, <strong>reproduza</strong>: ache a entrada exata em que o <strong>esperado</strong> e o <strong>observado</strong> se separam.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The discount that slipped away. Before fixing, <strong>reproduce</strong>: find the exact input where the <strong>expected</strong> and the <strong>observed</strong> part ways.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 1.2</p>
+      <h2 id="c1">Um relato que alguém consegue usar</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko</span> O Juno reproduziu a falha do desconto e escreveu o relato: “desconto não funciona”. A equipe de desenvolvimento devolveu na hora: não funciona quando? Com que valor? O que era esperado? Vamos reescrever o relato para que qualquer pessoa repita a falha em um minuto.</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Um bom relato de defeito tem: <strong>título</strong> que diz o sintoma e a condição, <strong>passos</strong> numerados e mínimos, <strong>esperado</strong> e <strong>observado</strong> lado a lado, <strong>ambiente</strong> (versão, aparelho) e <strong>evidência</strong> (print, log). E duas medidas diferentes: <strong>severidade</strong> (o tamanho do estrago) e <strong>prioridade</strong> (quando a equipe vai consertar, que depende também do negócio). Depois de aberto, o relato percorre o <strong>ciclo de vida do defeito</strong>: novo, atribuído, corrigido, retestado e fechado (ou reaberto). E nem todo achado vem de roteiro: no <strong>teste exploratório</strong>, uma sessão curta tem um <strong>charter</strong> (explorar *um alvo*, com *certos recursos*, para descobrir *uma informação*), usa heurísticas como <strong>SFDPOT</strong> (Estrutura, Função, Dados, Plataforma, Operações, Tempo) e termina em <strong>notas de sessão</strong>: o que foi coberto, o que se achou, as dúvidas.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Severidade</dt><dd>Quanto a falha prejudica quem usa: de cosmética a bloqueante.</dd></div>
+          <div><dt>Prioridade</dt><dd>A ordem em que a equipe vai tratar, pesando impacto, frequência e negócio.</dd></div>
+          <div><dt>Charter</dt><dd>A missão de uma sessão exploratória: alvo, recursos e a informação procurada.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Relato bom = sintoma + condição no título, passos mínimos, <strong>esperado × observado</strong>, ambiente e evidência.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">A report someone can actually use. A good report = symptom + condition in the title, minimal steps, <strong>expected × observed</strong>, environment and evidence.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><span></span> <a href="../02/">Mundo 2 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

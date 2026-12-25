@@ -122,30 +122,30 @@
  },
  "sobre": {
   "texto": {
-   "pt": "Hermit.rs ensina a confiabilidade que a linguagem dá; Gecko.test ensina a que você precisa provar: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.",
-   "en": "Hermit.rs teaches the reliability a language gives you; Gecko.test teaches the kind you have to prove: design good cases, isolate what matters and leave evidence that a bug will not come back."
+   "pt": "Uma linguagem segura evita alguns erros sozinha; o resto, você precisa provar. Gecko.test ensina essa prova: desenhar bons casos, isolar o que importa e deixar evidência de que um erro não volta.",
+   "en": "A safe language prevents some bugs on its own; the rest you have to prove. Gecko.test teaches that proof: design good cases, isolate what matters and leave evidence that a bug will not come back."
   },
   "publico": {
    "pt": "Quem já entende funções e regras de negócio simples. Os casos começam visuais, antes de qualquer automação.",
    "en": "People who already understand functions and simple business rules. Cases start visual, before any automation."
   },
   "lugar": {
-   "pt": "Trilha de Engenharia de software, depois do Weaver.hub e antes do Heron.arch.",
-   "en": "Software engineering track, after Weaver.hub and before Heron.arch."
+   "pt": "Trilha de Engenharia de software da Code Fauna, depois do jogo sobre Git e GitHub e antes do jogo sobre arquitetura.",
+   "en": "Code Fauna's Software engineering track, after the Git and GitHub game and before the architecture game."
   }
  },
  "jornada": {
   "titulo": {
-   "pt": "Um caso, quatro dossiês e doze evidências",
-   "en": "One case, four files and twelve pieces of evidence"
+   "pt": "Um caso, doze mundos e 24 missões",
+   "en": "One case, twelve worlds and 24 missions"
   },
   "texto": {
-   "pt": "Tudo começa numa compra de R$ 100,00 que ficou sem desconto. A ordem é sugerida, e um diagnóstico pode indicar por onde começar. Cada dossiê fecha com um caso em que você defende as suas evidências.",
-   "en": "It all starts with a R$ 100.00 purchase that got no discount. The order is a suggestion, and a diagnostic can point you to a starting place. Each file closes with a case where you defend your evidence."
+   "pt": "Tudo começa numa compra de R$ 100,00 que ficou sem desconto. A ordem é sugerida, e um diagnóstico pode indicar por onde começar. Cada um dos quatro atos fecha com um desafio, e no fim vem o projeto final: o plano de testes da Agenda Prisma.",
+   "en": "It all starts with a R$ 100.00 purchase that got no discount. The order is a suggestion, and a diagnostic can point you to a starting place. Each of the four acts closes with a challenge, and then comes the final project: the Prisma Diary test plan."
   },
   "toque": {
-   "pt": "Toque numa evidência do quadro",
-   "en": "Tap a piece of evidence on the board"
+   "pt": "Toque numa ficha do mural",
+   "en": "Tap a card on the board"
   }
  },
  "atos": [
@@ -227,7 +227,7 @@
     "pt": "Escrever critérios de aceitação que deixam claro quando algo está certo.",
     "en": "Write acceptance criteria that make it clear when something is right."
    },
-   "nome_pt": "Critérios"
+   "nome_pt": "Especificar"
   },
   {
    "n": 3,
@@ -246,7 +246,7 @@
     "pt": "Achar as fronteiras de uma regra e testar exatamente nelas.",
     "en": "Find a rule's boundaries and test right on them."
    },
-   "nome_pt": "Fronteiras"
+   "nome_pt": "Limites"
   },
   {
    "n": 4,
@@ -341,7 +341,7 @@
     "pt": "Deixar o teste guiar o código e refatorar sem medo de quebrar.",
     "en": "Let the test drive the code and refactor without fear of breaking it."
    },
-   "nome_pt": "Desenho"
+   "nome_pt": "Design"
   },
   {
    "n": 9,
@@ -398,7 +398,7 @@
     "pt": "Encontrar o que torna um teste instável e corrigir a causa, não o sintoma.",
     "en": "Find what makes a test flaky and fix the cause, not the symptom."
    },
-   "nome_pt": "Instáveis"
+   "nome_pt": "Confiabilidade"
   },
   {
    "n": 12,
@@ -417,7 +417,7 @@
     "pt": "Montar uma estratégia de testes por risco e defender se o produto está pronto.",
     "en": "Build a risk-based test strategy and defend whether the product is ready."
    },
-   "nome_pt": "Lançamento"
+   "nome_pt": "Liberação"
   }
  ],
  "ciclo": [
@@ -512,10 +512,10 @@
   {
    "nome": "Gecko",
    "arte": "p-gecko",
-   "cor": "#3f8f5a",
+   "cor": "#9a3a22",
    "papel": {
-    "pt": "Guia · inspetora de qualidade",
-    "en": "Guide · quality inspector"
+    "pt": "Guia · lagartixa-de-parede",
+    "en": "Guide · house gecko"
    },
    "desc": {
     "pt": "Gruda em qualquer detalhe e não larga até reproduzir a falha. Faz a pergunta certa, mas deixa a investigação com você.",
@@ -525,10 +525,10 @@
   {
    "nome": "Juno",
    "arte": "p-aprendiz",
-   "cor": "#c46a3a",
+   "cor": "#7a4a14",
    "papel": {
-    "pt": "Aprendiz · perereca, testador novo",
-    "en": "Apprentice · tree frog, new tester"
+    "pt": "Aprendiz · perereca sapo-martelo",
+    "en": "Apprentice · blacksmith tree frog"
    },
    "desc": {
     "pt": "Escreve vinte casos parecidos e acha que está tudo coberto. As hipóteses incompletas dele são o ponto de partida dos casos.",
@@ -538,10 +538,10 @@
   {
    "nome": "Dra. Iris",
    "arte": "p-mentora",
-   "cor": "#2f5d8a",
+   "cor": "#1f5a8a",
    "papel": {
-    "pt": "Mentora de campo · iguana, líder de qualidade",
-    "en": "Field mentor · iguana, quality lead"
+    "pt": "Mentora · iguana-verde",
+    "en": "Mentor · green iguana"
    },
    "desc": {
     "pt": "Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?",
@@ -607,14 +607,22 @@
  ],
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English."
+   "pt": "São 24 missões em que você escreve testes que rodam de verdade contra código com defeito e mutantes, revisão espaçada, o teste \"Já sei um pouco\", o projeto final e o certificado, em português e inglês.",
+   "en": "There are 24 missions where you write tests that really run against faulty code and mutants, spaced review, the \"I know a bit\" test, the final project and the certificate, in Portuguese and English."
   },
   "mundos": [
    "Observe",
    "Specification",
    "Boundaries",
-   "Unit"
+   "Unit",
+   "Doubles",
+   "Integration",
+   "Journey",
+   "Design",
+   "Regression",
+   "Performance",
+   "Reliability",
+   "Release"
   ]
  },
  "principios_titulo": {
@@ -703,10 +711,21 @@
    "en": "Purchase values to test"
   },
   "comeco": {
-   "pt": "A regra muda em um ponto só. Onde ela muda? Teste ali, um centavo antes e um centavo depois.",
-   "en": "The rule changes at a single point. Where does it change? Test there, one cent before and one cent after."
+   "pt": "Onde a regra muda de resposta? Escolha os três valores que mais provavelmente pegam um erro ali.",
+   "en": "Where does the rule change its answer? Choose the three values most likely to catch a mistake there."
   },
   "partes": [
+   {
+    "texto": {
+     "pt": "R$ 100,01",
+     "en": "R$ 100.01"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Isso! Um centavo depois, os 10% aparecem. A falha está cercada.",
+     "en": "Yes! One cent later, the 10% shows up. The failure is surrounded."
+    }
+   },
    {
     "texto": {
      "pt": "R$ 20,00",
@@ -731,28 +750,6 @@
    },
    {
     "texto": {
-     "pt": "R$ 100,00",
-     "en": "R$ 100.00"
-    },
-    "sinal": true,
-    "porque": {
-     "pt": "Achou a falha! A regra diz “a partir de 100”. Era para vir 10% e veio 0%.",
-     "en": "You found the failure! The rule says “from 100”. It should get 10% and it got 0%."
-    }
-   },
-   {
-    "texto": {
-     "pt": "R$ 100,01",
-     "en": "R$ 100.01"
-    },
-    "sinal": true,
-    "porque": {
-     "pt": "Isso! Um centavo depois, os 10% aparecem. A falha está cercada.",
-     "en": "Yes! One cent later, the 10% shows up. The failure is surrounded."
-    }
-   },
-   {
-    "texto": {
      "pt": "R$ 500,00",
      "en": "R$ 500.00"
     },
@@ -760,6 +757,17 @@
     "porque": {
      "pt": "Passou, com 10%. Faz o mesmo papel de 100,01, só que longe do ponto em que a regra muda.",
      "en": "Passed, with 10%. It plays the same part as 100.01, only far from the point where the rule changes."
+    }
+   },
+   {
+    "texto": {
+     "pt": "R$ 100,00",
+     "en": "R$ 100.00"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Achou a falha! A regra diz “a partir de 100”. Era para vir 10% e veio 0%.",
+     "en": "You found the failure! The rule says “from 100”. It should get 10% and it got 0%."
     }
    }
   ],

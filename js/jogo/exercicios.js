@@ -241,7 +241,7 @@ function bancadaDeTestes(ex) {
       espelho.style.setProperty('width', `${larg - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px`);
       espelho.style.setProperty('font', cs.font);
       espelho.style.setProperty('white-space', cs.whiteSpace);
-      espelho.style.setProperty('overflow-wrap', cs.overflowWrap); espelho.style.setProperty('tab-size', cs.tabSize);
+      espelho.style.setProperty('overflow-wrap', cs.overflowWrap); espelho.style.setProperty('word-break', cs.wordBreak); espelho.style.setProperty('tab-size', cs.tabSize);
       document.body.append(espelho);
       espelho.replaceChildren(...Array.from({ length: n }, (_, i) => h('div', {}, linhas[i] || '\u00a0')));
       for (const d of espelho.children) alturas.push(d.offsetHeight);

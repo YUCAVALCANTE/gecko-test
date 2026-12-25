@@ -22,7 +22,7 @@ export function proximaMissao(C) {
   if (ult && C.missoes[ult] && !feita(ult) && (E.estado().missoes[ult]?.passo || 0) > 0) return ult;
   return C.ordem.find(id => !feita(id) && liberada(C, id)) || null;
 }
-// Nível da missão: 1 com o raciocínio pronto, 2 sem ajuda nas etapas, 3 levou para um caso novo (sem ajuda)
+// Marca da missão: 1 com o raciocínio pronto, 2 sem ajuda nas etapas, 3 levou para um caso novo (sem ajuda)
 export function dominio(C, id) {
   const m = E.estado().missoes[id], mi = C.missoes[id];
   if (!m?.concluida) return 0;

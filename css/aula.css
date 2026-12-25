@@ -72,3 +72,5 @@ body.aula { display: flow-root; }
 /* rodada 6: o corpo da aula no mesmo tamanho do texto da lição no jogo */
 .capitulo p, .capitulo li, .capitulo dd, .capitulo dt { font-size: 1.09rem; line-height: 1.65; }
 .capitulo .caso-quem, .capitulo .kicker { font-size: .78rem; }
+/* rodada 7: os seis links do rodapé cabem numa linha no computador */
+body.aula .rodape .links { gap: 2px 14px; font-size: .9rem; }

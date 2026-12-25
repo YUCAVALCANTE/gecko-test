@@ -82,11 +82,12 @@ def cabeca(titulo, descricao, url, nivel, ld):
 </head>
 <body class="aula">
 <a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
 <header class="topo">
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
     <a class="marca" href="{r}">Gecko<b>.test</b></a>
-    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="{r}ementa/?lang=en" aria-label="EN, English: course syllabus"><span class="l-c">EN</span><span class="l-l">English</span></a></div><a class="btn mini" href="{r}">Jogar</a></nav>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="{r}ementa/?lang=en" aria-label="EN, English: course syllabus"><span class="l-c">EN</span><span class="l-l">English</span></a></div><a class="btn ouro mini" href="{r}">Jogar</a></nav>
   </div>
 </header>
 '''
@@ -152,7 +153,7 @@ def pagina_mundo(C, m):
     <p class="kicker-claro">Aula aberta · Mundo {n:02d} · {NOME_MUNDO[n - 1]}</p>
     <h1>{e(m["tema"]["pt"])}</h1>
     <p class="sub">Ao final, você sabe {e(m["sabe"]["pt"])[0].lower()}{e(m["sabe"]["pt"])[1:]}</p>
-    <p><a class="btn" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>
+    <p><a class="btn ouro" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>
   </header>
 {chr(10).join(blocos)}
   <nav class="vizinhos" aria-label="Outros mundos">{ant} {prox}</nav>
@@ -177,7 +178,7 @@ def pagina_indice(C):
     <p class="kicker-claro">Curso aberto · 12 mundos · 24 casos</p>
     <h1>Aulas de testes de software</h1>
     <p class="sub">{e(desc)} Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
-    <p><a class="btn" href="../">Jogar o Gecko.test</a> <a class="btn couro" href="../ementa/">Ver a ementa</a></p>
+    <p><a class="btn ouro" href="../">Jogar o Gecko.test</a> <a class="btn couro" href="../ementa/">Ver a ementa</a></p>
   </header>
 {chr(10).join(atos)}
 </main>

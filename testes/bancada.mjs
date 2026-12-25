@@ -28,5 +28,13 @@ for (const [id, ex] of exs) {
   const pt = rodarSuite(analisar("test('x', () => { expect(1).toBe(2) })"), sis, 'certa', 7).testes[0].msg;
   if (pt !== 'esperado 2, veio 1') { falhas++; console.log(`FALHA i18n: toBe em português saiu "${pt}"`); }
 }
+// a falha aponta a linha do expect que falhou, não a do test(...)
+{
+  n++;
+  const sis = Object.keys(SISTEMAS)[0];
+  const txt = "test('várias linhas', () => {\n  // comentário\n  const a = 1;\n  expect(a).toBe(1);\n  expect(a).toBe(2);\n});";
+  const r = rodarSuite(analisar(txt), sis, 'certa', 7).testes[0];
+  if (r.ok || r.linha !== 5) { falhas++; console.log(`FALHA linha: a falha apontou a linha ${r.linha}, esperava 5`); }
+}
 console.log(`bancada: ${n} exercícios, ${falhas} falhas`);
 if (!n || falhas) process.exit(1);

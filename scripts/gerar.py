@@ -357,7 +357,7 @@ def rub_li(k, r):
 
 
 rub_html = "".join(rub_li(k, r) for k, r in enumerate(S["rubrica"], 1))
-NOTA = S.get("rubrica_nota", L("Domínio do curso pede 80% ou mais nesta rubrica, com todos os critérios essenciais. XP não compensa erro crítico. No jogo, cada missão mostra um nível: “Com o raciocínio pronto”, “Sem ajuda nas etapas” ou “Levou para um caso novo” (3 de 3, quando você usa o que aprendeu num caso novo, sem ajuda). Quem conclui recebe certificado de curso livre.", "Course mastery takes 80% or more on this rubric, with every essential criterion met. XP never makes up for a critical mistake. In the game, each mission shows a level: “With the ready-made reasoning”, “No help on the steps” or “Took it to a new case” (3 of 3, when you use what you learned in a new case, without help). Finishing earns a free-course certificate."))
+NOTA = S.get("rubrica_nota", L("Domínio do curso pede 80% ou mais nesta rubrica, com todos os critérios essenciais. XP não compensa erro crítico. No jogo, cada missão ganha uma marca: “Com o raciocínio pronto”, “Sem ajuda nas etapas” ou “Levou para um caso novo” (3 de 3, quando você usa o que aprendeu num caso novo, sem ajuda). Quem conclui recebe certificado de curso livre.", "Course mastery takes 80% or more on this rubric, with every essential criterion met. XP never makes up for a critical mistake. In the game, each mission earns a mark: “With the ready-made reasoning”, “No help on the steps” or “Took it to a new case” (3 of 3, when you use what you learned in a new case, without help). Finishing earns a free-course certificate."))
 
 por_nome = {m["nome"]: m for m in S["mundos"]}
 mvp_html = "".join(f"<li>{nome_mundo(por_nome[x])}</li>" for x in S["mvp"]["mundos"])

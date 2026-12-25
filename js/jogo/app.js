@@ -162,7 +162,7 @@ function mural() {
     tudo ? null : h('span', { class: 'dossie-carimbo', 'aria-hidden': 'true' }, L('Fechado', 'Closed')),
     h('div', { class: 'dossie-tx' },
       h('p', { class: 'kicker' }, t('projeto')), h('p', { class: 'dossie-tit' }, tx(C.projeto.titulo)),
-      h('p', { class: 'small' }, tudo ? L('As 24 fichas estão carimbadas: o dossiê está aberto.', 'All 24 cards are stamped: the case file is open.')
+      h('p', { class: 'small' }, tudo ? L('As 12 fichas estão carimbadas: o dossiê está aberto.', 'All 12 cards are stamped: the case file is open.')
         : L(`Abre quando as 24 missões estiverem concluídas. Faltam ${faltam}.`, `Opens when all 24 missions are complete. ${faltam} to go.`))),
     tudo ? h('a', { class: 'btn ouro', href: '#/projeto' }, projetoFeito ? t('jogarDeNovo') : t('comecarMissao'))
       : h('a', { class: 'link-seta', href: '#/projeto' }, L('Ver o que vem', 'See what\'s coming'), h('span', { 'aria-hidden': 'true' }, ' →'))) : null;
@@ -203,7 +203,7 @@ function telaMundo(n) {
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null),
               h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit),
-                d ? h('span', { class: 'cap-dom' }, ' · ', h('span', { 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), h('span', { class: 'visualmente-oculto' }, L(`nível ${d} de 3`, `level ${d} of 3`))) : null)),
+                d ? h('span', { class: 'cap-dom' }, ' · ', h('span', { 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), h('span', { class: 'visualmente-oculto' }, L(`marca da missão ${d} de 3`, `mission mark ${d} of 3`))) : null)),
             sit === 'travada' ? h('span', { class: 'cap-trava' }, L('Depois da anterior', 'After the previous one'))
               : h('a', { class: `btn ${sit === 'concluida' ? 'couro' : 'ouro'} mini`, href: `#/missao/${id}`, 'aria-label': `${t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')}: ${tx(mi.titulo)}` },
                 t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')));

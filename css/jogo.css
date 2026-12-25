@@ -1042,7 +1042,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 }
 /* celular: o código não quebra (linha da tela = linha do código, sem continuação sem recuo); rolagem lateral com aviso */
 @media (max-width: 760px) {
-  .banc-editor { white-space: pre-wrap; overflow-wrap: break-word; overflow-x: hidden; overflow-y: hidden; font-size: .84rem; }
+  .banc-editor { white-space: pre-wrap; overflow-wrap: break-word; word-break: break-all; overflow-x: hidden; overflow-y: hidden; font-size: .84rem; }
   .banc-caderno.passa::after { display: block; content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; pointer-events: none;
     background: linear-gradient(to left, rgba(47, 120, 180, .38), rgba(47, 120, 180, 0)); }
 }
@@ -1114,9 +1114,18 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .vitoria-tx { flex-basis: 100%; text-align: center; margin: 4px 0 0; }
 /* rodada 6: a Gecko da coluna lateral cabe inteira acima da régua; encolhe com a altura que sobra embaixo das palavras do caso */
 @media (min-width: 1021px) {
-  .foco-lado .lado-base { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: end; container: ladobase / size; }
+  .foco-lado .lado-base { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: auto auto; align-content: end; container: ladobase / size; }
   .foco-lado .lado-base .balao { align-self: end; }
-  .foco-lado .gecko-vivo.no-palco { align-self: end; justify-self: center; height: 100%; max-height: 272px; width: auto; max-width: none; margin-bottom: 0; }
+  /* rodada 7: a Gecko grande (até 420 px, como na arte aprovada), logo abaixo da ponta do balão, apoiada na régua */
+  .foco-lado .gecko-vivo.no-palco { align-self: start; justify-self: center; height: min(420px, calc(100cqh - 40px)); max-height: none; width: auto; max-width: 100%; margin: -4px 0 -44px; }
 }
 /* pouco espaço embaixo das palavras: a Gecko não vira um risco; fica só a fala */
-@container ladobase (max-height: 230px) { .gecko-vivo.no-palco { display: none; } }
+@container ladobase (max-height: 200px) { .gecko-vivo.no-palco { display: none; } }
+/* rodada 7: o nome do nível numa linha só (a coluna do nível cresce com o nome) */
+.placar dl { grid-template-columns: max-content 1fr 1fr; column-gap: 18px; }
+.placar dd small { white-space: nowrap; }
+@media (max-width: 340px) { .placar dd small { white-space: normal; } }
+/* rodada 7: rótulos do dossiê legíveis (12 px) e o "falta" em tijolo escuro */
+.fp-rot { font-size: 12px; color: var(--tinta); letter-spacing: .08em; }
+.fp-estado { font-size: 12px; }
+.ficha-passo:not(.pronto) .fp-estado { color: var(--tijolo-txt); }

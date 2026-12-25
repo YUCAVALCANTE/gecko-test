@@ -205,8 +205,8 @@
     "en": "Reproduce an incident."
    },
    "sabe": {
-    "pt": "Reproduzir uma falha relatada e dizer o que é erro, defeito e sintoma.",
-    "en": "Reproduce a reported failure and say what is error, defect and symptom."
+    "pt": "Reproduzir uma falha relatada e dizer o que é erro, defeito e falha.",
+    "en": "Reproduce a reported failure and tell an error, a defect and a failure apart."
    },
    "nome_pt": "Observar"
   },

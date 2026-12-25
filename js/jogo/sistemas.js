@@ -576,7 +576,7 @@ The Institute's criteria (WCAG 2.2 AA):
     mutantes: {
       nomeGenerico: L('o botão de pagar tem um nome genérico, “Botão”, que não diz a ação', 'the pay button has a generic name, “Botão”, that doesn\'t state the action'),
       focoFora: L('o Tab pula do CPF direto para o botão', 'Tab jumps from the CPF straight to the button'),
-      contrasteBaixo: L('o aviso tem contraste 4,4:1 (quase lá)', 'the notice has a contrast of 4.4:1 (almost there)'),
+      contrasteBaixo: L('o aviso tem contraste 4,4:1 (abaixo de 4,5:1)', 'the notice has a contrast of 4.4:1 (below 4.5:1)'),
       semRotuloCartao: L('o campo do cartão perdeu o rótulo', 'the card field lost its label'),
       alvoPequeno: L('o botão de pagar ficou com 23 px', 'the pay button shrank to 23 px'),
     },

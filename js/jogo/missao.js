@@ -275,13 +275,13 @@ export function telaMissao(C, raiz, id) {
       h('h1', { tabindex: '-1' }, t('fimTitulo')),
       fichaDoMundo(),
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
-      h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
+      h('p', { class: 'fim-nivel' }, h('span', { class: 'fim-estrelas', 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), ' ', t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
       avisoNovas(novas)));
     const falaFim = mundoFeito ? (prox ? (() => { const mp = C.mundos.find(w => w.missoes.includes(prox)); const np = String(mp.numero).padStart(2, '0'); return L(`Mundo ${nn} fechado. A próxima pista está no Mundo ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`, `World ${nn} closed. The next clue is in World ${np}, ${nomeMundo(mp.numero)}: “${tx(C.missoes[prox].titulo)}”.`); })() : L('Os 12 mundos estão carimbados. O dossiê do projeto final está aberto.', 'All 12 worlds are stamped. The final project dossier is open.')) : L('Falta a outra missão deste mundo para a ficha ganhar o carimbo.', 'The other mission in this world is still to do before the card gets its stamp.');
     dizer(falaFim);
     // no celular a Gecko não aparece no fim (a tela cabe inteira): a fala dela vira uma linha da própria folha
-    F.corpo.querySelector('.fim').append(h('p', { class: 'fim-prox' }, falaFim));
+    F.corpo.querySelector('.fim').append(h('p', { class: 'fim-prox' }, h('b', {}, 'Gecko: '), falaFim));
     reagir('feliz');
     limpar(F.botoes).append(
       botao(t('paraEstante'), 'couro', () => { location.hash = '#/'; }),

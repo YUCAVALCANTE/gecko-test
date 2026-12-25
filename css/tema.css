@@ -1,48 +1,92 @@
-/* Gecko.test · laboratório de inspeção do Instituto Prisma
-   Papel creme #f2ead8, tinta verde-escura #1d2a22, verde lagartixa #3f8f5a, vermelho de carimbo #b8432f
-   (GDD: ilustração editorial, carimbos e fichas de evidências). */
+/* Gecko.test · ementa no mesmo papel do jogo: risografia em 4 tambores (ocre, tijolo, azul, tinta escura),
+   retícula de meio-tom nas sombras, fita crepe, carimbos e o mural de cortiça do Instituto Prisma.
+   Papel #f2ead8 · tinta #1d2a22 · tijolo #cf5a40 (texto #9c3524) · azul #2f78b4 (texto #1f5a8c) · ocre #e9b54a. */
+@font-face { font-family: Fraunces; src: url(../fontes/fraunces-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(../fontes/fraunces-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url(../fontes/source-sans-3-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url(../fontes/source-sans-3-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url(../fontes/source-sans-3-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(../fontes/courier-prime-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(../fontes/courier-prime-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 :root {
   --fundo: #f2ead8;
   --painel: #fffaf0;
-  --painel-2: #ebe1c9;
-  --destaque: #2f7a4b;
-  --destaque-txt: #22663c;
+  --painel-2: #f6eedb;
+  --destaque: #9c3524;
+  --destaque-txt: #9c3524;
   --sobre-destaque: #ffffff;
-  --segunda: #b8432f;
-  --segunda-txt: #9c3524;
+  --segunda: #2f78b4;
+  --segunda-txt: #1f5a8c;
   --tinta: #1d2a22;
   --suave: #4a554d;
-  --linha: rgba(29, 42, 34, .16);
+  --linha: rgba(29, 42, 34, .18);
   --alerta: #a6341f;
   --titulo: "Fraunces", Georgia, serif;
   --fonte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Courier Prime", ui-monospace, Menlo, Consolas, monospace;
+  --reticula: radial-gradient(circle, rgba(47, 120, 180, .42) 1.1px, transparent 1.5px) 0 0 / 6px 6px;
   color-scheme: light;
+  --painel: #fffaf0; --mapa-fundo: #e9c27a; --trilha-base: transparent; --trilha-luz: transparent;
+  --pulso: transparent; --no-fundo: transparent; --no-borda: transparent; --no-icone: #1d2a22; --rodape: #ebe1c9; --vidro: 96%; --raio-mapa: 0;
 }
+body { background: radial-gradient(circle, rgba(29, 42, 34, .07) .6px, transparent 1px) 0 0 / 5px 5px, radial-gradient(circle, rgba(233, 181, 74, .14) 1px, transparent 1.6px) 2px 3px / 9px 9px, var(--fundo); }
 h1 { font-weight: 800; letter-spacing: -.02em; }
-.widget { background: rgba(255, 250, 240, .94); box-shadow: 0 18px 40px rgba(29, 42, 34, .18); }
+h2, h3 { font-weight: 800; }
+.kicker, .m-ato, .ato-rot b { font-family: var(--mono); }
 
-/* Gecko respira, pisca, gira os olhos, mexe a cauda e aproxima a lupa; o carimbo bate */
-.gecko { animation: respira 3s ease-in-out infinite; }
-@keyframes respira { 0%, 100% { transform: translate(206px, 214px) scale(1.12); } 50% { transform: translate(206px, 210px) scale(1.12); } }
-.cauda { transform-box: view-box; transform-origin: -30px 40px; animation: cauda 2.8s ease-in-out infinite; }
-@keyframes cauda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(9deg); } }
-.olho { transform-box: fill-box; transform-origin: center; animation: pisca 5s infinite; }
-@keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-.pupila { animation: espia 6s ease-in-out infinite; }
-@keyframes espia { 0%, 35%, 100% { transform: translate(0, 0); } 45%, 60% { transform: translate(4px, -3px); } 70%, 85% { transform: translate(-3px, 2px); } }
-.lupa { transform-box: view-box; transform-origin: 30px -6px; animation: lupa 4s ease-in-out infinite; }
-@keyframes lupa { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
-.patas .pt1, .patas .pt3 { animation: agarra 3s ease-in-out infinite; }
-@keyframes agarra { 0%, 100% { opacity: 1; } 50% { opacity: .85; } }
-.carimbo { animation: carimba 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes carimba { 0%, 55% { opacity: 0; transform: translate(330px, 120px) rotate(-12deg) scale(1.6); } 62% { opacity: 1; transform: translate(330px, 120px) rotate(-12deg) scale(.95); } 66%, 100% { opacity: 1; transform: translate(330px, 120px) rotate(-12deg) scale(1); } }
-.trilha { animation: corre 1.4s linear infinite; }
-@keyframes corre { to { stroke-dashoffset: -22; } }
-.orbita { transform-box: fill-box; transform-origin: center; animation: gira 70s linear infinite; }
-@keyframes gira { to { transform: rotate(360deg); } }
+/* ---------- topo: o mesmo do jogo (fita "Code Fauna", marca com o .test em tijolo, botões de papel) ---------- */
+.topo { background: var(--painel); border-bottom: 1.5px solid var(--tinta); box-shadow: none; }
+.topo::before { content: ""; display: block; height: 6px; background: repeating-linear-gradient(90deg, #cf5a40 0 34px, #e9b54a 34px 68px, #2f78b4 68px 102px, #1d2a22 102px 136px); }
+.voltar-cf { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--tinta); font: 700 .92rem var(--fonte); border-radius: 0;
+  background: rgba(233, 181, 74, .55); border-left: 2px dashed rgba(29, 42, 34, .25); border-right: 2px dashed rgba(29, 42, 34, .25); transform: rotate(-1.5deg); box-shadow: none; }
+.voltar-cf:hover { background: #e9b54a; }
+.marca { font: 800 1.3rem var(--titulo); }
+.marca img { border-radius: 50%; border: 1.5px solid var(--tinta); }
+.marca b { color: #9c3524; }
+.topo nav a { font-weight: 600; color: var(--tinta); }
+.topo nav a::after { background: #cf5a40; }
+.ajuste, .lang button { border-radius: 4px !important; border: 1.5px solid var(--tinta) !important; background: var(--painel); color: var(--tinta); }
+.lang { border-radius: 4px; gap: 4px; background: none; box-shadow: none; }
+.lang button[aria-pressed="true"] { background: #1f5a8c; color: #fff; }
 
-/* missão de exemplo: os três casos aparecem, o do meio falha e a regra certa é carimbada */
+/* ---------- botões: etiquetas impressas ---------- */
+.btn { border-radius: 4px; border: 2px solid var(--tinta); }
+.btn.primario { background: #9c3524; border-color: #5e1d12; color: #fff; box-shadow: 3px 3px 0 #5e1d12; }
+.btn.primario:hover { background: #84291b; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #5e1d12; }
+.btn.contorno { background: #fff; color: #1f5a8c; border-color: #1f5a8c; box-shadow: 3px 3px 0 #1f5a8c; }
+.btn.contorno:hover { background: #eef4fa; }
+
+/* ---------- topo da página: a parede do Instituto, com a Gecko examinando o recibo e o mural ---------- */
+.cena { min-height: min(86vh, 780px); }
+.hero-txt { border-radius: 3px; background: var(--painel); box-shadow: 0 0 0 1.5px var(--tinta), 8px 8px 0 rgba(47, 120, 180, .38); }
+.hero-txt::before { content: ""; position: absolute; top: -14px; left: 50%; width: 120px; height: 28px; margin-left: -60px; transform: rotate(-3deg);
+  background: radial-gradient(circle, rgba(207, 90, 64, .14) .8px, transparent 1.2px) 0 0 / 4px 4px, rgba(233, 181, 74, .8);
+  clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 100%, 94% 92%, 3% 100%, 1% 88%); }
+#titulo span { color: #9c3524; }
+.slogan { color: #1f5a8c; }
+.stats b { color: var(--tinta); }
+
+/* ---------- mapa: o mural de cortiça do jogo; cada mundo é a ficha desenhada, com o nome escrito por cima ---------- */
+.mapa-palco { container-type: inline-size; border-radius: 0; box-shadow: 0 0 0 1.5px var(--tinta), 6px 6px 0 rgba(47, 120, 180, .38); }
+.trilha, .atos-rot { display: none !important; }
+.com-lugares .no-li { width: 11.12cqw; height: 7.4cqw; }
+.com-lugares .no { width: 100%; height: 100%; background: none; border: 0; box-shadow: none !important; border-radius: 2px; display: block; transform: none; }
+.com-lugares .no:hover { transform: translateY(-2px); }
+.com-lugares .no .lugar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.com-lugares .no-n { display: none; }
+.com-lugares .no-nome { position: absolute; left: 7%; right: 5%; top: 37%; transform: none; white-space: normal; text-align: left; padding: 0; margin: 0;
+  background: none; box-shadow: none; color: var(--tinta); font: 800 1.3cqw/1.1 var(--titulo); }
+.com-lugares .no[aria-pressed="true"] { outline: 3px solid #cf5a40; outline-offset: 4px; background: none; }
+.com-lugares .no[aria-pressed="true"] .no-nome { background: none; color: #9c3524; box-shadow: none; }
+.com-lugares .no:focus-visible { outline: 3px solid #2f78b4; outline-offset: 4px; }
+.placa { background: var(--painel); border-radius: 3px; transform: none; box-shadow: 0 0 0 1.5px var(--tinta), 8px 8px 0 rgba(47, 120, 180, .38); }
+.placa-nav .btn.primario { background: #9c3524; border-color: #5e1d12; }
+.guia svg { overflow: visible; }
+
+/* ---------- missão de exemplo e pergunta ---------- */
+.pg-tela, .pg-celular { border-radius: 4px; }
+.pg-tela { border-color: var(--tinta); background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 120, 180, .18) 31px 32px), #fdf8ec; }
+.pg-op { border-color: #1d2a22; border-radius: 3px; }
 .demo .c1 { animation: caso 5s ease-in-out infinite; }
 .demo .c2 { animation: caso 5s ease-in-out infinite .5s; }
 .demo .c3 { animation: caso 5s ease-in-out infinite 1s; }
@@ -50,52 +94,162 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 .demo .selo { transform-box: fill-box; transform-origin: center; animation: sela 5s ease-in-out infinite; }
 @keyframes sela { 0%, 50% { transform: translate(130px, 40px) scale(0) rotate(-8deg); } 60% { transform: translate(130px, 40px) scale(1.15) rotate(-8deg); } 66%, 100% { transform: translate(130px, 40px) scale(1) rotate(-8deg); } }
 
-/* cartões da ementa são fichas com furo de arquivo */
+/* ---------- personagens: os bichos impressos em riso ---------- */
+.pers li:nth-child(3) .p-rosto { width: min(250px, 100%); }
+.p-rosto svg { overflow: visible; }
 
-/* ---------- Cenário (v2) ---------- */
-:root { --painel: #fffaf0; --painel-2: #ebe1c9; --mapa-fundo: #d9bf8f; --trilha-base: rgba(184, 67, 47, .25); --trilha-luz: #b8432f; --trilha-larg: 5; --trilha-dash: 1 0;
-  --pulso: #b8432f; --no-fundo: #fffaf0; --no-borda: #b8432f; --no-icone: #1d2a22; --rodape: #e4d7b8; --vidro: 86%; --raio-mapa: 14px; }
-.t-luz { animation: none; }
-.gk-ficha { animation: gk-balanca 5s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
-@keyframes gk-balanca { 0%, 100% { rotate: -1deg; } 50% { rotate: 1.5deg; } }
-.gk-fio { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gk-fio 7s ease-in-out infinite; }
-@keyframes gk-fio { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
-.gk-carimbo { animation: gk-carimbo 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes gk-carimbo { 0%, 50% { opacity: 0; scale: 1.6; } 58% { opacity: 1; scale: .95; } 62%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
-.no { --no: 56px; box-shadow: 0 6px 0 rgba(29, 42, 34, .18); }
-.no[aria-pressed="true"] { background: #b8432f; color: #fff; box-shadow: 0 0 0 8px rgba(184, 67, 47, .25); }
-.no[aria-pressed="true"]::after { border-color: #b8432f; }
-.placa { background: #fffaf0; box-shadow: 0 0 0 2px #1d2a22, 8px 8px 0 #b8432f; border-radius: 6px; transform: rotate(-.6deg); }
-.ato-rot { background: #fffaf0; color: #1d2a22; box-shadow: 3px 3px 0 rgba(29, 42, 34, .2); }
-.ato-rot b { color: #9c3524; }
-.hero-txt { box-shadow: 8px 8px 0 #b8432f, 0 0 0 2px #1d2a22; border-radius: 8px; }
-.pers li:nth-child(3) .p-rosto { width: min(250px, 100%); } /* bicho comprido: quadro mais largo */
+@media (max-width: 880px) {
+  .mapa-celular .no-li { width: 38.22cqw; height: 9.61cqw; }
+  .mapa-celular .no { width: 100%; height: 100%; display: block; }
+  .mapa-celular .no .lugar { width: 100%; }
+  .mapa-celular .no-n { display: none; }
+  .mapa-celular .no-nome { position: absolute; left: 8.7%; right: 4.6%; top: 37%; background: none; font: 800 3.67cqw/1.1 var(--titulo); white-space: normal; padding: 0; }
+  .mapa-celular .no[aria-pressed="true"] { transform: none; }
+  .mapa-celular .no[aria-pressed="true"] .no-nome { background: none; color: #9c3524; }
+}
 
-/* ---------- Mapa, pergunta e personagens deste curso ---------- */
-/* quadro de investigação: evidências presas por alfinetes, tira datilografada, barbante vermelho no desenho */
-.trilha { display: none; } .cena-arte.com-recorte::after { display: none; } .pg-op { border-color: #1d2a22; }
-.com-lugares .no { width: 150px; background: none; box-shadow: none !important; } .com-lugares .no .lugar { width: 138px; }
-.com-lugares .no-nome { font: 700 1.08rem/1.2 var(--mono); padding: 4px 10px 2px; margin-top: 0; background: #fffaf0; color: #1d2a22; border-radius: 0; box-shadow: 2px 3px 0 rgba(29, 42, 34, .3); }
-.com-lugares .no-n { min-width: 28px; height: 26px; font: 700 1rem/1 var(--mono); padding-top: 3px; box-sizing: border-box; background: #1d2a22; color: #fffaf0; border-radius: 0; right: 2px; top: 6px; box-shadow: none; z-index: 2; }
-.com-lugares .no[aria-pressed="true"] .no-nome { background: #9c3524; color: #fff; box-shadow: 0 0 0 2px #fffaf0, 0 0 0 5px #9c3524; } .com-lugares .no[aria-pressed="true"] .no-n { background: #9c3524; color: #fff; box-shadow: 0 0 0 2px #fffaf0; }
-.atos-rot .ato-rot { background: #c99a58; border: 2.4px solid #1d2a22; border-radius: 10px 10px 2px 2px; padding: 8px 16px 6px; box-shadow: 4px 5px 0 rgba(29, 42, 34, .28); color: #1d2a22; } .atos-rot .ato-rot b { color: #1d2a22; font-family: var(--mono); } .atos-rot .ato-nome { color: #1d2a22; font: 800 1.2rem var(--titulo); text-shadow: none; }
-.placa { transform: none; }
-/* bancada: a régua dos valores, com a regra ao lado; a Gecko e a decisão embaixo */
-.pg.pg-achar { grid-template: "topo" auto "cel" auto "lado" auto / minmax(0, 1fr); gap: 28px; }
-.pg-celular { background: #fffaf0; border: 2.4px solid #1d2a22; border-radius: 6px; box-shadow: 8px 8px 0 #b8432f; padding: 24px 26px 28px; display: grid; grid-template: "aviso fonte" auto "partes partes" auto / minmax(0, 1fr) minmax(0, 1.6fr); gap: 20px 30px; }
-.pg-aviso { grid-area: aviso; text-align: left; margin: 0; font: 800 1.6rem/1.15 var(--titulo); color: #1d2a22; align-self: center; }
-.pg-partes { grid-area: partes; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: start; border-top: 5px solid #1d2a22; background: repeating-linear-gradient(90deg, #1d2a22 0 2px, transparent 2px 2.5%) 0 0/100% 14px no-repeat; padding-top: 30px; }
-.pg-parte, .pg-parte[aria-pressed="true"] { background: #f6e7a8; color: #1d2a22; border: 2.4px solid #1d2a22; border-radius: 2px; min-height: 74px; font: 700 1.3rem/1.2 var(--mono); text-align: center; padding: 20px 10px 14px; box-shadow: 3px 4px 0 rgba(29, 42, 34, .25); }
-.pg-parte[data-sinal="1"][aria-pressed="true"] { background: #dcefdc; border-color: #22663c; } .pg-parte[data-sinal="1"] .pg-marca { background: #22663c; color: #fff; border-radius: 0; } .pg-parte[data-sinal="0"][aria-pressed="true"] { background: #e8ece4; } .pg-parte[data-sinal="0"] .pg-marca { background: #1d2a22; color: #fff; border-radius: 0; }
-.pg-parte .pg-porque { font: 400 1rem/1.4 var(--fonte); text-align: left; }
-.pg-achar .pg-fonte { grid-area: fonte; margin: 0; background: #e8efe4; color: #1d2a22; border: 2.4px solid #1d2a22; padding: 14px 20px; } .pg-fonte h4 { margin: 0 0 6px; font: 800 1.2rem var(--titulo); } .pg-fonte ul { list-style: none; margin: 0; padding: 0; } .pg-fonte li { font: 400 1.12rem/1.45 var(--mono); }
-.pg-op.certa { border-color: #22663c; } .pg-op.certa .pg-marca { background: #22663c; }
-.pg-lado { max-width: 860px; } .pg-fala { grid-template-columns: 170px 1fr; } .pg-balao { border-radius: 4px; border: 2.4px solid #1d2a22; min-height: 5.4em; } .pg-op { border-radius: 3px; } .pg-guia { background: none; }
-/* crachás dos inspetores */
-.palco-arte { display: none; } .p-desc { background: none; }
-.pers li { background: #fffaf0; border: 2.4px solid #1d2a22; border-radius: 12px; padding: 18px 18px 22px; box-shadow: 6px 6px 0 rgba(29, 42, 34, .22); text-align: left; }
-.pers li .p-rosto { width: 100% !important; max-width: none; height: 236px; box-sizing: border-box; margin: 0 0 14px; padding: 16px 14px 0; border: 2.4px solid #1d2a22; background: radial-gradient(#b8432f55 1.6px, transparent 1.8px) 0 0/9px 9px, #f6e7a8; filter: none; animation: none; display: flex; align-items: flex-end; }
-.pers li:nth-child(2) .p-rosto { background: radial-gradient(#2f5d8a55 1.6px, transparent 1.8px) 0 0/9px 9px, #dfe9ef; } .pers li:nth-child(3) .p-rosto { background: radial-gradient(#3f8f5a55 1.6px, transparent 1.8px) 0 0/9px 9px, #f3ddcf; }
-.pers li:nth-child(3) .p-rosto svg { height: auto; }
-.pers .p-papel { color: #9c3524; background: none; box-shadow: none; padding: 0; } .pers li .p-desc { padding: 0; margin: 0; max-width: none; }
-@media (max-width: 880px) { .com-lugares .no { width: 150px; } .com-lugares .no .lugar { width: 132px; } .pg-celular { grid-template: "aviso" auto "fonte" auto "partes" auto / minmax(0, 1fr); padding: 18px; gap: 16px; } .pg-partes { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 5px solid #1d2a22; background: repeating-linear-gradient(#1d2a22 0 2px, transparent 2px 5%) 0 0/14px 100% no-repeat; padding: 0 0 0 26px; } .pg-parte, .pg-parte[aria-pressed="true"] { min-height: 58px; padding: 14px; } .pg-fala { grid-template-columns: 100px 1fr; } }
+/* ---------- a experiência é uma ficha de papel pautado, não um aparelho: botões retos como na tela de pergunta do jogo ---------- */
+.pg-celular { position: relative; border: 1.5px solid var(--tinta); border-radius: 2px; padding: 26px 20px 22px 34px;
+  background: linear-gradient(90deg, transparent 22px, rgba(207, 90, 64, .55) 22px 24px, transparent 24px), repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 120, 180, .18) 31px 32px), #fdf8ec;
+  box-shadow: 8px 8px 0 -1px transparent, 8px 8px 0 0 rgba(47, 120, 180, .0); filter: drop-shadow(6px 7px 0 rgba(47, 120, 180, .32)); }
+.pg-celular::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 24px; margin-left: -55px; transform: rotate(-2deg);
+  background: radial-gradient(circle, rgba(207, 90, 64, .14) .8px, transparent 1.2px) 0 0 / 4px 4px, rgba(233, 181, 74, .8);
+  clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 100%, 94% 92%, 3% 100%, 1% 88%); }
+.pg-parte, .pg-op { border-radius: 3px; border: 1.5px solid var(--tinta); background: #f6e7c4; box-shadow: 3px 3px 0 rgba(29, 42, 34, .18); }
+.pg-op { border-radius: 3px; border-color: #1f5a8c; background: #fff; }
+.pg-parte[aria-pressed="true"] { box-shadow: 3px 3px 0 #1f5a8c; }
+.pg-op.certa { border-width: 3px; }
+.pg-balao { border-radius: 3px; }
+.marca { white-space: nowrap; }
+@media (max-width: 420px) { .marca img { display: none; } .marca { font-size: 1.15rem; } }
+
+/* rodada 2 do crítico: o chão azul dos personagens saiu (sobrava solto entre seções); logo numa linha só e "Code Fauna" com rótulo visível no celular */
+.palco-arte { display: none; }
+@media (max-width: 400px) {
+  .marca span { font-size: 1.05rem; line-height: 1.1; white-space: nowrap; }
+  .marca span b { display: inline; }
+}
+@media (max-width: 600px) {
+  .voltar-cf { padding: 0 8px; font-size: .76rem; line-height: 1.05; white-space: normal; }
+  .voltar-cf .voltar-tx { display: inline !important; max-width: 4.4em; }
+}
+/* rodada 3: retícula chapada na rubrica, personagens sem sombra desfocada, seleção do mapa com folga e cantos retos */
+.r-barra { border-radius: 0; background: radial-gradient(circle, rgba(29, 42, 34, .22) 1px, transparent 1.4px) 0 0 / 5px 5px, #eadfc6; border: 1px solid rgba(29, 42, 34, .35); }
+.r-barra i { border-radius: 0; background: radial-gradient(circle, rgba(29, 42, 34, .25) 1px, transparent 1.5px) 0 0 / 4px 4px, #cf5a40; }
+.p-rosto { filter: none; }
+.com-lugares .no[aria-pressed="true"] { outline-offset: 7px; border-radius: 0; }
+.mapa-palco, .mapa-celular, .mapa-palco svg, .mapa-palco img { border-radius: 0 !important; }
+.ciclo-nota { max-width: 70ch; margin: 18px 0 0; color: var(--suave); font-size: .95rem; }
+.p-papel { white-space: pre-line; }
+/* demonstração: balão com contorno e bico como no jogo; a coluna da Gecko fica no meio da altura da folha */
+.pg-balao { border: 1.5px solid var(--tinta); background: #fffaf0; box-shadow: 3px 3px 0 rgba(47, 120, 180, .38); border-radius: 12px 12px 12px 4px; }
+.pg-balao::before { border-left: 1.5px solid var(--tinta); border-bottom: 1.5px solid var(--tinta); background: #fffaf0; border-radius: 0; }
+.pg-lado { align-self: center; align-content: center; }
+.pg-fala { align-items: center; }
+.btn-topo { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--tinta); border-radius: 4px; background: #9c3524; color: #fff; font: 700 .92rem var(--fonte); text-decoration: none; box-shadow: 2px 2px 0 var(--tinta); }
+.btn-topo:hover { background: #7f2a1c; }
+.btn-topo:focus-visible { outline: 3px solid #2f78b4; outline-offset: 3px; }
+@media (max-width: 420px) { .btn-topo { padding: 0 10px; font-size: .85rem; } }
+/* telas estreitas: o "Jogar" do topo fica (ação principal sempre por último); quem sai é o ícone da marca */
+.topo-in .marca { flex-shrink: 0; }
+@media (max-width: 420px) { .topo-in .marca img { display: none; } .btn-topo { min-height: 44px; } }
+/* rodada 3: "‹ Code Fauna" numa linha só no celular, com fonte menor; respiro entre a nota do ciclo e a demo */
+@media (max-width: 600px) {
+  .voltar-cf { padding: 0 7px; font-size: .7rem; white-space: nowrap; flex-shrink: 0; }
+  .voltar-cf .voltar-tx { max-width: none; }
+  .topo-in { gap: 6px; }
+}
+.ciclo-nota { margin-bottom: 40px; }
+@media (max-width: 360px) { .topo-in { padding-left: 10px; padding-right: 10px; } .marca span { font-size: .98rem; } .ajustes { gap: 6px; } }
+/* rodada 4 do crítico */
+/* a ficha escolhida no mural ganha o mesmo laço vermelho à mão (com retícula) da ficha atual no jogo, não um retângulo */
+.com-lugares .no[aria-pressed="true"] { outline: none; }
+.com-lugares .no[aria-pressed="true"]::before { content: ""; position: absolute; left: -11.8%; top: -17.8%; width: 123.6%; height: 135.6%; z-index: 1; pointer-events: none;
+  background: url("../img/ficha-lupa.webp") 0 0 / 100% 100% no-repeat; }
+.com-lugares .no:focus-visible { outline: 3px solid #2f78b4; outline-offset: 6px; }
+.mapa-celular .no[aria-pressed="true"]::before { left: -11.8%; top: -17.8%; }
+/* personagens: o texto vira uma ficha de papel de verdade, com borda e sombra em retícula */
+.p-desc { background: #fdf8ec; border: 1px solid rgba(29, 42, 34, .45); border-radius: 2px; padding: 12px 14px; margin-top: 10px;
+  box-shadow: 4px 4px 0 -1px transparent; filter: drop-shadow(4px 4px 0 rgba(47, 120, 180, .3)); }
+/* demonstração: a Gecko sobe pela borda direita do papel, com o balão logo ao lado */
+@media (min-width: 881px) {
+  .pg { column-gap: 0; }
+  .pg-lado { margin-left: -46px; position: relative; z-index: 2; }
+  .pg-fala { grid-template-columns: 124px 1fr; gap: 4px; }
+}
+/* botão de pausar com rótulo visível (no celular o rótulo fica só para leitores de tela) */
+.ajuste-rot { width: auto; min-width: 38px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 4px; border-color: var(--tinta); color: var(--tinta); font: 600 .82rem var(--fonte); }
+@media (max-width: 760px) {
+  .ajuste-rot { padding: 0; width: 38px; justify-content: center; }
+  .ajuste-rot .ajuste-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* rodada 5: etiquetas de ato sobre o mural (como no jogo) e o dossiê do projeto final preso no fio que sai da ficha 12 */
+.com-lugares .no-li .no-ato { display: block !important; position: absolute; left: -2%; top: 106%; z-index: 2; margin: 0; padding: 1px 6px; white-space: nowrap;
+  font: 700 max(11px, .82cqw) var(--fonte-mono, "Courier Prime", monospace); letter-spacing: .06em; text-transform: uppercase; color: #9c3524;
+  background: #f2ead8; border: 1px solid #1d2a22; box-shadow: 2px 2px 0 rgba(47, 120, 180, .3); pointer-events: none; }
+@media (max-width: 760px) { .mapa-celular .no-li .no-ato { font-size: max(10.5px, 2.3cqw); top: 104%; letter-spacing: .02em; } .mapa-celular .no-li .no-ato.dir-cel { left: auto; right: -2%; } }
+.mapa-dossie { --fio-x: 98.875%; position: relative; margin: 26px 0 18px; padding: 22px 22px 16px; background: radial-gradient(circle, rgba(233, 181, 74, .35) 1px, transparent 1.5px) 0 0 / 6px 6px, #fbf6ea;
+  border: 1.5px solid #1d2a22; box-shadow: 4px 4px 0 rgba(47, 120, 180, .3), -1.5px -1px 0 rgba(233, 181, 74, .5); }
+.md-fio { position: absolute; left: var(--fio-x); top: -28px; width: 3px; height: 34px; margin-left: -1.5px; background: #cf5a40; }
+.md-fio::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #cf5a40; box-shadow: 1px 2px 0 rgba(29, 42, 34, .35); }
+.md-aba { position: absolute; top: -13px; left: clamp(4px, calc(var(--fio-x) - 110px), calc(100% - 100px)); padding: 1px 10px; font: 700 max(11px, .8rem) "Courier Prime", monospace; letter-spacing: .08em; text-transform: uppercase; background: #e9b54a; border: 1.5px solid #1d2a22; }
+.md-tx { margin: 0; }
+.md-tx b { font-family: "Fraunces", serif; margin-right: 4px; }
+@media (max-width: 760px) { .mapa-dossie { --fio-x: 4.44%; } .md-aba { left: calc(var(--fio-x) + 14px); } }
+.com-lugares .no-li .no-ato { z-index: 3; }
+/* celular: o idioma vira um botão só (o outro idioma), para caber "‹ Code Fauna", a marca, a pausa e o "Jogar" */
+@media (max-width: 480px) {
+  .topo .lang { border: 0; padding: 0; }
+  .topo .lang button[aria-pressed="true"] { display: none; }
+  .topo .lang button { min-width: 44px; min-height: 44px; border: 1.5px solid #1d2a22; border-radius: 4px; color: #1d2a22; }
+  .topo .lang .l-c { display: none; }
+  .topo .lang .l-l { display: inline; }
+}
+.lang .l-l { display: none; }
+@media (max-width: 359px) { .topo-in .marca { display: none; } }
+/* cartão do mundo na ementa: o ícone da ficha do mundo (64 px) no lugar da figurinha, e uma numeração só ("Mundo 01") */
+.m-icone { display: block; width: 64px; height: 64px; margin: 0 0 8px; }
+@media (min-width: 881px) {
+  .placa-embaixo .placa { grid-template-columns: 1fr auto; }
+  .placa-embaixo .m-det { grid-column: 1; grid-template-columns: 84px 1fr 1fr; }
+  .placa-embaixo .m-icone { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin: 4px 0 0; }
+  .placa-embaixo .m-ato, .placa-embaixo .m-det h3, .placa-embaixo .m-comp { grid-column: 2 / -1; }
+  .placa-embaixo .placa-nav { grid-column: 2; }
+}
+/* personagens: os três retratos aprovados (bustos) no mesmo tamanho e na mesma linha de base */
+.pers li:nth-child(n) .p-rosto { width: 150px; height: 150px; animation: none; }
+/* rodada 5: a Gecko e o balão sobem para a altura do topo da lista, e as colunas se equilibram */
+@media (min-width: 881px) {
+  .pg { grid-template-columns: minmax(0, 480px) minmax(0, 480px); }
+  .pg-lado { align-self: start; align-content: start; margin-top: 46px; }
+}
+/* rodada 5: no celular, a descrição de cada passo do ciclo encosta logo abaixo do título, alinhada com ele */
+@media (max-width: 880px) {
+  .ciclo li, .ciclo li:nth-child(even) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }
+  .ciclo li .c-n { grid-row: 1 / span 2; }
+  .ciclo li b { align-self: end; padding-top: 6px; }
+  .ciclo span:last-child { grid-column: 2; padding-left: 0; }
+}
+/* rodada 6: a Gecko fica na coluna da direita, junto do balão, sem encostar nas opções */
+@media (min-width: 881px) {
+  .pg { column-gap: 28px; }
+  .pg-lado { margin-left: 0; }
+  .pg-fala { grid-template-columns: 150px 1fr; gap: 10px; }
+}
+@media (max-width: 880px) { .rodape-guia { display: none; } }
+.pg-achar .pg-fonte { margin: 0 0 14px; }
+/* rodada 7: links em azul, como no jogo e nas aulas; o rótulo do mundo em maiúsculas espaçadas, igual aos outros rótulos mono */
+a { color: #1f5a8c; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--destaque-txt); }
+.m-num { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
+/* cartão do mundo: as duas missões numeradas */
+.m-missoes { margin: 2px 0 0; padding-left: 1.3em; }
+.m-missoes li { margin: 2px 0; }
+/* rodada 8: a rubrica é peso, não progresso: só o bloco proporcional, sem a parte vazia quadriculada */
+.r-barra { background: none; border: 0; }
+.r-barra i { border: 1px solid rgba(29, 42, 34, .5); box-sizing: border-box; }
+.r-peso { white-space: nowrap; font-size: .78rem; }
+.rubrica li { grid-template-columns: 9em minmax(0, 1fr) max-content; }
+@media (max-width: 600px) { .rubrica li { grid-template-columns: minmax(0, 7.5em) minmax(40px, 1fr) max-content; gap: 4px 10px; } .r-peso { font-size: .8rem; } }
+/* rodada 8: no celular os quatro números ficam em grade 2 × 2 (nenhum sozinho na linha) */
+@media (max-width: 600px) { .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; } }

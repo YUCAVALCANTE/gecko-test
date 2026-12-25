@@ -1,0 +1,76 @@
+/* Páginas estáticas das aulas e o 404: o mesmo papel do jogo, cada missão numa ficha pautada. */
+.aula-in { max-width: 860px; margin: 0 auto; padding: 18px 32px 0; }
+.trilha { font-size: .92rem; color: var(--suave); margin: 10px 0 18px; }
+.trilha a { display: inline-flex; align-items: center; min-height: 44px; }
+.aula-topo { margin-bottom: 28px; }
+.aula-topo h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.kicker-claro { font: 700 .8rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tijolo-txt); margin: 0 0 8px; }
+.aula-topo .btn { margin: 6px 8px 0 0; }
+.capitulo { margin: 0 0 26px; box-shadow: var(--sombra); }
+.capitulo .kicker { margin: 0 0 6px; }
+.capitulo h2 { font-size: 1.35rem; margin-top: 0; }
+.capitulo h3 { font: 700 1rem var(--sans); color: var(--tijolo-txt); margin: 18px 0 6px; }
+.caso { border-left: 4px solid var(--tijolo); padding-left: 14px; }
+.termos { margin: 0; }
+.termos div { margin: 0 0 8px; }
+.termos dt { font-weight: 700; }
+.termos dd { margin: 0; color: var(--suave); }
+.regra-aula { padding: 12px 16px; margin-top: 18px; border: 1.5px solid var(--tinta); border-top: 8px solid var(--ocre); background: #fff; }
+.regra-aula span, .em-ingles span { font-weight: 700; color: var(--tijolo-txt); }
+.em-ingles { font-size: .95rem; color: var(--suave); }
+.indice { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.indice a { display: flex; gap: 14px; align-items: flex-start; padding: 10px 6px; text-decoration: none; color: var(--tinta); border-bottom: 1px dashed var(--linha); }
+.indice a:hover strong { text-decoration: underline; }
+.indice .num { flex: none; width: 44px; height: 44px; }
+.ind-nome { font: 700 .76rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--azul-txt); }
+.vizinhos { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; }
+.vizinhos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* Folha de caderno: pauta azul, margem vermelha, furos e fita no alto; sombra em retícula */
+body.aula { min-height: 100vh; background: url(../img/cena-desfocada.webp) center top / cover no-repeat, #e9c98f; }
+.aula-topo { display: grid; grid-template-columns: 96px 1fr; gap: 4px 22px; align-items: start; background: var(--folha); border: 1.5px solid var(--tinta); padding: 24px 28px; box-shadow: var(--sombra); position: relative; }
+.aula-topo > :not(.aula-icone) { grid-column: 2; }
+.aula-icone { grid-row: 1 / span 4; width: 96px; height: 96px; }
+.capitulo { position: relative; padding-left: 92px;
+  background: linear-gradient(90deg, transparent 66px, rgba(207, 90, 64, .7) 66px 68px, transparent 68px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 120, 180, .2) 31px 32px) 0 6px, #fdf8ec; }
+.capitulo::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 24px; pointer-events: none;
+  background: radial-gradient(circle, #c9a764 0 7px, rgba(29, 42, 34, .45) 7px 8.5px, transparent 9px) 0 60px / 24px 24px no-repeat,
+    radial-gradient(circle, #c9a764 0 7px, rgba(29, 42, 34, .45) 7px 8.5px, transparent 9px) 0 calc(100% - 60px) / 24px 24px no-repeat; }
+.capitulo::after { content: ""; position: absolute; top: -13px; left: 44%; width: 120px; height: 28px; pointer-events: none; transform: rotate(-2deg);
+  background: rgba(233, 181, 74, .78); clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 100%, 94% 92%, 3% 100%, 1% 88%); }
+.caso-fala { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; margin: 4px 0 8px; }
+.caso-retrato { width: 88px; height: 88px; border-radius: 50%; border: 1.5px solid var(--tinta); background: #fff; object-fit: cover; }
+.caso-fala .caso { margin: 0; background: #fff; border: 1.5px solid var(--tinta); border-left: 5px solid var(--tijolo); padding: 10px 14px; }
+.caso-quem { display: block; font: 700 .76rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--tijolo-txt); margin-bottom: 2px; }
+@media (max-width: 760px) {
+  .aula-in { padding: 8px 14px 0; } .pagina { padding: 22px 18px; }
+  .capitulo { padding-left: 50px; background: linear-gradient(90deg, transparent 34px, rgba(207, 90, 64, .7) 34px 36px, transparent 36px), repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 120, 180, .2) 31px 32px) 0 6px, #fdf8ec; }
+  .capitulo::before { left: 6px; }
+  .aula-topo { grid-template-columns: 64px 1fr; padding: 18px; } .aula-icone { width: 64px; height: 64px; grid-row: auto; }
+  .aula-topo > :not(.aula-icone) { grid-column: 1 / -1; }
+  .caso-fala { grid-template-columns: 56px 1fr; gap: 10px; } .caso-retrato { width: 56px; height: 56px; }
+}
+.nao-achou { min-height: 100dvh; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 0 24px; max-width: 760px; margin: 0 auto; }
+.nao-achou img { height: auto; }
+.aula .trilha, .aula .vizinhos { background: var(--folha); border: 1.5px solid var(--tinta); padding: 0 14px; }
+.aula .trilha { display: inline-block; }
+.aula .vizinhos { margin-bottom: 26px; }
+/* rodapé alinhado à coluna da aula, numa faixa de papel no fim da cortiça */
+body.aula .rodape { max-width: 796px; margin: 40px auto 0; padding: 18px 24px 30px; background: var(--folha); border: 1.5px solid var(--tinta); border-bottom: 0; }
+@media (max-width: 760px) { body.aula .rodape { margin: 28px 14px 0; padding: 16px 16px 24px; } }
+/* rodapé fechado, com respiro no fim da página */
+body.aula .rodape { border-bottom: 1.5px solid var(--tinta); margin-bottom: 40px; }
+@media (max-width: 760px) { body.aula .rodape { margin-bottom: 28px; } }
+details.em-ingles { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed rgba(29, 42, 34, .35); }
+details.em-ingles summary { cursor: pointer; font-weight: 700; color: var(--azul-txt, #1f5a8c); min-height: 32px; display: flex; align-items: center; }
+details.em-ingles p { margin: 6px 0 0; }
+/* rodada 4 do crítico: o fundo corre até o fim da página (sem a faixa creme embaixo) e as falas ficam no mesmo papel das falas da lição */
+html:has(body.aula) { background: #e9c98f; }
+body.aula { display: flow-root; }
+.regra-aula { background: #f6ecd6; }
+.caso-fala .caso { background: #f6ecd6; border-color: rgba(29, 42, 34, .6); box-shadow: 3px 3px 0 rgba(47, 120, 180, .22); }
+/* rodada 6: o corpo da aula no mesmo tamanho do texto da lição no jogo */
+.capitulo p, .capitulo li, .capitulo dd, .capitulo dt { font-size: 1.09rem; line-height: 1.65; }
+.capitulo .caso-quem, .capitulo .kicker { font-size: .78rem; }
+/* rodada 7: os seis links do rodapé cabem numa linha no computador */
+body.aula .rodape .links { gap: 2px 14px; font-size: .9rem; }

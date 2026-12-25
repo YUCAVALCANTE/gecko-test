@@ -1,0 +1,52 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere se os arquivos gerados estão em dia com o conteúdo, a sintaxe do
+# JavaScript e testa o jogo no Chromium: joga as 24 missões (as bancadas rodam os testes de verdade contra o código, os defeitos e os mutantes), o projeto final e o certificado, a conta com o Supabase
+# simulado e a auditoria de acessibilidade (axe, WCAG 2.2 AA) em todas as telas, no computador, no iPhone e em 320 px.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Arquivos gerados em dia (conteúdo, jogo, aulas e ementa)
+        run: |
+          python3 ferramentas/gerar_conteudo.py --conferir
+          python3 ferramentas/conferir_respostas.py
+          python3 ferramentas/gerar_pagina.py --conferir
+          python3 ferramentas/gerar_aulas.py --conferir
+          python3 scripts/gerar.py --conferir
+          python3 ferramentas/gerar_selos.py --conferir
+      - name: Sintaxe do JavaScript
+        run: for f in js/jogo/*.js testes/*.mjs; do node --experimental-default-type=module --check "$f"; done; node --check js/site.js
+      - name: Manifest, ruleset e conteúdo são JSON válido
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool docs/github/ruleset-gecko-test.json > /dev/null
+          python3 -m json.tool conteudo/jogo.json > /dev/null
+      - name: Bancadas (o texto inicial não cumpre a meta e a solução cumpre; comparadores e propriedades)
+        run: node testes/bancada.mjs
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Jogo no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/jogo.mjs http://localhost:8765/
+          node testes/conta.mjs http://localhost:8765/
+          node testes/acessibilidade.mjs http://localhost:8765/
+          node testes/ementa.mjs http://localhost:8765/ementa/

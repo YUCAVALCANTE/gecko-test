@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<defs>
+  <filter id="t7" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="60" result="grao"/>
+    <feDisplacementMap in="SourceGraphic" in2="grao" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="tremido"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="63" result="manchas"/>
+    <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="falhas"/>
+    <feComposite in="tremido" in2="falhas" operator="in" result="falhado"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="65" result="fino"/>
+    <feColorMatrix in="fino" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.75" result="poros"/>
+    <feComposite in="falhado" in2="poros" operator="in"/>
+  </filter>
+</defs>
+<style>.cheio{fill:currentColor}</style>
+<g transform="rotate(7 60 60)">
+  <g color="#e9b54a" stroke="#e9b54a" opacity=".55" transform="translate(2.4 1.8)" filter="url(#t7)"><path d="M114.00 60.00 L110.61 64.43 L113.18 69.38 L109.07 73.15 L110.74 78.47 L106.04 81.47 L106.77 87.00 L101.61 89.14 L101.37 94.71 L95.92 95.92 L94.71 101.37 L89.14 101.61 L87.00 106.77 L81.47 106.04 L78.47 110.74 L73.15 109.07 L69.38 113.18 L64.43 110.61 L60.00 114.00 L55.57 110.61 L50.62 113.18 L46.85 109.07 L41.53 110.74 L38.53 106.04 L33.00 106.77 L30.86 101.61 L25.29 101.37 L24.08 95.92 L18.63 94.71 L18.39 89.14 L13.23 87.00 L13.96 81.47 L9.26 78.47 L10.93 73.15 L6.82 69.38 L9.39 64.43 L6.00 60.00 L9.39 55.57 L6.82 50.62 L10.93 46.85 L9.26 41.53 L13.96 38.53 L13.23 33.00 L18.39 30.86 L18.63 25.29 L24.08 24.08 L25.29 18.63 L30.86 18.39 L33.00 13.23 L38.53 13.96 L41.53 9.26 L46.85 10.93 L50.62 6.82 L55.57 9.39 L60.00 6.00 L64.43 9.39 L69.38 6.82 L73.15 10.93 L78.47 9.26 L81.47 13.96 L87.00 13.23 L89.14 18.39 L94.71 18.63 L95.92 24.08 L101.37 25.29 L101.61 30.86 L106.77 33.00 L106.04 38.53 L110.74 41.53 L109.07 46.85 L113.18 50.62 L110.61 55.57Z" fill="none" stroke-width="2.6"/><circle cx="60" cy="60" r="46" fill="none" stroke-width="3.6"/><circle cx="60" cy="60" r="41.5" fill="none" stroke-width="1.6"/><g transform="translate(23.2 23.2) scale(1.15)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="18"/><path d="M32 24 V34 L40 39"/><path d="M14 22 L14 12 M14 22 L24 22"/></g></g>
+  <g color="#cf5a40" stroke="#cf5a40" filter="url(#t7)"><path d="M114.00 60.00 L110.61 64.43 L113.18 69.38 L109.07 73.15 L110.74 78.47 L106.04 81.47 L106.77 87.00 L101.61 89.14 L101.37 94.71 L95.92 95.92 L94.71 101.37 L89.14 101.61 L87.00 106.77 L81.47 106.04 L78.47 110.74 L73.15 109.07 L69.38 113.18 L64.43 110.61 L60.00 114.00 L55.57 110.61 L50.62 113.18 L46.85 109.07 L41.53 110.74 L38.53 106.04 L33.00 106.77 L30.86 101.61 L25.29 101.37 L24.08 95.92 L18.63 94.71 L18.39 89.14 L13.23 87.00 L13.96 81.47 L9.26 78.47 L10.93 73.15 L6.82 69.38 L9.39 64.43 L6.00 60.00 L9.39 55.57 L6.82 50.62 L10.93 46.85 L9.26 41.53 L13.96 38.53 L13.23 33.00 L18.39 30.86 L18.63 25.29 L24.08 24.08 L25.29 18.63 L30.86 18.39 L33.00 13.23 L38.53 13.96 L41.53 9.26 L46.85 10.93 L50.62 6.82 L55.57 9.39 L60.00 6.00 L64.43 9.39 L69.38 6.82 L73.15 10.93 L78.47 9.26 L81.47 13.96 L87.00 13.23 L89.14 18.39 L94.71 18.63 L95.92 24.08 L101.37 25.29 L101.61 30.86 L106.77 33.00 L106.04 38.53 L110.74 41.53 L109.07 46.85 L113.18 50.62 L110.61 55.57Z" fill="none" stroke-width="2.6"/><circle cx="60" cy="60" r="46" fill="none" stroke-width="3.6"/><circle cx="60" cy="60" r="41.5" fill="none" stroke-width="1.6"/><g transform="translate(23.2 23.2) scale(1.15)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="18"/><path d="M32 24 V34 L40 39"/><path d="M14 22 L14 12 M14 22 L24 22"/></g></g>
+</g>
+</svg>

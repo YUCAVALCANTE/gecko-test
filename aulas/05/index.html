@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Mocks, stubs e fakes: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 05 do Gecko.test: Escolher entre mock, stub e fake e saber o que cada um esconde. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/05/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mocks, stubs e fakes: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 05 do Gecko.test: Escolher entre mock, stub e fake e saber o que cada um esconde. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/05/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Mocks, stubs e fakes",
+  "description": "Mundo 05 do Gecko.test: Escolher entre mock, stub e fake e saber o que cada um esconde. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/05/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Stub",
+   "Fake",
+   "Dummy",
+   "Chave de idempotência",
+   "Espião (spy)",
+   "Efeito colateral",
+   "jest.fn()"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Mocks, stubs e fakes",
+    "item": "https://yucavalcante.com/gecko-test/aulas/05/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus"><span class="l-c">EN</span><span class="l-l">English</span></a></div><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 05</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-05.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 05 · Dublês</p>
+    <h1>Mocks, stubs e fakes</h1>
+    <p class="sub">Ao final, você sabe escolher entre mock, stub e fake e saber o que cada um esconde.</p>
+    <p><a class="btn ouro" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 05.1</p>
+      <h2 id="c0">O gateway que não atende</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko, investigadora de defeitos</span> O Juno quer testar a cobrança e mandou cobrar R$ 10,00 num cartão de verdade, no gateway de verdade, a cada execução da suíte. A fatura chegou, e o teste ainda falha quando o gateway demora. Não se testa o tratamento de uma demora esperando a internet ficar lenta: troca-se a dependência por um <strong>dublê</strong>.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Dublês substituem dependências que são lentas, caras ou imprevisíveis. O <strong>dummy</strong> só ocupa um parâmetro que nunca é usado. O <strong>stub</strong> devolve respostas prontas (“recusado”, “timeout”). O <strong>fake</strong> é uma versão simples que funciona de verdade (um banco em memória). O <strong>spy</strong> grava como foi chamado. O <strong>mock</strong> já vem com a expectativa de como deve ser chamado. O <code>gatewayStub</code> da bancada é um stub com um espião embutido (<code>tentativas</code>, <code>chaves</code>). O teste controla o roteiro e confere o comportamento: com timeout seguido de “ok”, a cobrança tenta de novo, <strong>com a mesma chave de idempotência</strong>, porque a primeira pode ter passado. E uma regra de ouro: <strong>não faça dublê do que não é seu</strong>. Em vez de imitar a API do gateway espalhada pelo código, escreva um <strong>adaptador</strong> seu, fino, testado contra o <strong>sandbox</strong> do gateway, e use dublês do adaptador no resto.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Stub</dt><dd>Dublê que devolve respostas prontas, escolhidas pelo teste.</dd></div>
+          <div><dt>Fake</dt><dd>Implementação simplificada que funciona de verdade, como um banco em memória.</dd></div>
+          <div><dt>Dummy</dt><dd>Objeto que só preenche um parâmetro obrigatório e nunca é usado.</dd></div>
+          <div><dt>Chave de idempotência</dt><dd>Identificador enviado com a cobrança; repetir com a mesma chave não cobra de novo.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Dublês controlam o roteiro das dependências; o teste confere <strong>o que o seu código faz</strong> com cada resposta.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The gateway that won&#x27;t answer. Doubles control the dependencies&#x27; script; the test checks <strong>what your code does</strong> with each answer.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 05.2</p>
+      <h2 id="c1">O e-mail que saiu duas vezes</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-iris.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Dra. Iris, mentora de qualidade</span> Clientes recebem duas confirmações do mesmo pedido. O e-mail é um efeito colateral: a função devolve true e parece tudo certo. Para ver quantas vezes o e-mail saiu, e para quem, o teste precisa de um <strong>espião</strong> no lugar do envio de verdade.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p>Um <strong>espião</strong> anota cada chamada com os argumentos. Com ele, o teste verifica <strong>interações</strong>: <code>toHaveBeenCalledTimes(1)</code> (quantas vezes), <code>toHaveBeenCalledWith(&quot;ana@exemplo.com&quot;, &quot;Pedido 81 confirmado&quot;)</code> (com o quê) e <code>.not.toHaveBeenCalled()</code> (que não aconteceu). Use para efeitos que só se veem por fora. E não exagere: espionar tudo prende o teste ao jeito de implementar. No Jest, o espião é <code>jest.fn()</code>, e <code>jest.mock(&quot;./email&quot;)</code> troca um módulo inteiro por dublês. Há duas escolas: a <strong>clássica</strong> (de Detroit) usa objetos reais sempre que dá e dublês só nas fronteiras lentas ou externas, conferindo estado; a <strong>de Londres</strong> (mockista) isola cada classe com mocks e confere interações.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Espião (spy)</dt><dd>Dublê que anota cada chamada e os argumentos.</dd></div>
+          <div><dt>Efeito colateral</dt><dd>O que a função faz além de devolver um valor: mandar e-mail, gravar, cobrar.</dd></div>
+          <div><dt>jest.fn()</dt><dd>O espião do Jest: uma função falsa que anota as chamadas.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Efeito colateral se verifica com <strong>espião</strong>: quantas vezes, com o quê, e quando <strong>não</strong> deve acontecer.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">The e-mail that went out twice. Side effects are checked with a <strong>spy</strong>: how many times, with what, and when it must <strong>not</strong> happen.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 04</a> <a href="../06/">Mundo 06 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/gecko-test/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/gecko-test">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

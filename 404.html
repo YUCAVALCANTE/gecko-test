@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Página não encontrada · Gecko.test</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/gecko-test/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/gecko-test/css/estilo.css">
-<link rel="stylesheet" href="/gecko-test/css/tema.css">
+<link rel="stylesheet" href="/gecko-test/css/jogo.css?v=1">
+<link rel="stylesheet" href="/gecko-test/css/aula.css?v=1">
 </head>
-<body>
-<main class="wrap" style="min-height:100vh;display:grid;place-content:center;gap:12px;max-width:40rem">
-  <p class="kicker">404 · Qualidade e testes de software</p>
-  <h1 style="font-size:clamp(2.2rem,7vw,3.4rem)">Este caminho não existe.</h1>
-  <p class="lead">O endereço não leva a lugar nenhum. Volte para a ementa do Gecko.test.<br><span lang="en">This address leads nowhere. Go back to the Gecko.test syllabus.</span></p>
-  <p><a class="btn primario" href="/gecko-test/">Voltar ao Gecko.test</a></p>
+<body class="aula">
+<main id="aula" class="aula-in nao-achou">
+  <img src="/gecko-test/img/gecko-pensa.webp" alt="" width="180" height="244">
+  <p class="kicker-claro">404 · Instituto Prisma</p>
+  <h1>Não consegui reproduzir esta página.</h1>
+  <p class="sub">O endereço não leva a nenhuma ficha do mural. Volte ao mural e escolha outro mundo.<br><span lang="en">I couldn't reproduce this page: the address leads to no card on the board. Go back and pick another world.</span></p>
+  <p><a class="btn ouro" href="/gecko-test/">Voltar ao Gecko.test</a> <a class="btn couro" href="/gecko-test/aulas/">Ler as aulas</a></p>
 </main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/gecko-test/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/gecko-test">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
 </body>
 </html>

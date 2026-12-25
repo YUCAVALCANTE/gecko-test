@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Classes de equivalência e valores-limite: aula aberta de testes de software · Gecko.test</title>
+<meta name="description" content="Mundo 03 do Gecko.test: Achar as fronteiras de uma regra e testar exatamente nelas. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/gecko-test/aulas/03/">
+<meta name="theme-color" content="#0f241c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Classes de equivalência e valores-limite: aula aberta de testes de software · Gecko.test">
+<meta property="og:description" content="Mundo 03 do Gecko.test: Achar as fronteiras de uma regra e testar exatamente nelas. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/gecko-test/aulas/03/">
+<meta property="og:image" content="https://yucavalcante.com/gecko-test/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=2">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Classes de equivalência e valores-limite",
+  "description": "Mundo 03 do Gecko.test: Achar as fronteiras de uma regra e testar exatamente nelas. Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.",
+  "url": "https://yucavalcante.com/gecko-test/aulas/03/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Classe de equivalência",
+   "Valor-limite",
+   "Análise de dois valores",
+   "Partição",
+   "toEqual",
+   "Teste baseado em propriedades"
+  ],
+  "image": "https://yucavalcante.com/gecko-test/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Gecko.test · Curso de testes de software grátis",
+   "url": "https://yucavalcante.com/gecko-test/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Gecko.test",
+    "item": "https://yucavalcante.com/gecko-test/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/gecko-test/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Classes de equivalência e valores-limite",
+    "item": "https://yucavalcante.com/gecko-test/aulas/03/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<div class="filete" aria-hidden="true"></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Gecko<b>.test</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="../../ementa/?lang=en" aria-label="EN, English: course syllabus"><span class="l-c">EN</span><span class="l-l">English</span></a></div><a class="btn ouro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo 03</nav>
+  <header class="aula-topo">
+    <img class="aula-icone" src="../../img/mundo-03.svg" alt="" width="96" height="96">
+    <p class="kicker-claro">Aula aberta · Mundo 03 · Limites</p>
+    <h1>Classes de equivalência e valores-limite</h1>
+    <p class="sub">Ao final, você sabe achar as fronteiras de uma regra e testar exatamente nelas.</p>
+    <p><a class="btn ouro" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="pagina capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 03.1</p>
+      <h2 id="c0">Poucas entradas que valem por muitas</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko, investigadora de defeitos</span> O parque Prisma aluga bicicletas para quem tem de 18 a 70 anos. O Juno quer testar as idades de 0 a 120, uma por uma. São 121 testes, e mesmo assim ele pode esquecer a idade negativa. Existe um jeito melhor: dividir as entradas em <strong>classes</strong> e testar onde elas se encontram.</p>
+      </div>
+      
+      <h3>A ideia</h3>
+      <p><strong>Classes de equivalência</strong> juntam entradas que o sistema deveria tratar do mesmo jeito: de 0 a 17, de 18 a 70, acima de 70 e as inválidas (negativas, que não são inteiras). Um valor de cada classe representa a classe toda. Os defeitos, porém, gostam das <strong>fronteiras</strong>: o &gt; no lugar de ≥. A <strong>análise de valor-limite</strong> testa cada lado de cada fronteira: −1 e 0, 17 e 18, 70 e 71. No Jest, <code>test.each</code> roda o mesmo teste sobre uma tabela desses valores, e cada linha aparece como um teste com nome próprio.</p>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Classe de equivalência</dt><dd>Grupo de entradas que o sistema deve tratar do mesmo jeito.</dd></div>
+          <div><dt>Valor-limite</dt><dd>O valor bem em cima ou logo ao lado de onde a regra muda.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Um valor por <strong>classe</strong> e os <strong>dois lados</strong> de cada fronteira: poucas entradas, escolhidas, valem mais do que muitas parecidas.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">A few inputs that stand for many. One value per <strong>class</strong> and <strong>both sides</strong> of each boundary: a few chosen inputs are worth more than many similar ones.</p></details>
+    </section>
+    <section class="pagina capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 03.2</p>
+      <h2 id="c1">As parcelas do Juno</h2>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-gecko.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Gecko, investigadora de defeitos</span> Fim do ato 1. O parcelamento da loja vai ao ar amanhã, e o Juno escreveu um teste só: “100 em 2 dá 50 e 50”. A especificação tem faixa de parcelas, parcela mínima e uma regra de centavos. Seis mutantes esperam na bancada.</p>
+      </div>
+      <div class="caso-fala">
+        <img class="caso-retrato" src="../../img/retrato-juno.webp" alt="" width="88" height="88">
+        <p class="caso"><span class="caso-quem">Juno, aprendiz</span> 100 em 2 dá 50 e 50. O teste passou, então está pronto, né?</p>
+      </div>
+      <h3>A ideia</h3>
+      <p>Junte tudo do ato (aqui, <strong>n</strong> é o número de parcelas):</p>
+      <ul class="lista-ideia"><li><strong>Classes:</strong> n válido, n inválido, parcela abaixo do mínimo.</li><li><strong>Fronteiras:</strong> n = 0 e 1 embaixo, n = 12 e 13 em cima; e a parcela de R$ 20,00 exatos.</li><li><strong>Oráculo:</strong> a resposta exata para os centavos. R$ 100,00 em 3 não divide certo: alguém fica com um centavo a mais, e a especificação diz quem.</li><li><strong>Novo, teste baseado em propriedades:</strong> o degrau deste desafio, que vai além do que o ato mostrou e também conta para o certificado. Ele escreve o que vale para <strong>toda</strong> entrada (as parcelas somam o total, são n, a última é a maior) e deixa o computador gerar centenas de casos.</li></ul>
+      <h3>Palavras do caso</h3>
+        <dl class="termos">
+          <div><dt>Análise de dois valores</dt><dd>Em cada fronteira, testar o último valor de um lado e o primeiro do outro.</dd></div>
+          <div><dt>Partição</dt><dd>Divisão das entradas em classes que não se sobrepõem.</dd></div>
+          <div><dt>toEqual</dt><dd>Compara listas e objetos pelo conteúdo, item por item.</dd></div>
+          <div><dt>Teste baseado em propriedades</dt><dd>Afirma uma regra que vale para toda entrada e a confere em muitos casos gerados.</dd></div>
+        </dl>
+      <p class="regra-aula"><span>Para o diário:</span> Classes, fronteiras dos dois lados e <strong>oráculo exato</strong>: é o que transforma muitos testes em poucos testes que pegam defeitos.</p>
+      <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">Juno&#x27;s instalments. Classes, boundaries on both sides and an <strong>exact oracle</strong>: that&#x27;s what turns many tests into a few tests that catch defects.</p></details>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Mundo 02</a> <a href="../04/">Mundo 04 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/gecko-test/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/gecko-test">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -607,8 +607,8 @@
  ],
  "mvp": {
   "texto": {
-   "pt": "São 24 missões em que você escreve testes que rodam de verdade contra código com defeito e mutantes, revisão espaçada, o teste \"Já sei um pouco\", o projeto final e o certificado, em português e inglês.",
-   "en": "There are 24 missions where you write tests that really run against faulty code and mutants, spaced review, the \"I know a bit\" test, the final project and the certificate, in Portuguese and English."
+   "pt": "São 24 missões em que você escreve testes que rodam de verdade contra código com defeito e mutantes, revisão espaçada, o teste “Já sei um pouco”, o projeto final e o certificado, em português e inglês.",
+   "en": "There are 24 missions where you write tests that really run against faulty code and mutants, spaced review, the “I know a bit” test, the final project and the certificate, in Portuguese and English."
   },
   "mundos": [
    "Observe",
@@ -685,7 +685,7 @@
   "en": "Find it. Fix it. Prove it."
  },
  "pergunta": {
-  "amigo": "p-aprendiz",
+  "amigo": "g-aprendiz",
   "marca_sinal": {
    "pt": "Fronteira",
    "en": "Boundary"

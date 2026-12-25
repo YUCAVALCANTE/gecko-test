@@ -149,9 +149,9 @@ h2, h3 { font-weight: 800; }
 .btn-topo:hover { background: #7f2a1c; }
 .btn-topo:focus-visible { outline: 3px solid #2f78b4; outline-offset: 3px; }
 @media (max-width: 420px) { .btn-topo { padding: 0 10px; font-size: .85rem; } }
-/* telas muito estreitas: o "Jogar" do topo sai (o botão grande do herói continua logo abaixo) e a marca não encolhe */
+/* telas estreitas: o "Jogar" do topo fica (ação principal sempre por último); quem sai é o ícone da marca */
 .topo-in .marca { flex-shrink: 0; }
-@media (max-width: 420px) { .btn-topo { display: none; } }
+@media (max-width: 420px) { .topo-in .marca img { display: none; } .btn-topo { min-height: 44px; } }
 /* rodada 3: "‹ Code Fauna" numa linha só no celular, com fonte menor; respiro entre a nota do ciclo e a demo */
 @media (max-width: 600px) {
   .voltar-cf { padding: 0 7px; font-size: .7rem; white-space: nowrap; flex-shrink: 0; }
@@ -181,4 +181,48 @@ h2, h3 { font-weight: 800; }
 @media (max-width: 760px) {
   .ajuste-rot { padding: 0; width: 38px; justify-content: center; }
   .ajuste-rot .ajuste-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* rodada 5: etiquetas de ato sobre o mural (como no jogo) e o dossiê do projeto final preso no fio que sai da ficha 12 */
+.com-lugares .no-li .no-ato { display: block !important; position: absolute; left: -2%; top: 106%; z-index: 2; margin: 0; padding: 1px 6px; white-space: nowrap;
+  font: 700 max(11px, .82cqw) var(--fonte-mono, "Courier Prime", monospace); letter-spacing: .06em; text-transform: uppercase; color: #9c3524;
+  background: #f2ead8; border: 1px solid #1d2a22; box-shadow: 2px 2px 0 rgba(47, 120, 180, .3); pointer-events: none; }
+@media (max-width: 760px) { .mapa-celular .no-li .no-ato { font-size: max(10.5px, 2.3cqw); top: 104%; letter-spacing: .02em; } .mapa-celular .no-li .no-ato.dir-cel { left: auto; right: -2%; } }
+.mapa-dossie { --fio-x: 98.875%; position: relative; margin: 26px 0 18px; padding: 22px 22px 16px; background: radial-gradient(circle, rgba(233, 181, 74, .35) 1px, transparent 1.5px) 0 0 / 6px 6px, #fbf6ea;
+  border: 1.5px solid #1d2a22; box-shadow: 4px 4px 0 rgba(47, 120, 180, .3), -1.5px -1px 0 rgba(233, 181, 74, .5); }
+.md-fio { position: absolute; left: var(--fio-x); top: -28px; width: 3px; height: 34px; margin-left: -1.5px; background: #cf5a40; }
+.md-fio::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #cf5a40; box-shadow: 1px 2px 0 rgba(29, 42, 34, .35); }
+.md-aba { position: absolute; top: -13px; left: clamp(4px, calc(var(--fio-x) - 110px), calc(100% - 100px)); padding: 1px 10px; font: 700 max(11px, .8rem) "Courier Prime", monospace; letter-spacing: .08em; text-transform: uppercase; background: #e9b54a; border: 1.5px solid #1d2a22; }
+.md-tx { margin: 0; }
+.md-tx b { font-family: "Fraunces", serif; margin-right: 4px; }
+@media (max-width: 760px) { .mapa-dossie { --fio-x: 4.44%; } .md-aba { left: calc(var(--fio-x) + 14px); } }
+.com-lugares .no-li .no-ato { z-index: 3; }
+/* celular: o idioma vira um botão só (o outro idioma), para caber "‹ Code Fauna", a marca, a pausa e o "Jogar" */
+@media (max-width: 480px) {
+  .topo .lang { border: 0; padding: 0; }
+  .topo .lang button[aria-pressed="true"] { display: none; }
+  .topo .lang button { min-width: 44px; min-height: 44px; border: 1.5px solid #1d2a22; border-radius: 4px; color: #1d2a22; }
+}
+@media (max-width: 359px) { .topo-in .marca { display: none; } }
+/* cartão do mundo na ementa: o ícone da ficha do mundo (64 px) no lugar da figurinha, e uma numeração só ("Mundo 01") */
+.m-icone { display: block; width: 64px; height: 64px; margin: 0 0 8px; }
+@media (min-width: 881px) {
+  .placa-embaixo .placa { grid-template-columns: 1fr auto; }
+  .placa-embaixo .m-det { grid-column: 1; grid-template-columns: 84px 1fr 1fr; }
+  .placa-embaixo .m-icone { grid-column: 1; grid-row: 1 / span 4; align-self: start; margin: 4px 0 0; }
+  .placa-embaixo .m-ato, .placa-embaixo .m-det h3, .placa-embaixo .m-comp { grid-column: 2 / -1; }
+  .placa-embaixo .placa-nav { grid-column: 2; }
+}
+/* personagens: os três retratos aprovados (bustos) no mesmo tamanho e na mesma linha de base */
+.pers li:nth-child(n) .p-rosto { width: 150px; height: 150px; animation: none; }
+/* rodada 5: a Gecko e o balão sobem para a altura do topo da lista, e as colunas se equilibram */
+@media (min-width: 881px) {
+  .pg { grid-template-columns: minmax(0, 480px) minmax(0, 480px); }
+  .pg-lado { align-self: start; align-content: start; margin-top: 46px; }
+}
+/* rodada 5: no celular, a descrição de cada passo do ciclo encosta logo abaixo do título, alinhada com ele */
+@media (max-width: 880px) {
+  .ciclo li, .ciclo li:nth-child(even) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: start; }
+  .ciclo li .c-n { grid-row: 1 / span 2; }
+  .ciclo li b { align-self: end; padding-top: 6px; }
+  .ciclo span:last-child { grid-column: 2; padding-left: 0; }
 }

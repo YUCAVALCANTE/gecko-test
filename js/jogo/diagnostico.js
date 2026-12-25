@@ -31,7 +31,7 @@ export function telaDiagnostico(C, raiz, ato) {
   function mostrar() {
     F.progresso(i / fila.length);
     const it = fila[i], x = montarExercicio(it.ex);
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })} · ${i + 1}/${fila.length}`), h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), x.el);
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })} · ${i + 1}/${fila.length}`), rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), x.el);
     dizer(L('Responda o que você acha. Aqui não há dica.', 'Answer what you think. No hints here.'));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => {
       const r = x.conferir();

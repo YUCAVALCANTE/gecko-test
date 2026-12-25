@@ -40,7 +40,7 @@ export function rico(o, tag = 'p', attrs = {}) {
   String(tx(o)).split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(p => {
     if (colar && p) {
       const m = p.match(/^[,.;:!?)\]]+/);
-      if (m) { colar.append(m[0]); p = p.slice(m[0].length); }
+      if (m) { colar.append(m[0]); colar.classList.add('com-pont'); p = p.slice(m[0].length); }
     }
     colar = null;
     if (/^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
@@ -73,3 +73,8 @@ export function fala(quem, ...conteudo) {
 }
 
 export const numeroBR = n => String(n).replace('.', L(',', '.'));
+
+// rodapé comum das telas fora da missão
+export const rodape = () => h('footer', { class: 'rodape' },
+  h('p', {}, t('rodape')),
+  h('p', { class: 'links' }, h('a', { href: 'ementa/' }, t('ementa')), h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso')), h('a', { href: 'https://github.com/YUCAVALCANTE/gecko-test' }, t('codigo'))));

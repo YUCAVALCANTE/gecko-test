@@ -61,7 +61,7 @@ function fichas(tipo, opcoes, nome, rotulo) {
 // ---------- tipos ----------
 const TIPOS = {
   escolha(ex) {
-    const { lista, inputs } = fichas('radio', ex.opcoes, novoId('esc'), tx(ex.enunciado));
+    const { lista, inputs } = fichas('radio', ex.opcoes, novoId('esc'), tx(ex.enunciado).replace(/`|\*\*/g, ''));
     return {
       el: lista, focar: () => inputs[0],
       conferir() {
@@ -74,7 +74,7 @@ const TIPOS = {
     };
   },
   multipla(ex) {
-    const { lista, inputs } = fichas('checkbox', ex.opcoes, novoId('mul'), tx(ex.enunciado));
+    const { lista, inputs } = fichas('checkbox', ex.opcoes, novoId('mul'), tx(ex.enunciado).replace(/`|\*\*/g, ''));
     return {
       el: h('div', {}, h('p', { class: 'instrucao' }, L('Marque todas as que valem.', 'Mark every one that applies.')), lista), focar: () => inputs[0],
       conferir() {
@@ -229,6 +229,8 @@ function bancadaDeTestes(ex) {
   let marcadas = new Map();
   // espelho invisível com a mesma largura e fonte: mede quantas linhas de tela cada linha do código ocupa
   const espelho = h('div', { class: 'banc-espelho', 'aria-hidden': 'true' });
+  const rola = h('p', { class: 'banc-rola', hidden: '' }, L('O código continua à direita: arraste o caderno para o lado →', 'The code continues to the right: swipe the notebook sideways →'));
+  const caderno = h('div', { class: 'banc-caderno' });
   function numerar() {
     const linhas = editor.value.split('\n');
     const n = Math.max(10, linhas.length + 1);
@@ -238,6 +240,7 @@ function bancadaDeTestes(ex) {
       const cs = getComputedStyle(editor);
       espelho.style.setProperty('width', `${larg - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px`);
       espelho.style.setProperty('font', cs.font);
+      espelho.style.setProperty('white-space', cs.whiteSpace);
       document.body.append(espelho);
       espelho.replaceChildren(...Array.from({ length: n }, (_, i) => h('div', {}, linhas[i] || '\u00a0')));
       for (const d of espelho.children) alturas.push(d.offsetHeight);
@@ -255,6 +258,9 @@ function bancadaDeTestes(ex) {
     }));
     const total = alturas.length ? alturas.reduce((a, b) => a + b, 0) : n * 28;
     editor.style.setProperty('height', `${total + 24}px`);
+    // no celular o código não quebra (uma linha da tela = uma linha do código): avisa quando há mais à direita
+    const passa = editor.scrollWidth > editor.clientWidth + 2;
+    rola.hidden = !passa; caderno.classList.toggle('passa', passa);
   }
   editor.addEventListener('input', () => { marcadas = new Map(); numerar(); });
   numerar();
@@ -354,13 +360,13 @@ function bancadaDeTestes(ex) {
     h('div', { class: 'banc-grade' },
       // a ficha começa fechada para o caderno aparecer logo; o resumo diz o que tem dentro
       h('details', { class: 'banc-ficha-caixa' },
-        h('summary', {}, L('Ficha do sistema', 'System card'), h('small', {}, L(' · as funções e os critérios (abrir)', ' · the functions and the criteria (open)'))),
+        h('summary', {}, h('span', { class: 'sum-tit' }, L('Ficha do sistema', 'System card')), h('small', {}, L('as funções e os critérios (abrir)', 'the functions and the criteria (open)'))),
         h('div', { class: 'banc-ficha', id: idFicha }, fichaLegivel(tx(S.ficha)),
           ...(meta.aceitaveis || []).map(a => (S.aceitaveis || {})[a] ? h('p', { class: 'banc-valida' }, h('b', {}, `${tx((S.nomesAceitaveis || {})[a] || L('Versão válida', 'Valid version')).replace(/^./, c => c.toUpperCase())}: `), `${tx(S.aceitaveis[a]).replace(/\*\*/g, '')}.`) : null)),
         S.funcoes ? h('div', { class: 'banc-funcoes' }, h('p', {}, L('Você pode chamar:', 'You can call:')), h('ul', {}, S.funcoes.map(f => h('li', {}, h('code', {}, f))))) : null),
       h('div', { class: 'banc-escrever' },
-        h('label', { for: idEd }, L('Seus testes', 'Your tests'), h('small', {}, L(' · test("nome", () => { expect(…).toBe(…) })', ' · test("name", () => { expect(…).toBe(…) })'))),
-        h('div', { class: 'banc-caderno' }, numeros, editor), botao)),
+        h('label', { for: idEd }, L('Seus testes', 'Your tests'), ' ', h('code', { class: 'banc-forma' }, L('test("…", () => {…})', 'test("…", () => {…})'))),
+        (caderno.append(numeros, editor), caderno), rola, botao)),
     resultado);
   return {
     el: area, focar: () => editor, rodarBtn: botao,

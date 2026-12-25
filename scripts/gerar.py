@@ -132,16 +132,17 @@ for m in S["mundos"]:
 nos_html = "".join(
     f'''
           <li class="no-li" data-ato="{m["ato"]}" style="--x:{pct(M["pontos"][k][0], MW)};--y:{pct(M["pontos"][k][1], MH)};--i:{k}{pos_cel(MC["pontos"][k]) if MC else ""}">
-            {(f'<p class="no-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>') if primeiro_do_ato[m["ato"]] == m["n"] else ""}
+            {(f'<p class="no-ato{" dir-cel" if MC and MC["pontos"][k][0] > MC["w"] / 2 else ""}" aria-hidden="true">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>') if primeiro_do_ato[m["ato"]] == m["n"] else ""}
             <button type="button" class="no" data-mundo="{m["n"]}" aria-controls="placa" aria-pressed="{"true" if k == 0 else "false"}">
               <span class="no-n" aria-hidden="true">{m["n"]:02d}</span>{arte(f"lugar-{m['n']:02d}") if LUGARES else icone(m["icone"])}
-              <span class="no-nome"><span class="sr">{T(L(f"Mundo {m['n']}: ", f"World {m['n']}: "))}</span>{nome_mundo(m)}</span>
+              <span class="no-nome"><span class="sr">{T(L(f"Mundo {m['n']:02d}: ", f"World {m['n']:02d}: "))}</span>{nome_mundo(m)}</span>
             </button>
           </li>''' for k, m in enumerate(S["mundos"]))
 
 det_html = "".join(
     f'''
           <article class="m-det" id="mundo-{m["n"]:02d}" data-mundo="{m["n"]}" aria-labelledby="mt-{m["n"]}">
+            <img class="m-icone" src="../img/mundo-{m["n"]:02d}.svg" alt="" width="64" height="64">
             <p class="m-ato">{T(L(f"{ROT["pt"]} {m["ato"]} · {ato_de(m)["pt"]}", f"{ROT["en"]} {m["ato"]} · {ato_de(m)["en"]}"))}</p>
             <h3 id="mt-{m["n"]}"><span class="m-num">{T(L(f"Mundo {m['n']:02d}", f"World {m['n']:02d}"))}</span> {nome_mundo(m)}</h3>
             {T(m["comp"], "p", "m-comp")}
@@ -160,8 +161,12 @@ mapa_html = f'''
           <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">{nos_html}
           </ol>
         </div>
+        <div class="mapa-dossie">
+          <span class="md-fio" aria-hidden="true"></span>
+          <span class="md-aba" aria-hidden="true">{T(L("Dossiê", "Case file"))}</span>
+          <p class="md-tx"><b>{T(L("Projeto final", "Final project"))}</b> {T(J["projeto"]["titulo"])}{T(L(": abre depois dos 12 mundos e vale o certificado.", ": opens after the 12 worlds and earns the certificate."))}</p>
+        </div>
         <div class="placa" id="placa" aria-live="polite">
-          <div class="placa-guia" aria-hidden="true"><div class="guia">{arte(GUIA)}</div><p class="balao"><span data-balao>01</span> / {n_mundos:02d}</p></div>
           {det_html}
           <div class="placa-nav">
             <button type="button" class="btn" data-passo="-1">{T(L("← Anterior", "← Previous"))}</button>
@@ -351,7 +356,7 @@ def rub_li(k, r):
 
 
 rub_html = "".join(rub_li(k, r) for k, r in enumerate(S["rubrica"], 1))
-NOTA = S.get("rubrica_nota", L("Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.", "Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate."))
+NOTA = S.get("rubrica_nota", L("Domínio do curso pede 80% ou mais nesta rubrica, com todos os critérios essenciais. XP não compensa erro crítico. No jogo, cada missão mostra um nível: Reconhecer, Aplicar ou Transferir (3 de 3, quando você usa o que aprendeu num caso novo, sem ajuda). Quem conclui recebe certificado de curso livre.", "Course mastery takes 80% or more on this rubric, with every essential criterion met. XP never makes up for a critical mistake. In the game, each mission shows a level: Recognise, Apply or Transfer (3 of 3, when you use what you learned in a new case, without help). Finishing earns a free-course certificate."))
 
 por_nome = {m["nome"]: m for m in S["mundos"]}
 mvp_html = "".join(f"<li>{nome_mundo(por_nome[x])}</li>" for x in S["mvp"]["mundos"])
@@ -364,7 +369,7 @@ course = {
     "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
     "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-    "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['n']}: {m.get('nome_pt', m['nome'])}", "description": m["comp"]["pt"]} for m in S["mundos"]],
+    "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['n']:02d}: {m.get('nome_pt', m['nome'])}", "description": m["comp"]["pt"]} for m in S["mundos"]],
 }
 
 pagina = f'''<!doctype html>

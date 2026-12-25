@@ -53,14 +53,16 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       caixa.setAttribute('aria-valuenow', String(Math.round(p * 100)));
       if (passos && passos.total) {
         // régua dividida em passos: os feitos e o atual em tijolo, o atual sublinhado
-        const { atual, total } = passos;
+        const { atual, total, fim } = passos;
         caixa.classList.add('por-passos');
-        rotulo.replaceChildren(h('span', { class: 'fb-palavra' }, `${L('Passo', 'Step')} `), `${atual}/${total}`);
-        caixa.setAttribute('aria-valuetext', `${L('Passo', 'Step')} ${atual} ${L('de', 'of')} ${total}`);
-        trilho.replaceChildren(...Array.from({ length: total }, (_, k) => h('span', { class: `fb-passo${k + 1 < atual ? ' feito' : k + 1 === atual ? ' atual' : ''}` }, String(k + 1))));
+        caixa.classList.toggle('concluida', !!fim);
+        const palavra = fim ? L('Missão concluída', 'Mission complete') : L('Passo', 'Step');
+        rotulo.replaceChildren(h('span', { class: 'fb-palavra' }, `${palavra}${fim ? ' · ' : ' '}`), `${fim ? '✓\u00a0' : ''}${atual}/${total}`);
+        caixa.setAttribute('aria-valuetext', fim ? `${palavra}, ${total}/${total}` : `${palavra} ${atual} ${L('de', 'of')} ${total}`);
+        trilho.replaceChildren(...Array.from({ length: total }, (_, k) => h('span', { class: `fb-passo${fim || k + 1 < atual ? ' feito' : k + 1 === atual ? ' atual' : ''}` }, String(k + 1))));
         return;
       }
-      caixa.classList.remove('por-passos');
+      caixa.classList.remove('por-passos', 'concluida');
       rotulo.textContent = '';
       caixa.removeAttribute('aria-valuetext');
       if (!trilho.contains(barra)) trilho.replaceChildren(barra);

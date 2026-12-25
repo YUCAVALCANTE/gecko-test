@@ -239,7 +239,7 @@ M.append(missao("m03b", 3, L("As parcelas do Juno", "Juno's instalments"), "geck
    termo(L("Partição", "Partition"), L("Divisão das entradas em classes que não se sobrepõem.", "A split of the inputs into non-overlapping classes.")),
    termo(L("toEqual", "toEqual"), L("Compara listas e objetos pelo conteúdo, item por item.", "Compares lists and objects by content, item by item.")),
    termo(L("Teste baseado em propriedades", "Property-based testing"), L("Afirma uma regra que vale para toda entrada e a confere em muitos casos gerados.", "States a rule that holds for every input and checks it on many generated cases."))],
-  [numero(L("Com a análise de dois valores por fronteira, quantos valores de n você testa para a faixa de 1 a 12 parcelas?", "With two-value boundary analysis, how many values of n do you test for the range of 1 to 12 instalments?"),
+  [numero(L("Com a análise de dois valores por fronteira, quantos valores de `n` você testa para a faixa de 1 a 12 parcelas?", "With two-value boundary analysis, how many values of `n` do you test for the range of 1 to 12 instalments?"),
      4, L("Quatro: **0 e 1** na fronteira de baixo, **12 e 13** na de cima.", "Four: **0 and 1** at the lower boundary, **12 and 13** at the upper."),
      [L("São duas fronteiras.", "There are two boundaries."), L("Em cada uma: o último aceito e o primeiro recusado.", "At each: the last accepted and the first refused.")], tolerancia=0.1,
      dica_erro=L("Cada fronteira pede o último valor aceito e o primeiro recusado.", "Each boundary needs the last accepted value and the first refused one.")),

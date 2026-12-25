@@ -57,7 +57,7 @@ export function telaRevisao(C, raiz) {
     let tentou = false;
     limpar(F.corpo).append(
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
-      h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), (it.ex.contexto || []).map(contexto), x.el, ret);
+      rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
     const b = h('button', { type: 'button', class: 'btn ouro', onclick: () => {
       const r = x.conferir();

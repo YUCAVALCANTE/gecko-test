@@ -115,7 +115,7 @@ def pagina_mundo(C, m):
     n = m["numero"]
     url = f"{URL}aulas/{n:02d}/"
     titulo = f'{m["tema"]["pt"]}: aula aberta de testes de software · Gecko.test'
-    desc = f'Mundo {n} do Gecko.test: {m["sabe"]["pt"]} Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.'
+    desc = f'Mundo {n:02d} do Gecko.test: {m["sabe"]["pt"]} Dois casos do Instituto Prisma, com a ideia, as palavras do caso e a regra de cada um.'
     termos = [plano(t["t"]["pt"]) for mid in m["missoes"] for t in C["missoes"][mid].get("termos", [])]
     ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(m["tema"]["pt"]), "description": desc, "url": url,
            "inLanguage": "pt-BR", "isAccessibleForFree": True, "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Iniciante",
@@ -130,7 +130,7 @@ def pagina_mundo(C, m):
         mi = C["missoes"][mid]
         ts = "\n".join(f'          <div><dt>{e(t["t"]["pt"])}</dt><dd>{rico(t["d"]["pt"])}</dd></div>' for t in mi.get("termos", []))
         blocos.append(f'''    <section class="pagina capitulo" aria-labelledby="c{k}">
-      <p class="kicker">Missão {n}.{k + 1}</p>
+      <p class="kicker">Missão {n:02d}.{k + 1}</p>
       <h2 id="c{k}">{e(mi["titulo"]["pt"])}</h2>
       <div class="caso-fala">
         <img class="caso-retrato" src="../../img/retrato-{e(mi.get("quem") or "gecko")}.webp" alt="" width="88" height="88">
@@ -143,13 +143,13 @@ def pagina_mundo(C, m):
       <p class="regra-aula"><span>Para o diário:</span> {rico(mi["regra"]["pt"])}</p>
       <details class="em-ingles"><summary>Resumo em inglês</summary><p lang="en">{e(mi["titulo"]["en"])}. {rico(mi["regra"]["en"])}</p></details>
     </section>''')
-    ant = f'<a href="../{n - 1:02d}/">‹ Mundo {n - 1}</a>' if n > 1 else '<span></span>'
-    prox = f'<a href="../{n + 1:02d}/">Mundo {n + 1} ›</a>' if n < len(C["mundos"]) else '<a href="../../#/projeto">Projeto final ›</a>'
+    ant = f'<a href="../{n - 1:02d}/">‹ Mundo {n - 1:02d}</a>' if n > 1 else '<span></span>'
+    prox = f'<a href="../{n + 1:02d}/">Mundo {n + 1:02d} ›</a>' if n < len(C["mundos"]) else '<a href="../../#/projeto">Projeto final ›</a>'
     return cabeca(titulo, desc, url, 2, ld) + f'''<main id="aula" class="aula-in">
-  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo {n}</nav>
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Gecko.test</a> › <a href="../">Aulas</a> › Mundo {n:02d}</nav>
   <header class="aula-topo">
     <img class="aula-icone" src="../../img/mundo-{n:02d}.svg" alt="" width="96" height="96">
-    <p class="kicker-claro">Aula aberta · Mundo {n} · {NOME_MUNDO[n - 1]}</p>
+    <p class="kicker-claro">Aula aberta · Mundo {n:02d} · {NOME_MUNDO[n - 1]}</p>
     <h1>{e(m["tema"]["pt"])}</h1>
     <p class="sub">Ao final, você sabe {e(m["sabe"]["pt"])[0].lower()}{e(m["sabe"]["pt"])[1:]}</p>
     <p><a class="btn" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>

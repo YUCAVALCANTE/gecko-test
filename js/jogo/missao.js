@@ -78,7 +78,12 @@ export function telaMissao(C, raiz, id) {
 
   // a mesma trilha em todas as telas da missão: mundo, missão e, nos desafios, a marca de desafio
   // fora da abertura (onde o título da missão já é o h1), a trilha leva o nome da missão: é o mesmo das aulas e da tela do mundo
-  const kicker = (comTitulo = true) => h('p', { class: 'kicker' }, `${t('mundo', { n: String(mundo.numero).padStart(2, '0') })} · ${nomeMundo(mundo.numero)} · ${L('missão', 'mission')}\u00a0${posNoMundo}${comTitulo ? `: ${tx(mi.titulo)}` : ''}${mi.desafio ? ` · ${t('desafioAto')}` : ''}`);
+  // linha de contexto em pedaços que não quebram por dentro: no celular o nome da missão desce para uma linha só dele
+  const nb = x => x.replace(/ /g, '\u00a0');
+  const kicker = (comTitulo = true) => h('p', { class: 'kicker kicker-missao' },
+    h('span', { class: 'kk' }, nb(`${t('mundo', { n: String(mundo.numero).padStart(2, '0') })} · ${nomeMundo(mundo.numero)}`)), ' ',
+    h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, '· '), h('span', { class: 'kk' }, nb(`${L('missão', 'mission')} ${posNoMundo}${mi.desafio ? ` · ${t('desafioAto')}` : ''}`)),
+    comTitulo ? h('span', { class: 'kk-tit' }, h('span', { class: 'kk-sep', 'aria-hidden': 'true' }, ' · '), tx(mi.titulo)) : null);
   const dizer = (txt) => { base.classList.remove('sem-fala'); limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); mostrarBalao(); };
   const calar = () => { limpar(balao); base.classList.add('sem-fala'); };
   // no celular a Gecko fica preso embaixo; ao rolar a página o balão recolhe para não cobrir o texto,
@@ -149,7 +154,7 @@ export function telaMissao(C, raiz, id) {
       ...[1, 2, 3].map(n => { const idc = `cz-${n}`; const r = h('input', { type: 'radio', name: 'certeza', id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); })) : null;
     limpar(F.corpo).append(
       transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(),
-      h('h1', { tabindex: '-1' }, tx(ex.enunciado)),
+      rico(ex.enunciado, 'h1', { tabindex: '-1' }),
       transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
@@ -245,7 +250,7 @@ export function telaMissao(C, raiz, id) {
     F.pedirConfirmacao(false);
     if (primeira) { xpGanho += XP_MISSAO; E.ganharXp(XP_MISSAO); }
     ev('licao_fim', { licao: id });
-    F.progresso(1);
+    F.progresso(1, { atual: total, total, fim: true });
     som.fim();
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
@@ -255,12 +260,13 @@ export function telaMissao(C, raiz, id) {
     // a ficha do mundo no mural: carimbada quando as duas missões estão feitas, com o Juno comemorando; senão, a lupa com "1/2"
     const feitasMundo = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
     const mundoFeito = feitasMundo === mundo.missoes.length;
+    const nn = String(mundo.numero).padStart(2, '0');
     const fichaDoMundo = () => h('div', { class: `vitoria${mundoFeito ? '' : ' meio'}` },
       h('div', { class: 'ficha-ganha' }, h('img', { src: `img/ficha-${mundoFeito ? 'carimbo-ok' : 'lupa'}.webp`, alt: '', width: 220, height: 160 }),
-        h('span', { class: 'fg-n' }, String(mundo.numero).padStart(2, '0')), h('span', { class: 'fg-nome' }, nomeMundo(mundo.numero)),
+        h('span', { class: 'fg-n' }, nn), h('img', { class: 'fg-icone', src: `img/mundo-${nn}.svg`, alt: '', width: 64, height: 64 }), h('span', { class: 'fg-nome' }, nomeMundo(mundo.numero)),
         mundoFeito ? null : h('span', { class: 'fg-cont' }, `${feitasMundo}/${mundo.missoes.length}`)),
       mundoFeito ? h('img', { class: 'vitoria-juno', src: 'img/juno-feliz-lista.webp', alt: '', width: 560, height: 360 }) : null,
-      h('p', { class: 'vitoria-tx' }, mundoFeito ? L(`Ficha ${mundo.numero} carimbada no mural.`, `Card ${mundo.numero} stamped on the board.`) : L(`Ficha ${mundo.numero}: ${feitasMundo} de ${mundo.missoes.length} missões. Falta a outra para o carimbo.`, `Card ${mundo.numero}: ${feitasMundo} of ${mundo.missoes.length} missions. The other one earns the stamp.`)));
+      h('p', { class: 'vitoria-tx' }, mundoFeito ? L(`Ficha ${nn} carimbada no mural.`, `Card ${nn} stamped on the board.`) : L(`Ficha ${nn}: ${feitasMundo} de ${mundo.missoes.length} missões. Falta a outra para o carimbo.`, `Card ${nn}: ${feitasMundo} of ${mundo.missoes.length} missions. The other one earns the stamp.`)));
     limpar(etiquetas); // no fim da missão as palavras do caso já não servem: sobra a Gecko comemorando
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, tx(mi.titulo)),
@@ -270,7 +276,10 @@ export function telaMissao(C, raiz, id) {
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
       avisoNovas(novas)));
-    dizer(mundoFeito ? L('Mais uma ficha carimbada no mural.', 'One more card stamped on the board.') : L('Falta a outra missão deste mundo para a ficha ganhar o carimbo.', 'The other mission in this world is still to do before the card gets its stamp.'));
+    const falaFim = mundoFeito ? (prox ? L(`Mundo ${nn} fechado. A próxima pista está em “${tx(C.missoes[prox].titulo)}”.`, `World ${nn} closed. The next clue is in “${tx(C.missoes[prox].titulo)}”.`) : L('Os 12 mundos estão carimbados. O dossiê do projeto final está aberto.', 'All 12 worlds are stamped. The final project dossier is open.')) : L('Falta a outra missão deste mundo para a ficha ganhar o carimbo.', 'The other mission in this world is still to do before the card gets its stamp.');
+    dizer(falaFim);
+    // no celular a Gecko não aparece no fim (a tela cabe inteira): a fala dela vira uma linha da própria folha
+    F.corpo.querySelector('.fim').append(h('p', { class: 'fim-prox' }, falaFim));
     reagir('feliz');
     limpar(F.botoes).append(
       botao(t('paraEstante'), 'couro', () => { location.hash = '#/'; }),

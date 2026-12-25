@@ -3,7 +3,7 @@
 // cada passo. A bancada é essencial: sem ela cumprida, não há aprovação, qualquer que seja a nota.
 // Aprovado com a nota mínima, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado).
 import { t, tx, L, nomeMundo } from './i18n.js';
-import { h, rico, fala, anunciar, limpar } from './ui.js';
+import { h, rico, fala, anunciar, limpar, rodape } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { contexto, montarExercicio } from './exercicios.js';
@@ -38,7 +38,7 @@ export function telaProjeto(C, raiz) {
     const x = d.bancada ? montarExercicio(d.bancada) : montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
     const aviso = h('p', { class: 'retorno aviso', hidden: true, role: 'status' });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${L('passo', 'step')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)}`),
-      h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), x.el, aviso);
+      rico(d.enunciado, 'h1', { tabindex: '-1' }), (d.contexto || []).map(contexto), x.el, aviso);
     dizer(d.bancada ? L('Rode os testes quantas vezes quiser. Quando a suíte estiver pronta, registre.', 'Run the tests as often as you like. When the suite is ready, record it.')
       : (d.fala || L('Pense no que o comitê vai perguntar.', 'Think about what the committee will ask.')));
     limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => {
@@ -97,9 +97,10 @@ const REPETIDOS = (() => { const c = {}; MISSOES_DO_PASSO.forEach(ms => new Set(
 function rotuloPasso(ms) {
   const porMundo = [];
   for (const id of ms) { const n = mundoDe(id); let g = porMundo.find(x => x.n === n); if (!g) porMundo.push(g = { n, ks: [] }); g.ks.push(id.endsWith('a') ? 1 : 2); }
-  const parte = g => `${g.n} · ${nomeMundo(g.n)}${REPETIDOS[g.n] > 1 && g.ks.length === 1 ? L(`, missão ${g.ks[0]}`, `, mission ${g.ks[0]}`) : ''}`;
-  return porMundo.length === 1 ? L(`usa o mundo ${parte(porMundo[0])}`, `uses world ${parte(porMundo[0])}`)
-    : L(`usa os mundos ${porMundo.map(parte).join(' e ')}`, `uses worlds ${porMundo.map(parte).join(' and ')}`);
+  // uma etiqueta por mundo ("07 Jornada", com a missão quando o mundo aparece em dois passos)
+  const etiqueta = g => h('span', { class: 'fp-etq' }, h('b', {}, String(g.n).padStart(2, '0')), ` ${nomeMundo(g.n)}`,
+    REPETIDOS[g.n] > 1 && g.ks.length === 1 ? h('small', {}, L(` (missão ${g.ks[0]})`, ` (mission ${g.ks[0]})`)) : null);
+  return [h('span', { class: 'fp-rot' }, porMundo.length === 1 ? L('Mundo', 'World') : L('Mundos', 'Worlds')), ...porMundo.map(etiqueta)];
 }
 // Projeto ainda travado: o dossiê fechado com fita, quanto falta e o que vai ser entregue (sem abrir as decisões)
 function dossieFechado(C, raiz) {
@@ -137,6 +138,7 @@ function dossieFechado(C, raiz) {
         rico(P.como, 'p', { class: 'small' }))),
     h('p', { class: 'dossie-acoes' },
       proxima ? h('a', { class: 'btn ouro', href: `#/missao/${proxima}` }, L('Ir para a próxima missão', 'Go to the next mission')) : null,
-      h('a', { class: `btn ${proxima ? 'couro' : 'ouro'}`, href: '#/' }, t('voltarEstante')))));
+      h('a', { class: `btn ${proxima ? 'couro' : 'ouro'}`, href: '#/' }, t('voltarEstante'))),
+    rodape()));
   raiz.querySelector('h1').focus();
 }

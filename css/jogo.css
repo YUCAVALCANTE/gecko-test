@@ -996,3 +996,104 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
   .explica .sem-quebra { white-space: nowrap; }
   .vitoria .ficha-ganha { width: 140px; } .vitoria-juno { width: 128px; height: auto; }
 }
+/* ---------- rodada 5 do crítico ---------- */
+/* a barra de baixo entra no fluxo (grudada embaixo): a página termina nela, sem faixa vazia depois */
+.piso { position: sticky; bottom: 0; }
+.foco > .palco { padding-bottom: 30px; }
+.foco-barra.concluida .fb-rot { background: var(--azul-txt); }
+/* mundo: a figura encosta à direita do cabeçalho; no celular fica pequena, na linha do ícone, e as missões sobem */
+.mundo-tit { flex: 1; min-width: 0; }
+.mundo-cab { align-items: center; }
+.mundo-fig { flex: none; margin-left: auto; height: auto; align-self: flex-end; }
+.mundo-fig.juno { width: 300px; margin-right: -10px; margin-bottom: -10px; }
+.mundo-fig.gecko { width: 120px; }
+.mundo-sabe > :last-child, .mundo-sabe p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .mundo-cab { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "icone fig" "tit tit"; align-items: end; gap: 10px 12px; }
+  .mundo-cab > .mundo-icone { grid-area: icone; width: 52px; height: 52px; align-self: center; }
+  .mundo-cab > .mundo-tit { grid-area: tit; }
+  .mundo-cab > .mundo-fig { grid-area: fig; justify-self: end; margin: 0; }
+  .mundo-fig.juno { width: min(46vw, 190px); }
+  .mundo-fig.gecko { width: 70px; }
+}
+/* cabeçalho: no computador PT e EN lado a lado; no celular um botão só (o outro idioma), para caber o nome do jogo */
+.lang-troca { display: none; min-width: 44px; min-height: 44px; place-items: center; padding: 0 8px; border-radius: 4px; border: 1.5px solid var(--tinta); background: var(--folha); color: var(--tinta); font: 700 .9rem var(--sans); cursor: pointer; }
+.lang-troca:hover { background: var(--ocre); }
+@media (max-width: 760px) {
+  .topo:has(.lang-troca) .lang { display: none; }
+  .topo .lang .lang-atual { display: none; }
+  .topo .lang-troca { display: inline-grid; }
+  .topo .marca { display: inline-flex; font-size: 1.02rem; white-space: nowrap; flex: none; }
+  .topo-acoes { gap: 6px; }
+}
+@media (max-width: 359px) { .topo .marca { display: none; } }
+/* linha de contexto da missão: pedaços inteiros; no celular o título da missão numa linha própria */
+.kicker-missao .kk { white-space: nowrap; }
+@media (max-width: 760px) { .kicker-missao .kk, .kicker-missao .kk-tit { display: block; } .kicker-missao .kk-tit { margin-top: 2px; } .kicker-missao .kk-sep { display: none; } }
+/* bancada: forma do teste numa etiqueta de código que não quebra; ficha do sistema com título e seta na mesma linha */
+.banc-forma { font: 400 .8rem var(--mono); white-space: nowrap; color: var(--suave); background: none; padding: 0; }
+.banc-ficha-caixa > summary small::before { content: "· "; }
+@media (max-width: 760px) {
+  .banc-ficha-caixa > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .banc-ficha-caixa > summary .sum-tit { grid-column: 1; grid-row: 1; }
+  .banc-ficha-caixa > summary::after { grid-column: 2; grid-row: 1; margin-left: 10px; }
+  .banc-ficha-caixa > summary small { grid-column: 1 / -1; grid-row: 2; margin: 2px 0 0; }
+  .banc-ficha-caixa > summary small::before { content: none; }
+}
+/* celular: o código não quebra (linha da tela = linha do código, sem continuação sem recuo); rolagem lateral com aviso */
+@media (max-width: 760px) {
+  .banc-editor { white-space: pre; overflow-wrap: normal; overflow-x: auto; overflow-y: hidden; }
+  .banc-caderno.passa::after { display: block; content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; pointer-events: none;
+    background: linear-gradient(to left, rgba(47, 120, 180, .38), rgba(47, 120, 180, 0)); }
+}
+.banc-rola { margin: 6px 0 0; font: 600 .82rem var(--sans); color: var(--azul-txt); }
+.banc-rola[hidden] { display: none; }
+/* código seguido de pontuação: sem respiro entre a etiqueta e o ponto */
+.sem-quebra.com-pont > code { padding-right: 1px; margin-right: 0; }
+/* listas dentro do retorno e da explicação: recuo curto no celular */
+@media (max-width: 760px) {
+  .retorno ul, .retorno ol, .explica ul, .explica ol, .foco-corpo .lista-ideia { padding-left: 1.1em; margin-left: 0; }
+  .retorno li, .explica li { padding-left: 0; }
+}
+/* dossiê: os mundos de cada passo como etiquetas; a página termina com respiro e o rodapé de sempre */
+.fp-mundo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.fp-rot { font: 700 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+.fp-etq { display: inline-block; white-space: nowrap; padding: 1px 6px; border: 1px solid rgba(29, 42, 34, .35); background: var(--folha-2); color: var(--tinta); font-size: .84rem; }
+.fp-etq b { font: 700 .78rem var(--mono); color: var(--tijolo-txt); }
+.fp-etq small { font-size: .78rem; color: var(--suave); }
+.dossie-acoes { margin-bottom: 36px; }
+/* selos: o ganho sai em tinta cheia (disco ocre por baixo, azul forte, leve giro de carimbo); os que faltam ficam claramente apagados */
+.selo.ganho { position: relative; transform: rotate(-6deg); }
+.selo.ganho::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(207, 90, 64, .35) 1px, transparent 1.6px) 0 0 / 5px 5px, rgba(233, 181, 74, .75); z-index: 0; }
+.selo.ganho img { position: relative; z-index: 1; filter: saturate(1.6) contrast(1.35) brightness(.78); }
+.selo:not(.ganho) img { opacity: .3; }
+.selo:not(.ganho)::after { opacity: .45; }
+.selo-prog { font-size: .86rem; color: var(--tinta); }
+.selos li:not(.ganho) .selo-nome { color: #4a544d; }
+.selos li.ganho { box-shadow: 4px 4px 0 rgba(207, 90, 64, .45), -1.5px -1px 0 rgba(233, 181, 74, .6); }
+/* atalhos no celular: grade de 2 colunas compacta (o quinto ocupa a linha inteira), sem a descrição longa */
+@media (max-width: 760px) {
+  .arquivo ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .arquivo li { min-width: 0; }
+  .arquivo li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pasta { flex-direction: row; align-items: center; gap: 10px; padding: 22px 10px 10px; }
+  .pasta::before { height: 12px; width: 40%; }
+  .pasta::after { top: 10px; }
+  .pasta .ico { width: 22px; height: 22px; flex: none; }
+  .pasta-tx b { font-size: .92rem; line-height: 1.15; }
+  .pasta-tx small { display: none; }
+}
+/* a coluna da direita termina acima da régua (com o respiro da página), para a tela caber sem rolar quando o conteúdo cabe */
+@media (min-width: 761px) { .foco-lado { height: calc(100dvh - 254px); } }
+@media (min-width: 1021px) { .foco-lado { height: calc(100dvh - 254px); } }
+.caderno:has(.fim) { padding-bottom: 14px; }
+.fim { padding-bottom: 0; }
+.fim-prox { display: none; }
+@media (max-width: 760px) {
+  .palco:has(.fim) .foco-lado { display: none; }
+  .fim-prox { display: block; margin: 12px auto 0; max-width: 32ch; font-weight: 600; color: var(--azul-txt); }
+  .fim .vitoria { margin-bottom: 8px; padding-bottom: 8px; }
+}
+.foco > .palco { padding-bottom: 24px; }
+.foco { min-height: calc(100dvh - 6px); }
+@media (max-width: 760px) { .topo .marca { min-height: 44px; align-items: center; } }

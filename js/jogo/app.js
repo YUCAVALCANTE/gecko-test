@@ -1,7 +1,7 @@
 // Gecko.test: abertura do jogo, rotas e telas do Instituto (início, mural de investigação, mundo, diário, carimbos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo } from './i18n.js';
-import { h, rico, anunciar, limpar } from './ui.js';
+import { h, rico, anunciar, limpar, rodape } from './ui.js';
 import * as E from './estado.js';
 import { geckoVivo } from './mascote.js';
 import { icone } from './icones.js';
@@ -69,13 +69,10 @@ function montarTopo() {
     h('a', { class: 'marca', href: '#/' }, 'Gecko', h('b', {}, '.test')),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
       h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
+      (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o.toUpperCase()); })(),
       h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('ajustes'), onclick: abrirAjustes }, icone('engrenagem')),
       botaoConta())));
 }
-
-const rodape = () => h('footer', { class: 'rodape' },
-  h('p', {}, t('rodape')),
-  h('p', { class: 'links' }, h('a', { href: 'ementa/' }, t('ementa')), h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso')), h('a', { href: 'https://github.com/YUCAVALCANTE/gecko-test' }, t('codigo'))));
 
 // ---------- início: a ficha de entrada, o placar, o mural de investigação e o arquivo ----------
 function telaInicio() {
@@ -147,12 +144,12 @@ function mural() {
     const li = h('li', { class: `ficha-mural ${estado}`, 'data-mundo': m.numero });
     const [x, y, a] = FICHAS.pc[i], [xc, yc, ac] = FICHAS.cel[i];
     for (const [k, v] of Object.entries({ '--x': `${x}%`, '--y': `${y}%`, '--a': `${a}deg`, '--xc': `${xc}%`, '--yc': `${yc}%`, '--ac': `${ac}deg` })) li.style.setProperty(k, v);
-    const oculto = lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: m.numero - 1 });
+    const oculto = lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') });
     const corpo = [h('img', { class: 'fm-estado', src: `img/ficha-${estado}.webp`, alt: '', width: 220, height: 160 }),
       h('span', { class: 'fm-nome' }, nomeMundo(m.numero)),
       lib && f < n ? h('span', { class: 'fm-conta', 'aria-hidden': 'true' }, `${f}/${n}`) : null,
       i % 3 === 0 ? h('span', { class: `fm-ato${FICHAS.cel[i][0] > 50 ? ' dir-cel' : ''}`, 'aria-hidden': 'true' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)}`) : null,
-      h('span', { class: 'visualmente-oculto' }, `${i % 3 === 0 ? `${t('ato', { n: m.ato })}, ${tx(C.atos[m.ato - 1].nome)}. ` : ''}${t('mundo', { n: m.numero })}: ${tx(m.tema)}. ${oculto}`)];
+      h('span', { class: 'visualmente-oculto' }, `${i % 3 === 0 ? `${t('ato', { n: m.ato })}, ${tx(C.atos[m.ato - 1].nome)}. ` : ''}${t('mundo', { n: String(m.numero).padStart(2, '0') })}: ${tx(m.tema)}. ${oculto}`)];
     li.append(lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('span', { class: 'fm-in', 'aria-disabled': 'true' }, corpo));
     return li;
   });
@@ -189,7 +186,7 @@ function telaMundo(n) {
       h('section', { class: 'mundo-cab folha' },
         h('img', { class: 'mundo-icone', src: `img/mundo-${String(m.numero).padStart(2, '0')}.svg`, alt: '', width: 64, height: 64 }),
         h('div', { class: 'mundo-tit' },
-          h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: m.numero })}`),
+          h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(ato.nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`),
           h('h1', { tabindex: '-1' }, nomeMundo(m.numero), h('small', {}, tx(m.tema))),
           (() => { const ld = rico(m.missao, 'p', { class: 'lead' }); ld.prepend(h('b', {}, L('Objetivo: ', 'Goal: '))); return ld; })()),
         // quem acompanha o mundo: o Juno com a prancheta quando a missão é dele; senão a Gecko com a lupa, subindo pela ficha
@@ -206,7 +203,7 @@ function telaMundo(n) {
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null),
               h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit),
-                d ? h('span', { class: 'cap-dom' }, ' · ', h('span', { 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), h('span', { class: 'visualmente-oculto' }, L(`domínio ${d} de 3`, `mastery ${d} of 3`))) : null)),
+                d ? h('span', { class: 'cap-dom' }, ' · ', h('span', { 'aria-hidden': 'true' }, '★'.repeat(d) + '☆'.repeat(3 - d)), h('span', { class: 'visualmente-oculto' }, L(`nível ${d} de 3`, `level ${d} of 3`))) : null)),
             sit === 'travada' ? h('span', { class: 'cap-trava' }, L('Depois da anterior', 'After the previous one'))
               : h('a', { class: `btn ${sit === 'concluida' ? 'couro' : 'ouro'} mini`, href: `#/missao/${id}`, 'aria-label': `${t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')}: ${tx(mi.titulo)}` },
                 t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar')));

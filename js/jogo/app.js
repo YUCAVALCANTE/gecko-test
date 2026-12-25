@@ -69,7 +69,7 @@ function montarTopo() {
     h('a', { class: 'marca', href: '#/' }, 'Gecko', h('b', {}, '.test')),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
       h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
-      (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o.toUpperCase()); })(),
+      (() => { const o = getLang() === 'pt' ? 'en' : 'pt'; return h('button', { type: 'button', class: 'lang-troca', lang: o, 'aria-label': o === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => trocarIdioma(o) }, o === 'pt' ? 'Português' : 'English'); })(),
       h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('ajustes'), onclick: abrirAjustes }, icone('engrenagem')),
       botaoConta())));
 }

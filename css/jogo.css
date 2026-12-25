@@ -884,8 +884,8 @@ body.em-foco { background: url(../img/cena-desfocada.webp) center / cover fixed,
 .caderno { min-height: 0; padding-bottom: 40px; } /* a folha tem o tamanho do conteúdo */
 .sem-quebra { white-space: nowrap; }
 /* caderno da bancada: linha longa quebra sozinha; o espelho mede a altura de cada linha para a numeração */
-.banc-editor { white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; }
-.banc-espelho { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 28px; tab-size: 2; }
+.banc-editor { white-space: pre-wrap; overflow-wrap: break-word; overflow: hidden; }
+.banc-espelho { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; line-height: 28px; tab-size: 2; }
 .banc-espelho > div { min-height: 28px; }
 .banc-nums span { line-height: 28px; }
 .banc-caderno::after { display: none; }
@@ -1042,7 +1042,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 }
 /* celular: o código não quebra (linha da tela = linha do código, sem continuação sem recuo); rolagem lateral com aviso */
 @media (max-width: 760px) {
-  .banc-editor { white-space: pre; overflow-wrap: normal; overflow-x: auto; overflow-y: hidden; }
+  .banc-editor { white-space: pre-wrap; overflow-wrap: break-word; overflow-x: hidden; overflow-y: hidden; font-size: .84rem; }
   .banc-caderno.passa::after { display: block; content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; pointer-events: none;
     background: linear-gradient(to left, rgba(47, 120, 180, .38), rgba(47, 120, 180, 0)); }
 }
@@ -1081,7 +1081,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
   .pasta::after { top: 10px; }
   .pasta .ico { width: 22px; height: 22px; flex: none; }
   .pasta-tx b { font-size: .92rem; line-height: 1.15; }
-  .pasta-tx small { display: none; }
+  .pasta-tx small { display: block; font-size: .8rem; line-height: 1.25; margin-top: 2px; }
 }
 /* a coluna da direita termina acima da régua (com o respiro da página), para a tela caber sem rolar quando o conteúdo cabe */
 @media (min-width: 761px) { .foco-lado { height: calc(100dvh - 254px); } }
@@ -1097,3 +1097,26 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .foco > .palco { padding-bottom: 24px; }
 .foco { min-height: calc(100dvh - 6px); }
 @media (max-width: 760px) { .topo .marca { min-height: 44px; align-items: center; } }
+
+/* aula: no celular o link do outro idioma diz o nome inteiro ("English") */
+.lang .l-l { display: none; }
+@media (max-width: 760px) { .lang .l-c { display: none; } .lang .l-l { display: inline; } }
+/* rodada 6: no dossiê, o rótulo "Mundo(s)" sempre em cima, as etiquetas quebram linha e as feitas ganham o ✓ azul */
+.fp-rot { flex: 0 0 100%; }
+.fp-etq { white-space: normal; max-width: 100%; }
+.fp-etq.feito { border-color: var(--azul-txt); background: rgba(47, 120, 180, .1); }
+.fp-etq .fp-ok { color: var(--azul-txt); font-weight: 700; }
+/* rodada 6: celular quebra a linha (nada de código cortado); cada continuação ganha o ↪ na calha, na altura certa */
+@media (max-width: 760px) { .banc-cont { font-size: .8rem; } }
+/* rodada 6: a ficha do fim igual à do mural (ícone pequeno no canto de cima, à direita) e a frase como legenda logo abaixo */
+.ficha-ganha .fg-icone { position: absolute; right: 7%; top: 5%; left: auto; width: 21%; height: auto; max-width: none; z-index: 1; }
+.vitoria { flex-wrap: wrap; justify-content: center; }
+.vitoria-tx { flex-basis: 100%; text-align: center; margin: 4px 0 0; }
+/* rodada 6: a Gecko da coluna lateral cabe inteira acima da régua; encolhe com a altura que sobra embaixo das palavras do caso */
+@media (min-width: 1021px) {
+  .foco-lado .lado-base { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: end; container: ladobase / size; }
+  .foco-lado .lado-base .balao { align-self: end; }
+  .foco-lado .gecko-vivo.no-palco { align-self: end; justify-self: center; height: 100%; max-height: 272px; width: auto; max-width: none; margin-bottom: 0; }
+}
+/* pouco espaço embaixo das palavras: a Gecko não vira um risco; fica só a fala */
+@container ladobase (max-height: 230px) { .gecko-vivo.no-palco { display: none; } }

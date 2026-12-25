@@ -96,10 +96,13 @@ const mundoDe = id => Number(id.slice(1, 3));
 const REPETIDOS = (() => { const c = {}; MISSOES_DO_PASSO.forEach(ms => new Set(ms.map(mundoDe)).forEach(n => { c[n] = (c[n] || 0) + 1; })); return c; })();
 function rotuloPasso(ms) {
   const porMundo = [];
-  for (const id of ms) { const n = mundoDe(id); let g = porMundo.find(x => x.n === n); if (!g) porMundo.push(g = { n, ks: [] }); g.ks.push(id.endsWith('a') ? 1 : 2); }
+  for (const id of ms) { const n = mundoDe(id); let g = porMundo.find(x => x.n === n); if (!g) porMundo.push(g = { n, ks: [], ids: [] }); g.ks.push(id.endsWith('a') ? 1 : 2); g.ids.push(id); }
   // uma etiqueta por mundo ("07 Jornada", com a missão quando o mundo aparece em dois passos)
-  const etiqueta = g => h('span', { class: 'fp-etq' }, h('b', {}, String(g.n).padStart(2, '0')), ` ${nomeMundo(g.n)}`,
-    REPETIDOS[g.n] > 1 && g.ks.length === 1 ? h('small', {}, L(` (missão ${g.ks[0]})`, ` (mission ${g.ks[0]})`)) : null);
+  // a etiqueta de um mundo já feito ganha o ✓ azul do carimbo (e o texto para leitor de tela)
+  const etiqueta = g => { const ok = g.ids.every(feita); return h('span', { class: `fp-etq${ok ? ' feito' : ''}` },
+    ok ? h('span', { class: 'fp-ok', 'aria-hidden': 'true' }, '✓ ') : null, h('b', {}, String(g.n).padStart(2, '0')), ` ${nomeMundo(g.n)}`,
+    REPETIDOS[g.n] > 1 && g.ks.length === 1 ? h('small', {}, L(` (missão ${g.ks[0]})`, ` (mission ${g.ks[0]})`)) : null,
+    ok ? h('span', { class: 'visualmente-oculto' }, L(', feito', ', done')) : null); };
   return [h('span', { class: 'fp-rot' }, porMundo.length === 1 ? L('Mundo', 'World') : L('Mundos', 'Worlds')), ...porMundo.map(etiqueta)];
 }
 // Projeto ainda travado: o dossiê fechado com fita, quanto falta e o que vai ser entregue (sem abrir as decisões)

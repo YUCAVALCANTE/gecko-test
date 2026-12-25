@@ -423,8 +423,8 @@
  "ciclo": [
   {
    "nome": {
-    "pt": "Observar",
-    "en": "Observe"
+    "pt": "Ler o chamado",
+    "en": "Read the ticket"
    },
    "desc": {
     "pt": "Receber o relato e achar o problema.",
@@ -443,8 +443,8 @@
   },
   {
    "nome": {
-    "pt": "Construir",
-    "en": "Build"
+    "pt": "Montar os casos",
+    "en": "Write the cases"
    },
    "desc": {
     "pt": "Escolher entradas e montar os casos.",
@@ -473,8 +473,8 @@
   },
   {
    "nome": {
-    "pt": "Transferir",
-    "en": "Transfer"
+    "pt": "Caso novo",
+    "en": "New case"
    },
    "desc": {
     "pt": "Resolver um caso novo com menos ajuda.",
@@ -514,8 +514,8 @@
    "arte": "p-gecko",
    "cor": "#9a3a22",
    "papel": {
-    "pt": "Guia · lagartixa-de-parede",
-    "en": "Guide · house gecko"
+    "pt": "Investigadora de defeitos · lagartixa-de-parede",
+    "en": "Defect investigator · house gecko"
    },
    "desc": {
     "pt": "Gruda em qualquer detalhe e não larga até reproduzir a falha. Faz a pergunta certa, mas deixa a investigação com você.",
@@ -540,8 +540,8 @@
    "arte": "p-mentora",
    "cor": "#1f5a8a",
    "papel": {
-    "pt": "Mentora · iguana-verde",
-    "en": "Mentor · green iguana"
+    "pt": "Mentora de qualidade · iguana-verde",
+    "en": "Quality mentor · green iguana"
    },
    "desc": {
     "pt": "Já viu muito “passou na minha máquina”. Questiona cada resultado: como você sabe que esse teste falharia se o código estivesse errado?",

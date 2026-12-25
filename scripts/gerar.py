@@ -299,9 +299,10 @@ def pergunta():
           {T(PG["convite"], "p", "pg-convite")}
         </div>
         <div class="pg-celular">
+{fonte}
           <p class="pg-aviso">{T(PG["aviso"])}</p>
           <ul class="pg-partes" aria-label="{a(PG["rotulo"]["pt"])}" data-aria-pt="{a(PG["rotulo"]["pt"])}" data-aria-en="{a(PG["rotulo"]["en"])}">{partes}
-          </ul>{fonte}
+          </ul>
         </div>
         <div class="pg-lado">
           <div class="pg-fala">
@@ -356,7 +357,7 @@ def rub_li(k, r):
 
 
 rub_html = "".join(rub_li(k, r) for k, r in enumerate(S["rubrica"], 1))
-NOTA = S.get("rubrica_nota", L("Domínio do curso pede 80% ou mais nesta rubrica, com todos os critérios essenciais. XP não compensa erro crítico. No jogo, cada missão mostra um nível: Reconhecer, Aplicar ou Transferir (3 de 3, quando você usa o que aprendeu num caso novo, sem ajuda). Quem conclui recebe certificado de curso livre.", "Course mastery takes 80% or more on this rubric, with every essential criterion met. XP never makes up for a critical mistake. In the game, each mission shows a level: Recognise, Apply or Transfer (3 of 3, when you use what you learned in a new case, without help). Finishing earns a free-course certificate."))
+NOTA = S.get("rubrica_nota", L("Domínio do curso pede 80% ou mais nesta rubrica, com todos os critérios essenciais. XP não compensa erro crítico. No jogo, cada missão mostra um nível: “Com o raciocínio pronto”, “Sem ajuda nas etapas” ou “Levou para um caso novo” (3 de 3, quando você usa o que aprendeu num caso novo, sem ajuda). Quem conclui recebe certificado de curso livre.", "Course mastery takes 80% or more on this rubric, with every essential criterion met. XP never makes up for a critical mistake. In the game, each mission shows a level: “With the ready-made reasoning”, “No help on the steps” or “Took it to a new case” (3 of 3, when you use what you learned in a new case, without help). Finishing earns a free-course certificate."))
 
 por_nome = {m["nome"]: m for m in S["mundos"]}
 mvp_html = "".join(f"<li>{nome_mundo(por_nome[x])}</li>" for x in S["mvp"]["mundos"])
@@ -415,7 +416,7 @@ pagina = f'''<!doctype html>
     <a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="32" height="32"><span>{e(base)}<b>{e(suf)}</b></span></a>
     <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections">{nav_html}</nav>
     <div class="ajustes">
-      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true"><span class="l-c">PT</span><span class="l-l">Português</span></button><button type="button" data-set-lang="en" aria-pressed="false" lang="en"><span class="l-c">EN</span><span class="l-l">English</span></button></div>
       <button type="button" class="ajuste ajuste-rot" data-ajuste="movimento" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>{T(L("Pausar animação", "Pause animation"), "span", "ajuste-tx")}</button>
       <a class="btn-topo" href="{ENQ_URL}">{T(L("Jogar", "Play"))}</a>
     </div>
@@ -433,7 +434,7 @@ pagina = f'''<!doctype html>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
           <a class="btn primario" href="{ENQ_URL}">{T(ENQ_BTN)}</a>
-          <a class="btn contorno" href="#jornada">{T(S["hero"].get("botao", L("Ver a ementa", "See the syllabus")))}</a>
+          <a class="btn contorno" href="#jornada">{T(S["hero"].get("botao", L("Ver os 12 mundos", "See the 12 worlds")))}</a>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
@@ -521,7 +522,7 @@ pagina = f'''<!doctype html>
     <div>
     <p><a class="marca" href="#inicio"><img src="../img/favicon.svg" alt="" width="28" height="28"><span>{e(base)}<b>{e(suf)}</b></span></a></p>
     {T(L(f"{nome} faz parte da Code Fauna, uma coleção gratuita e de código aberto de jogos para aprender tecnologia.", f"{nome} is part of Code Fauna, a free and open source collection of games to learn technology."), "p")}
-    <p class="links"><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a></p>
+    <p class="links"><a href="/code-fauna/">{T(L("Todos os jogos da Code Fauna", "All Code Fauna games"))}</a><a href="#inicio">{T(L("Ementa", "Syllabus"))}</a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/{S["slug"]}.md">{T(L("Documento de design (GDD)", "Design document (GDD)"))}</a><a href="https://github.com/YUCAVALCANTE/{S["slug"]}">{T(L("Código no GitHub", "Code on GitHub"))}</a><a href="/code-fauna/privacidade/">{T(L("Privacidade", "Privacy"))}</a><a href="/code-fauna/termos/">{T(L("Termos de uso", "Terms of use"))}</a></p>
     {T(L("Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.", "Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0."), "p", "licenca")}
     </div>
   </div>

@@ -201,7 +201,10 @@ h2, h3 { font-weight: 800; }
   .topo .lang { border: 0; padding: 0; }
   .topo .lang button[aria-pressed="true"] { display: none; }
   .topo .lang button { min-width: 44px; min-height: 44px; border: 1.5px solid #1d2a22; border-radius: 4px; color: #1d2a22; }
+  .topo .lang .l-c { display: none; }
+  .topo .lang .l-l { display: inline; }
 }
+.lang .l-l { display: none; }
 @media (max-width: 359px) { .topo-in .marca { display: none; } }
 /* cartão do mundo na ementa: o ícone da ficha do mundo (64 px) no lugar da figurinha, e uma numeração só ("Mundo 01") */
 .m-icone { display: block; width: 64px; height: 64px; margin: 0 0 8px; }
@@ -226,3 +229,11 @@ h2, h3 { font-weight: 800; }
   .ciclo li b { align-self: end; padding-top: 6px; }
   .ciclo span:last-child { grid-column: 2; padding-left: 0; }
 }
+/* rodada 6: a Gecko fica na coluna da direita, junto do balão, sem encostar nas opções */
+@media (min-width: 881px) {
+  .pg { column-gap: 28px; }
+  .pg-lado { margin-left: 0; }
+  .pg-fala { grid-template-columns: 150px 1fr; gap: 10px; }
+}
+@media (max-width: 880px) { .rodape-guia { display: none; } }
+.pg-achar .pg-fonte { margin: 0 0 14px; }

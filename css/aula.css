@@ -69,3 +69,6 @@ html:has(body.aula) { background: #e9c98f; }
 body.aula { display: flow-root; }
 .regra-aula { background: #f6ecd6; }
 .caso-fala .caso { background: #f6ecd6; border-color: rgba(29, 42, 34, .6); box-shadow: 3px 3px 0 rgba(47, 120, 180, .22); }
+/* rodada 6: o corpo da aula no mesmo tamanho do texto da lição no jogo */
+.capitulo p, .capitulo li, .capitulo dd, .capitulo dt { font-size: 1.09rem; line-height: 1.65; }
+.capitulo .caso-quem, .capitulo .kicker { font-size: .78rem; }

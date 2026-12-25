@@ -241,6 +241,7 @@ function bancadaDeTestes(ex) {
       espelho.style.setProperty('width', `${larg - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)}px`);
       espelho.style.setProperty('font', cs.font);
       espelho.style.setProperty('white-space', cs.whiteSpace);
+      espelho.style.setProperty('overflow-wrap', cs.overflowWrap); espelho.style.setProperty('tab-size', cs.tabSize);
       document.body.append(espelho);
       espelho.replaceChildren(...Array.from({ length: n }, (_, i) => h('div', {}, linhas[i] || '\u00a0')));
       for (const d of espelho.children) alturas.push(d.offsetHeight);
@@ -258,7 +259,7 @@ function bancadaDeTestes(ex) {
     }));
     const total = alturas.length ? alturas.reduce((a, b) => a + b, 0) : n * 28;
     editor.style.setProperty('height', `${total + 24}px`);
-    // no celular o código não quebra (uma linha da tela = uma linha do código): avisa quando há mais à direita
+    // se ainda sobrar código à direita (linha sem espaço para quebrar), avisa
     const passa = editor.scrollWidth > editor.clientWidth + 2;
     rola.hidden = !passa; caderno.classList.toggle('passa', passa);
   }

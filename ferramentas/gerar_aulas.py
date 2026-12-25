@@ -86,7 +86,7 @@ def cabeca(titulo, descricao, url, nivel, ld):
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
     <a class="marca" href="{r}">Gecko<b>.test</b></a>
-    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="{r}ementa/?lang=en" aria-label="EN, English: course syllabus">EN</a></div><a class="btn mini" href="{r}">Jogar</a></nav>
+    <nav class="topo-acoes" aria-label="Atalhos"><div class="lang" role="group" aria-label="Idioma"><span class="lang-atual" aria-current="true" title="Português">PT</span><a lang="en" href="{r}ementa/?lang=en" aria-label="EN, English: course syllabus"><span class="l-c">EN</span><span class="l-l">English</span></a></div><a class="btn mini" href="{r}">Jogar</a></nav>
   </div>
 </header>
 '''
@@ -94,7 +94,7 @@ def cabeca(titulo, descricao, url, nivel, ld):
 
 RODAPE = '''<footer class="rodape">
   <p>Gecko.test faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e de código aberto. Conteúdo sob CC BY-NC-SA 4.0. O Instituto Prisma, a Loja Prisma e seus casos são fictícios, feitos para ensinar.</p>
-  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+  <p class="links"><a href="/code-fauna/">Todos os jogos da Code Fauna</a> <a href="/gecko-test/ementa/">Ementa</a> <a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md">Documento de design (GDD)</a> <a href="https://github.com/YUCAVALCANTE/gecko-test">Código no GitHub</a> <a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>
 </html>
@@ -108,7 +108,7 @@ def curso():
 
 NOME_MUNDO = ["Observar", "Especificar", "Limites", "Unidade", "Dublês", "Integração",
               "Jornada", "Design", "Regressão", "Desempenho", "Confiabilidade", "Liberação"]
-QUEM = {"gecko": "Gecko", "juno": "Juno", "iris": "Dra. Iris"}
+QUEM = {"gecko": "Gecko, investigadora de defeitos", "juno": "Juno, aprendiz", "iris": "Dra. Iris, mentora de qualidade"}
 
 
 def pagina_mundo(C, m):

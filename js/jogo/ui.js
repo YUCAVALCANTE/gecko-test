@@ -77,4 +77,7 @@ export const numeroBR = n => String(n).replace('.', L(',', '.'));
 // rodapé comum das telas fora da missão
 export const rodape = () => h('footer', { class: 'rodape' },
   h('p', {}, t('rodape')),
-  h('p', { class: 'links' }, h('a', { href: 'ementa/' }, t('ementa')), h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso')), h('a', { href: 'https://github.com/YUCAVALCANTE/gecko-test' }, t('codigo'))));
+  // o mesmo rodapé do jogo, da ementa, das aulas e da 404
+  h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: 'ementa/' }, t('ementa')),
+    h('a', { href: 'https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/gecko-test.md' }, L('Documento de design (GDD)', 'Design document (GDD)')), h('a', { href: 'https://github.com/YUCAVALCANTE/gecko-test' }, t('codigo')),
+    h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso'))));

@@ -20,8 +20,8 @@
    "en": "Free software testing course, from scratch · Gecko.test"
   },
   "desc": {
-   "pt": "Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em breve, em português e inglês.",
-   "en": "Free software testing and quality course, played as a game: 12 worlds of test cases, boundary values, unit tests, mocks, integration, end-to-end, TDD, regression, load and flaky tests. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de testes e qualidade de software, jogando: 12 mundos de casos de teste, valores-limite, testes unitários, mocks, integração, end-to-end, TDD, regressão, carga e testes instáveis. Em português e inglês.",
+   "en": "Free software testing and quality course, played as a game: 12 worlds of test cases, boundary values, unit tests, mocks, integration, end-to-end, TDD, regression, load and flaky tests. In Portuguese and English."
   },
   "ensina": [
    "testes de software",

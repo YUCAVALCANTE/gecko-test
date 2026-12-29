@@ -21,6 +21,8 @@ const TABELA = 'progresso_test';
 const CHAVE_SESSAO = 'sb-mssudkzjvzbbdnlwnxso-auth-token';
 
 let sb = null, U = null, ativos = null, situacao = 'fora', envioT = null, aoMudar = () => {}, carregadoPara = null;
+// lido: o progresso da nuvem já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
+let lido = false;
 // situacao: 'fora' | 'carregando' | 'dentro' | 'erro'
 
 export const usuario = () => U;
@@ -78,15 +80,24 @@ async function entrou(ses) {
   carregadoPara = ses.user.id;
   U = ses.user; situacao = 'dentro';
   limparEndereco();
-  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', U.id).maybeSingle();
-  if (error) { situacao = 'erro'; aoMudar(); return; }
-  E.juntarProgresso(data?.dados);
+  lido = false;
   await enviar();
   aoMudar();
 }
 
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+async function ler() {
+  const quem = U.id;
+  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', quem).maybeSingle();
+  if (error || U?.id !== quem) return false;
+  lido = true;
+  E.juntarProgresso(data?.dados);
+  return true;
+}
+
 async function enviar() {
   if (!sb || !U) return;
+  if (!lido && !await ler()) { if (U && situacao !== 'erro') { situacao = 'erro'; aoMudar(); } return; }
   const { error } = await sb.from(TABELA).upsert({ user_id: U.id, dados: E.progresso(), atualizado: new Date().toISOString() });
   const antes = situacao;
   situacao = error ? 'erro' : 'dentro';

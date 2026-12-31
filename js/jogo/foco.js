@@ -1,5 +1,6 @@
 // Gecko.test: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na bancada azul, embaixo.
+import { oiDaTela } from './espera.js';
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
@@ -44,6 +45,9 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
       x),
     h('div', { class: 'palco' }, h('div', { class: 'caderno' }, h('span', { class: 'fita-canto e', 'aria-hidden': 'true' }), h('span', { class: 'fita-canto d', 'aria-hidden': 'true' }), corpo), lado),
     h('div', { class: 'piso' }, piso), dialogo));
+  // com a pessoa parada, o bicho à vista dá um oi (o gesto é a classe `acena`, que não mexe na expressão dele)
+  const tela = raiz.querySelector('.foco');
+  oiDaTela(tela, () => [...tela.querySelectorAll('.no-palco'), ...tela.querySelectorAll('.fala img, .fala-rosto, .retrato')], () => {});
   return {
     corpo, lado, botoes, piso,
     // a missão liga a confirmação de saída depois da abertura (na tela de abertura e no fim, sair é livre)

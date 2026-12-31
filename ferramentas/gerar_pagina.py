@@ -7,7 +7,7 @@ C = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
 URL = "https://yucavalcante.com/gecko-test/"
 DESC = ("Jogue o Gecko.test: aprenda testes de software do zero, de graça, escrevendo testes que rodam de verdade no navegador: "
-        "reproduzir defeitos, valores-limite, testes de unidade, mocks e stubs, contratos, integração, TDD, BDD, mutação, desempenho, testes instáveis e estratégia baseada em risco. Sem instalar nada e sem conta.")
+        "reproduzir defeitos, valores-limite, testes de unidade, mocks e stubs, contratos, integração, TDD, BDD, mutação, desempenho, testes instáveis e estratégia baseada em risco. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Gecko.test · Curso de testes de software grátis",
       "description": "Testes e qualidade de software do zero, jogando: observar e relatar defeitos, especificação verificável, valores-limite e classes de equivalência, testes de unidade, dublês (stub, mock, spy, fake), contratos e integração, jornadas e acessibilidade, TDD e BDD, regressão e teste de mutação, desempenho e SLO, testes instáveis e estratégia de liberação baseada em risco. Gratuito, em português e inglês.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",

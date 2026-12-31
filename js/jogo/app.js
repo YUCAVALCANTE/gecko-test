@@ -14,7 +14,7 @@ import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
 import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
 import { iniciarMetricas } from './metricas.js';
-import { iniciarConta, botaoConta } from './conta.js';
+import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 
 const raiz = document.getElementById('app');
 const topo = document.getElementById('topo');
@@ -42,8 +42,8 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { type: 'button', class: 'btn perigo', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(); anunciar(t('apagado')); fechar(); rota();
-  } }, t('apagar'));
+    E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
+  } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),
@@ -294,6 +294,17 @@ async function iniciar() {
   iniciarMetricas();
   rota();
   if (!E.armazenamentoOk()) anunciar(t('semArmazenamento'));
-  iniciarConta(() => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); });
+  const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); };
+  // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== usuario()?.id, foco = document.activeElement, campos = 'input, textarea, select, [contenteditable="true"]';
+    quem = usuario()?.id;
+    const ocupada = raiz.contains(foco) && (trocou ? foco.matches(campos) : foco !== raiz && !foco.matches('h1'));
+    if (ocupada || (!trocou && (!telaDeConsulta() || raiz.querySelector('input[type="text"], textarea, [contenteditable="true"]')))) { montarTopo(); return; }
+    const y = scrollY; aoMudarConta(); if (!trocou) scrollTo(0, y);
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  iniciarConta(semAtrapalhar);
 }
 iniciar();

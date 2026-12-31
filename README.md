@@ -11,7 +11,7 @@ Produtos chegam ao Instituto Prisma com sintomas vagos: “às vezes o desconto 
 
 ## O jogo
 
-Testes e qualidade de software, em português e inglês, sem instalar nada e sem conta.
+Testes e qualidade de software, em português e inglês, sem instalar nada e com a primeira missão sem conta.
 
 - **12 mundos em 4 atos** (Reconhecer, Construir, Diagnosticar, Defender), como fichas num mural de cortiça: Observar, Especificar, Limites, Unidade, Dublês, Integração, Jornada, Design, Regressão, Desempenho, Confiabilidade e Liberação.
 - **24 missões**, duas por mundo. Cada uma é um caso com abertura, etapas, um caso novo para transferir a ideia e a regra que vai para o diário. A última de cada ato é um desafio.
@@ -38,7 +38,7 @@ mkdir -p code-fauna/js && printf '// vazio\n' > code-fauna/js/medicao.js
 python3 -m http.server 8765 &
 node testes/bancada.mjs                                   # as bancadas: solução cumpre, caderno inicial não
 node testes/jogo.mjs http://localhost:8765/              # joga as 24 missões, o projeto, o certificado, a revisão, o inglês e o celular
-node testes/conta.mjs http://localhost:8765/             # conta opcional com o Supabase simulado
+node testes/conta.mjs http://localhost:8765/             # conta com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/    # axe WCAG 2.2 AA em todas as telas, 3 larguras
 node testes/ementa.mjs http://localhost:8765/ementa/     # a ementa
 ```

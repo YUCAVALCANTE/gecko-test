@@ -1177,3 +1177,7 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .ficha:has(input:focus-visible) { outline: 3px solid var(--azul); outline-offset: 4px; }
 
 .fim-nivel .fim-estrelas { display: block; letter-spacing: .12em; margin-bottom: 2px; }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

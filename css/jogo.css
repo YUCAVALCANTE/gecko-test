@@ -1196,3 +1196,11 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; right: -30%; bottom: -62%; width: 56%; filter: drop-shadow(0 0 2px #fff8e6) drop-shadow(0 2px 2px #0006); } .marco-anda img { display: block; width: 100%; height: auto; }
 @media (max-width: 720px) { .marco-anda { right: -9%; bottom: -42%; width: 38%; } }
 .marco-anda { pointer-events: auto; }
+
+/* conquista nova: o carimbo de borracha encosta inclinado, rola sobre o papel e solta a tinta; uma vez só */
+.novas li > :first-child { animation: carimbo-rola 0.8s cubic-bezier(.45, 0, .3, 1) 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes carimbo-rola { 0% { opacity: 0; transform: translate(-34px, -46px) scale(1.7) rotate(-24deg); } 38% { opacity: 1; transform: scale(.92) rotate(-13deg); } 66% { opacity: 1; transform: scale(.92) rotate(9deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }

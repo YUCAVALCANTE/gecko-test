@@ -1189,3 +1189,10 @@ h1, h2, h3, .fp-tema, .cap-tit, .dossie-tit { hyphens: manual; }
 .sem-movimento .oi { display: none; }
 .foco.acena .no-palco { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+
+/* o Gecko vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.gecko-vivo, .marco-anda { cursor: pointer; }
+.ficha-mural:has(> .marco-anda) { z-index: 4; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; right: -30%; bottom: -62%; width: 56%; filter: drop-shadow(0 0 2px #fff8e6) drop-shadow(0 2px 2px #0006); } .marco-anda img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) { .marco-anda { right: -9%; bottom: -42%; width: 38%; } }
+.marco-anda { pointer-events: auto; }

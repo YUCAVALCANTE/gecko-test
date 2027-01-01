@@ -83,7 +83,9 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 
   const nova = p => p.evaluate(async () => { const { avisoNovas, CONQUISTAS } = await import('./js/jogo/conquistas.js'); const el = avisoNovas(CONQUISTAS.slice(0, 2)); el.id = 'nova'; document.querySelector('main').append(el); return el.getAnimations({ subtree: true }).length; });
   const p = await abrir(60000); await p.waitForTimeout(600); p.on('pageerror', e => ok(false, e.message));
   await marca(p); ok(await gestos(p, 'olha') === 1, 'o bicho olha para a opção marcada');
-  await p.waitForTimeout(1300); ok(await gestos(p, 'olha') === 0, 'e volta ao normal');
+  await p.waitForTimeout(1300); ok(await gestos(p, 'olha') === 0, 'e volta ao normal'); // em volta do próprio corpo: o bicho se inclina, mas não sai do lugar
+  await marca(p); await p.waitForFunction(() => document.getAnimations().some(a => a.id === 'olha'), null, { timeout: 3000 }).catch(() => {});
+  ok(await p.evaluate(() => { const a = document.getAnimations().find(a => a.id === 'olha'); if (!a) return false; const e = a.effect.target, meio = () => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }; a.pause(); a.currentTime = 0; const m = meio(); a.currentTime = 500; const d = Math.abs(meio() - m) / e.getBoundingClientRect().width; a.cancel(); return d < 0.2; }), 'sem sair do lugar');
   ok(await nova(p) > 0, 'a conquista nova entra com o gesto dela'); await p.waitForTimeout(2200);
   ok(await p.evaluate(() => document.getElementById('nova').getAnimations({ subtree: true }).every(a => a.playState === 'finished')), 'uma vez só');
   const q = await abrir(60000, { reducedMotion: 'reduce' }); await marca(q); ok(await gestos(q, 'olha') === 0 && await nova(q) === 0, 'com movimento reduzido, nada se mexe');

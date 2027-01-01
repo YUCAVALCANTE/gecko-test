@@ -11,7 +11,7 @@ const aVista = el => { const r = el.getBoundingClientRect(); return r.height > 0
 let quemEsta = () => null, olhou = 0;
 const gesto = (id, b, quadros, tempo) => {
   if (!b?.animate || parado() || document.hidden) return null;
-  const pe = { transformOrigin: '50% 100%' }, a = b.animate(quadros.map(q => ({ ...q, ...pe })), { composite: 'add', ...tempo }); // soma com o que o bicho já estiver fazendo
+  const a = b.animate(quadros, { composite: 'add', ...tempo }); // soma com o que o bicho já estiver fazendo
   a.id = id; return a;
 };
 function olhar(alvo) {

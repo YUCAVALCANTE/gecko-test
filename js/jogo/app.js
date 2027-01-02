@@ -1,5 +1,6 @@
 // Gecko.test: abertura do jogo, rotas e telas do Instituto (início, mural de investigação, mundo, diário, carimbos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo } from './i18n.js';
 import { h, rico, anunciar, limpar, rodape, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -195,7 +196,7 @@ function mural() {
 // ---------- um mundo: a ficha aberta em cima da mesa, com as missões como etiquetas ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const ato = C.atos[m.ato - 1];
   limpar(raiz).append(h('div', { class: 'volume' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),

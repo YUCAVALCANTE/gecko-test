@@ -57,7 +57,7 @@ export function carregar() {
 }
 
 function gravar() {
-  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { disponivel = false; }
+  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { disponivel = false; globalThis.dispatchEvent?.(new Event('sem-guardar')); }
 }
 export function salvar() { gravar(); aoSalvar(); }
 export const armazenamentoOk = () => disponivel;
@@ -65,6 +65,10 @@ export const estado = () => E;
 
 // Dia local (número de dias desde 1970 no fuso da pessoa)
 export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+
+// Entre duas resoluções da mesma etapa fica a melhor: sem o raciocínio pronto, com menos dicas, com menos erros de resposta.
+const custo = e => (e.demo ? 1000 : 0) + (e.pista || 0) * 50 + Math.min(e.erro || 0, 49);
+const melhor = (a, b) => (!a || (b && custo(b) < custo(a)) ? b : a) || null;
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
@@ -76,8 +80,10 @@ function juntar(nuvem) {
   for (const [id, m] of Object.entries(nuvem.missoes || {})) {
     const l = E.missoes[id];
     if (!l) { E.missoes[id] = m; continue; }
-    l.etapas = { ...m.etapas, ...l.etapas };
-    l.transf = l.transf || m.transf || null;
+    const etapas = { ...m.etapas };
+    for (const [i, e] of Object.entries(l.etapas || {})) etapas[i] = melhor(e, etapas[i]);
+    l.etapas = etapas;
+    l.transf = melhor(l.transf, m.transf);
     l.concluida = l.concluida || m.concluida;
     l.concluidaEm = Math.min(l.concluidaEm || Infinity, m.concluidaEm || Infinity);
     if (!isFinite(l.concluidaEm)) delete l.concluidaEm;
@@ -166,11 +172,10 @@ export function registrarAtividade() {
 }
 
 // Registra uma etapa resolvida. A primeira resolução vale; jogar de novo só melhora (tira a marca de exemplo).
-export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = false } = {}) {
+export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = false, erro = 0 } = {}) {
   const m = missao(id);
-  const novoReg = { pista, demo, em: Date.now() };
-  if (transf) m.transf = !m.transf || (m.transf.demo && !demo) ? novoReg : m.transf;
-  else { const a = m.etapas[indice]; m.etapas[indice] = !a || (a.demo && !demo) ? novoReg : a; }
+  const novoReg = { pista, demo, em: Date.now(), ...(erro ? { erro } : {}) };
+  if (transf) m.transf = melhor(m.transf, novoReg); else m.etapas[indice] = melhor(m.etapas[indice], novoReg);
   registrarAtividade();
   salvar();
 }

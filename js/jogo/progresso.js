@@ -28,7 +28,7 @@ export function dominio(C, id) {
   if (!m?.concluida) return 0;
   const etapas = mi.etapas.map((_, i) => m.etapas?.[i]);
   if (etapas.some(e => !e || e.demo)) return 1;
-  if (!m.transf || m.transf.demo || m.transf.pista > 0) return 2;
+  if (!m.transf || m.transf.demo || m.transf.pista > 0 || [...etapas, m.transf].reduce((s, e) => s + (e.erro || 0), 0) > 1) return 2;
   return 3;
 }
 export const totalFeitas = C => C.ordem.filter(feita).length;
